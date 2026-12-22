@@ -10,26 +10,28 @@
 <style>
   html, body { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
   .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--fg); }
-/* behind it all, a timeline in shade: a ruler, beat marks, video and audio tracks and a slow playhead */
-.tl { position: absolute; z-index: 0; left: -5%; right: -5%; top: 4%; bottom: 14%; transform: skewX(-8deg); color: var(--shade); --deep: rgba(60, 0, 10, .2);
-  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
-.tl .ruler { position: absolute; left: 0; right: 0; top: 0; height: 30px; border-bottom: 2px solid var(--deep);
-  background: repeating-linear-gradient(90deg, var(--deep) 0 2px, transparent 2px 160px) left bottom / 100% 100% no-repeat,
-              repeating-linear-gradient(90deg, var(--shade) 0 2px, transparent 2px 32px) left bottom / 100% 40% no-repeat; }
-.tl .beats { position: absolute; left: 0; right: 0; top: 40px; height: 10px;
-  background: radial-gradient(circle, var(--deep) 0 3.5px, transparent 4px) 16px 50% / 64px 10px repeat-x; }
+/* behind the wordmark, below the words: a quiet timeline in shade (ruler, beat marks, clips, audio, a slow playhead) */
+.tl { position: absolute; z-index: 0; left: -4%; right: -4%; top: 34%; bottom: 14%; transform: skewX(-8deg);
+  --tlc: rgba(60, 0, 10, .075); --deep: rgba(60, 0, 10, .13);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 72%, transparent);
+  -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent), linear-gradient(#000 72%, transparent); mask-composite: intersect; }
+.tl .ruler { position: absolute; left: 0; right: 0; top: 0; height: 16px; border-bottom: 1.5px solid var(--deep);
+  background: repeating-linear-gradient(90deg, var(--deep) 0 1.5px, transparent 1.5px 120px) left bottom / 100% 100% no-repeat,
+              repeating-linear-gradient(90deg, var(--tlc) 0 1.5px, transparent 1.5px 24px) left bottom / 100% 45% no-repeat; }
+.tl .beats { position: absolute; left: 0; right: 0; top: 24px; height: 8px;
+  background: radial-gradient(circle, var(--deep) 0 2.5px, transparent 3px) 12px 50% / 48px 8px repeat-x; }
 .tl .row { position: absolute; left: 0; right: 0; }
-.tl .row i { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--shade); }
-.tl .v2 { top: 13%; height: 11%; }
-.tl .v1 { top: 27%; height: 24%; }
-.tl .v1 i { background: linear-gradient(var(--shade), var(--shade)) 0 0 / 100% 20% no-repeat, var(--shade); }
-.tl .v1 i::after { content: ""; position: absolute; left: 10px; top: 28%; width: min(64px, 40%); bottom: 12px; border-radius: 4px; background: var(--shade); }
-.tl .a1 { top: 55%; height: 18%; }
+.tl .row i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--tlc); }
+.tl .v2 { display: none; }
+.tl .v1 { top: 20%; height: 30%; }
+.tl .v1 i { background: linear-gradient(var(--tlc), var(--tlc)) 0 0 / 100% 22% no-repeat, var(--tlc); }
+.tl .v1 i::after { content: ""; position: absolute; left: 8px; top: 30%; width: min(48px, 36%); bottom: 8px; border-radius: 3px; background: var(--tlc); }
+.tl .a1 { top: 56%; height: 22%; }
 .tl .a1 svg { display: block; width: 100%; height: 100%; fill: var(--deep); }
-.tl .a2 { top: 77%; height: 9%; }
-.tl .a2 i { background: var(--deep); border-radius: 6px; }
-.tl .ph { position: absolute; top: 0; bottom: -6%; left: 30%; width: 3px; background: rgba(60, 0, 10, .3); }
-.tl .ph::before { content: ""; position: absolute; left: -9px; top: 4px; width: 21px; height: 16px; background: rgba(60, 0, 10, .3); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+.tl .a2 { top: 83%; height: 10%; }
+.tl .a2 i { background: var(--deep); border-radius: 4px; }
+.tl .ph { position: absolute; top: 0; bottom: 0; left: 30%; width: 2px; background: rgba(60, 0, 10, .22); }
+.tl .ph::before { content: ""; position: absolute; left: -7px; top: 0; width: 16px; height: 12px; background: rgba(60, 0, 10, .22); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
 .tl .ph { left: 62%; }
 
   /* the home card: the hero itself */
