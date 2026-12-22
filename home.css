@@ -105,7 +105,7 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 .fd p { margin: 0 0 8px; max-width: 32em; font: 500 16px/1.55 var(--body); color: var(--ink-2); }
 .fd .fsub { margin-bottom: 6px; font: 700 18px/1.35 var(--body); color: var(--ink); }
 .fd .fsub b { display: inline-block; font-variant-numeric: tabular-nums; }
-.fd ul { margin: 14px 0 24px; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+.fd ul { margin: 14px 0 24px; padding: 0; list-style: none; display: grid; gap: 7px; }
 .fd li { position: relative; padding-left: 16px; font: 600 14px/1.4 var(--body); color: var(--ink); }
 .fd li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; background: var(--red); }
 .fi .bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; }
@@ -125,7 +125,7 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
   .fshots { aspect-ratio: 4 / 3; }
   .fshots img { max-width: calc(100% - 28px); max-height: calc(100% - 28px); }
 }
-@media (max-width: 560px) { .fd > div { padding-left: 0; } .fd ul { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .fd > div { padding-left: 0; } }
 
 /* ---------- reveal as it scrolls in ---------- */
 @media (prefers-reduced-motion: no-preference) {
