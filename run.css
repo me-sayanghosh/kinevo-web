@@ -136,9 +136,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 6px 0 0;
+  padding: 0 14px 0 0;
   border: 0;
-  background: none;
+  border-radius: 999px;
+  background: rgba(7, 4, 5, 0.72);
   color: var(--cream);
   font: 500 12px/1 var(--mono);
   cursor: pointer;
@@ -154,6 +155,7 @@
   height: 34px;
   border-radius: 50%;
   border: 1.5px solid var(--line);
+  background: var(--night);
   transition: transform 0.4s var(--back), background 0.2s;
 }
 .backb svg { width: 16px; height: 16px; }
