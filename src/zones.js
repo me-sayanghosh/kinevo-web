@@ -1,11 +1,12 @@
-// The stretches of the road, in the order you scroll through them.
-// bg is the road, fg the ink printed on it, side the darker edge used for depth.
-// kind picks the outline drawing on the plate (see drawings.js), ui the two little cards that pop off it.
+// Kinevo's features, in the order the home page's tabs list them. Each has its own page (/timeline/ and
+// so on) and its own link-preview picture (brand/share.html).
+// On the home page: sub, the first four moves and the screenshots in shots.
+// In the picture: bg the card, fg the ink on it, side the darker edge used for depth; kind picks the outline
+// drawing on the plate (see drawings.js) and cap its caption, ui the two little cards, chips and more the pills.
 export const ZONES = [
   {
     key: 'timeline', bg: '#D7192F', fg: '#FFF4E2', side: '#8E0E20',
     sub: 'a real timeline, not a black box', kind: 'timeline', cap: 'every cut stays yours',
-    lab: 'the ai cuts. you can move every cut.',
     chips: ['trim', 'ripple', 'razor'], more: ['slip', 'slide', 'rate stretch'], ui: ['beat', 'undo'],
     shots: [{ src: 'timeline', w: 1600, h: 827, alt: 'The Kinevo timeline: five clips on the video track, two titles above, the ride\'s audio, whooshes on the cuts and wind underneath.' }],
     moves: [
@@ -23,7 +24,6 @@ export const ZONES = [
   {
     key: 'agents', bg: '#5A2A70', fg: '#FFF4E2', side: '#2E1240',
     sub: 'ask for the edit, watch it land', kind: 'chat', cap: 'cut it on the beat',
-    lab: 'runs on the ai plan you already have',
     chips: ['agents', 'your own plan', 'mcp'], more: ['edit by words', '15 recipes', 'reference styles'], ui: ['moved', 'drop'],
     shots: [{ src: 'gemini', w: 1100, h: 981, alt: 'Kinevo with a request ready to send: the Agents panel offers make the cuts faster and land them on the beat, add captions, a warm film look and sounds on the cuts, beside the program monitor showing every road has a story over a mountain road.' }],
     moves: [
@@ -41,7 +41,6 @@ export const ZONES = [
   {
     key: 'looks', bg: '#1D5FB0', fg: '#FFF4E2', side: '#0E3566',
     sub: '56 looks, layered like film', kind: 'looks', cap: 'warm stock, gold leak',
-    lab: 'each look is a stack you can open',
     chips: ['film', 'leaks', 'overlays'], more: ['transitions', '.cube luts', 'grain'], ui: ['stack', 'leak'],
     shots: [{ src: 'looks', w: 898, h: 930, alt: 'The Effects panel open on film stocks: warm portrait film, soft portrait film, evening film, vivid travel film and more, previewed on a motorbike.' }],
     moves: [
@@ -59,7 +58,6 @@ export const ZONES = [
   {
     key: 'sound', bg: '#F28C1B', fg: '#1E1412', side: '#9A5200',
     sub: '171 sounds that hit on the cut', kind: 'sound', cap: 'a whoosh on every cut',
-    lab: 'whoosh, typing and pop in one click',
     chips: ['whoosh', 'typing', 'pop'], more: ['risers', 'impacts', 'openverse'], ui: ['reels', 'mic'],
     shots: [{ src: 'sound', w: 1600, h: 693, alt: 'The timeline\'s sound: the ride\'s audio, a whoosh landing on every cut, and wind under the whole reel.' }],
     moves: [
@@ -77,7 +75,6 @@ export const ZONES = [
   {
     key: 'captions', bg: '#1F7A3A', fg: '#FFF4E2', side: '#0E4420',
     sub: 'captions that look designed', kind: 'captions', cap: 'one huge word',
-    lab: 'written on your mac, bengali and hindi too',
     chips: ['lockups', 'titles', 'fonts'], more: ['.srt', '.vtt', 'your fonts'], ui: ['lang', 'fonts'],
     shots: [{ src: 'captions', w: 898, h: 930, alt: 'The Captions panel: premium lockups such as lockup ink, lockup white, gilded and editor\'s cut, with styles from behind the person to neon, desi, retro and trends.' }],
     moves: [
@@ -95,7 +92,6 @@ export const ZONES = [
   {
     key: 'animate', bg: '#C98A3D', fg: '#1E1412', side: '#7A4F1C',
     sub: 'keyframes you can drag', kind: 'animate', cap: 'in, while, out',
-    lab: 'speed that follows the beat',
     chips: ['in', 'while', 'out'], more: ['speed curves', 'freeze', 'reverse'], ui: ['ramp', 'track'],
     shots: [{ src: 'animate', w: 896, h: 930, alt: 'The Animate panel: in, while and out moves, and keyframes for across, down, size, turn and opacity.' }],
     moves: [
@@ -113,7 +109,6 @@ export const ZONES = [
   {
     key: 'export', bg: '#FFB3C4', fg: '#1E1412', side: '#B8667F',
     sub: 'reels, tiktok, youtube. done.', kind: 'export', cap: 'exported. post it.',
-    lab: 'it runs while you keep editing',
     chips: ['reels', '4k', 'prores'], more: ['8k', 'hevc', 'sound only'], ui: ['queue', 'file'],
     shots: [{ src: 'export', w: 1400, h: 994, alt: 'The Export window: presets for Instagram Reel, TikTok, YouTube 1080p and 4K, 8K, HEVC, ProRes and audio only, with the format, size and quality settings beside a preview of the reel.' }],
     moves: [
@@ -131,7 +126,6 @@ export const ZONES = [
   {
     key: 'download', bg: '#FFF4E2', fg: '#1E1412', side: '#C9B79C', last: true,
     sub: 'on your own computer', kind: 'app', cap: 'get kinevo',
-    lab: 'every release, with its notes',
     chips: ['macos', 'windows', 'linux'], more: ['release notes', 'sha-256', 'older versions'], ui: ['dmg', 'notes'],
     moves: [
       'macos: a disk image, drag it to applications',
