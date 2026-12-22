@@ -6,6 +6,7 @@
   color-scheme: dark;
   --red: #D7192F; --red-deep: #B3122A; --cream: #FFF4E2; --paper-2: #F4E7D2;
   --ink: #1E1412; --ink-2: #6E5A4C; --crust: #C98A3D;
+  --yellow: #FBE003;
   --shade: rgba(60, 0, 10, .11); --night: #070405;
   --dim: rgba(255, 244, 226, .62); --line: rgba(255, 244, 226, .42);
   --display: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
@@ -25,12 +26,16 @@ button, input { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mono { font-family: var(--mono); font-weight: 500; }
 
-/* The wordmark, drawn from one SVG, in whatever colour it sits in. */
-.wm {
-  display: block; background: currentColor;
-  -webkit-mask: url(/assets/wordmark.svg) center / contain no-repeat;
-  mask: url(/assets/wordmark.svg) center / contain no-repeat;
+/* The wordmark: the letters in whatever colour it sits in, and the dot of the i, Kinevo's playhead,
+   always in yellow. Two layers of one box; set mask-position on .wm and both follow it. */
+.wm { display: block; position: relative; --dot: var(--yellow); -webkit-mask-position: center; mask-position: center; }
+.wm::before, .wm::after {
+  content: ""; position: absolute; inset: 0;
+  -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: inherit; mask-position: inherit;
 }
+.wm::before { background: currentColor; -webkit-mask-image: url(/assets/wordmark-letters.svg); mask-image: url(/assets/wordmark-letters.svg); }
+.wm::after { background: var(--dot); -webkit-mask-image: url(/assets/wordmark-dot.svg); mask-image: url(/assets/wordmark-dot.svg); }
 
 /* ---------- nav: the icon and two links ---------- */
 .nav {
