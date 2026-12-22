@@ -44,14 +44,12 @@ floor carries you through one coloured stretch per feature, and at the end cream
 | | |
 |---|---|
 | `src/zones.js` | the words, cards, callouts and lists for each stretch: edit the copy here |
-| `src/run.js` | the stage: camera, tilt, coloured floor, rising 3D words, ruler, rail |
-| `src/cards.js` | the cards that stand up, the lists on the floor, the photos and the callout line |
-| `src/mocks.js` | the small Kinevo panels drawn inside the cards |
-| `src/ending.js` | daybreak and the last card |
+| `src/road.js` | the road: camera, tilt, dotted ground, standing words, plates, lists, callout, rail, daybreak |
+| `src/drawings.js` | the outline drawings on the plates, the little cards that pop off them, the film gear beside the road |
 | `src/releases.js`, `src/get.js` | the newest release, and the buttons that download it for the visitor's system |
 | `download/` | the download page: every system, install help and release notes |
 | `styles.css` | colours, type, nav, buttons, footer (shared by every page) |
-| `run.css`, `cards.css`, `download.css` | the stage, the cards, the download page |
+| `road.css`, `download.css` | the road on the home page, the download page |
 
 Type is Sofia Sans Extra Condensed (display), Hanken Grotesk (text) and JetBrains Mono (labels), from Google Fonts.
 The photos in `assets/photos` come from the app's own previews; the light leaks are from Beachfront B-Roll (CC BY 3.0).

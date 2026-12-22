@@ -1,18 +1,41 @@
-import { createRun } from './run.js';
-import { addCards } from './cards.js';
-import { addEnding } from './ending.js';
+import { createRoad } from './road.js';
+import { ZONES, ABOUT } from './zones.js';
 import { wireDownloads } from './get.js';
 
 document.documentElement.classList.replace('no-js', 'js');
-const run = createRun();
-addCards(run);
-addEnding(run);
+
+// The grid under the road and the frames on the last screen: one for each stretch.
+const wd = document.getElementById('wd');
+wd.innerHTML = ZONES.map((z, i) =>
+  `<li style="--n:${i + 2}"><a href="#${z.key}" style="${z.last ? '--bg:#1E1412;--fg:#FFF4E2;--side:#000000' : `--bg:${z.bg};--fg:${z.fg};--side:${z.side}`}"><i>${String(i + 1).padStart(2, '0')}</i><em aria-hidden="true">→</em><b>${z.key}</b><span>${ABOUT[z.key]}</span></a></li>`).join('');
+document.getElementById('curtain').innerHTML = ZONES.map((z) =>
+  `<button class="bow" type="button" data-key="${z.key}" style="--bg:${z.bg};--fg:${z.fg}" aria-label="back to ${z.key}"><b>${z.key}</b></button>`).join('');
+
+// The second hero line sits under the first, however many lines the first takes.
+const hook = document.getElementById('hook'), hookp = document.getElementById('hookp');
+const placeHookp = () => { hookp.style.top = hook.offsetTop + hook.offsetHeight + 16 + 'px'; };
+placeHookp();
+new ResizeObserver(() => { placeHookp(); dispatchEvent(new Event('resize')); }).observe(hook);
+
+const road = createRoad();
 wireDownloads();
 
-// Links to a stretch of the runway, such as #sound, scroll to it.
+// Links to a stretch of the road, such as #sound, scroll to it.
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
-  if (a && run.go(a.getAttribute('href').slice(1))) e.preventDefault();
+  if (a && road.go(a.getAttribute('href').slice(1))) e.preventDefault();
+  const bow = e.target.closest('.bow');
+  if (bow) road.go(bow.dataset.key);
 });
-if (location.hash) run.go(location.hash.slice(1), true);
-addEventListener('hashchange', () => run.go(location.hash.slice(1)));
+document.getElementById('herobig').addEventListener('click', () => road.toEnd());
+document.getElementById('getnav').addEventListener('click', (e) => { e.preventDefault(); road.toEnd(); });
+if (location.hash) road.go(location.hash.slice(1), true);
+addEventListener('hashchange', () => road.go(location.hash.slice(1)));
+
+// The about section rises in once, and the small bar at the bottom steps aside for it.
+const about = document.getElementById('about');
+about.classList.add('abrv');
+const check = () => { if (about.getBoundingClientRect().top < innerHeight * 0.88) { about.classList.add('abin'); removeEventListener('scroll', check); } };
+addEventListener('scroll', check, { passive: true });
+check();
+new IntersectionObserver((e) => document.getElementById('legalbar').classList.toggle('off', e[0].isIntersecting)).observe(about);

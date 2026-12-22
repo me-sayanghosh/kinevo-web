@@ -16,15 +16,18 @@ test('every file a page links to is uploaded and exists', () => {
   }
 });
 
-test('the zones on the runway each have a mock and a photo', async () => {
-  const { ZONES } = await import('../src/zones.js');
-  const { MOCKS } = await import('../src/mocks.js');
-  const ids = new Set();
+test('every stretch of the road has its drawing, cards and a full list', async () => {
+  const { ZONES, ABOUT } = await import('../src/zones.js');
+  const src = read('src/drawings.js');
+  const keys = new Set();
   for (const z of ZONES) {
-    assert.ok(MOCKS[z.card.mock], `${z.id} has no mock`);
-    assert.ok(!ids.has(z.id), `${z.id} twice`);
-    ids.add(z.id);
-    assert.equal(z.more.items.length, 5);
+    assert.ok(!keys.has(z.key), `${z.key} twice`);
+    keys.add(z.key);
+    assert.ok(src.includes(`case '${z.kind}'`), `${z.key} has no drawing`);
+    for (const u of z.ui) assert.ok(new RegExp(`\\b${u}: \\(\\)`).test(src), `${z.key} has no card ${u}`);
+    assert.equal(z.moves.length, 9, `${z.key} lists ${z.moves.length}`);
+    assert.equal(z.chips.length, 3);
+    assert.ok(ABOUT[z.key], `${z.key} has no line under the road`);
   }
 });
 
