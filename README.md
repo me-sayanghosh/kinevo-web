@@ -10,7 +10,7 @@ npm test    # the release reader, the links and the runway's content
 
 ## Publishing
 
-The site is meant for Cloudflare Pages at `https://kinevo.pages.dev/`. After committing:
+The site is meant for Cloudflare Pages at `https://kinevo-app.pages.dev/`. After committing:
 
 ```sh
 npm run deploy
