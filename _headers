@@ -6,3 +6,8 @@
 
 /assets/*
   Cache-Control: public, max-age=604800
+
+# Link-preview pictures keep plain addresses (home.png), so a redrawn one must not sit in caches for a week.
+/assets/share/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600

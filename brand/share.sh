@@ -21,5 +21,3 @@ for n in $names; do
   test -s "$out"
   echo "$out"
 done
-# The pages' preview tags carry each picture's fingerprint: write them again for the new pictures.
-node tools/share-pages.mjs

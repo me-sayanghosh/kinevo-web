@@ -2,7 +2,6 @@
 // from src/share.js. Run it after changing src/share.js: node tools/share-pages.mjs
 // With --check it changes nothing and fails if any page is out of date (the tests run it this way).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { SHARE } from '../src/share.js';
 
@@ -20,14 +19,9 @@ const SITE_DATA = {
   ],
 };
 
-/** The picture's address with its fingerprint: a new picture gets a new address, so WhatsApp, Facebook and
-    the rest fetch it again instead of showing the one they cached (assets are cached for a week, too). */
-export const versioned = (image) =>
-  `${image}?v=${createHash('sha256').update(readFileSync(new URL('.' + image, root))).digest('hex').slice(0, 8)}`;
-
 /** The tags for one address: its title, description, canonical address and preview image. */
 export function shareTags({ path, title, description, image, alt }) {
-  const url = SHARE.site + path, img = SHARE.site + versioned(image);
+  const url = SHARE.site + path, img = SHARE.site + image;
   return [
     `<title>${esc(title)}</title>`,
     `<meta name="description" content="${esc(description)}">`,
