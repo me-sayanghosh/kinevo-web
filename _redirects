@@ -5,3 +5,12 @@
 /help            /download/#help  302
 /releases        https://github.com/me-sayanghosh/kinevo-releases/releases  302
 /latest          https://github.com/me-sayanghosh/kinevo-releases/releases/latest  302
+
+# Each stretch of the road has its own page, so its link shows its own preview.
+/timeline        /timeline/    301
+/gemini          /gemini/    301
+/looks           /looks/    301
+/sound           /sound/    301
+/captions        /captions/    301
+/animate         /animate/    301
+/export          /export/    301

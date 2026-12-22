@@ -45,10 +45,10 @@ test('the icons the manifest names exist, and favicon.ico holds three sizes', ()
 });
 
 test('every shared page has current preview tags and a 1200 by 630 picture', async () => {
-  const { pages, withTags } = await import('../tools/share-pages.mjs');
+  const { pages, render } = await import('../tools/share-pages.mjs');
   for (const page of pages()) {
-    const html = read(page.file);
-    assert.equal(withTags(html, page), html, `${page.file} is out of date: run node tools/share-pages.mjs`);
+    assert.equal(render(page, read), read(page.file), `${page.file} is out of date: run node tools/share-pages.mjs`);
+    assert.ok(deploy.includes(` ${page.file.split('/')[0]}`), `tools/deploy.sh does not upload ${page.file}`);
     const png = readFileSync(new URL(`..${page.image}`, import.meta.url));
     assert.equal(png.toString('ascii', 12, 16), 'IHDR', `${page.image} is not a PNG`);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630], page.image);

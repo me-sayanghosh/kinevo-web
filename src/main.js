@@ -29,7 +29,9 @@ document.addEventListener('click', (e) => {
 });
 document.getElementById('herobig').addEventListener('click', () => road.toEnd());
 document.getElementById('getnav').addEventListener('click', (e) => { e.preventDefault(); road.toEnd(); });
-if (location.hash) road.go(location.hash.slice(1), true);
+// A stretch's own page, such as /sound/, opens on that stretch.
+const start = location.hash.slice(1) || document.documentElement.dataset.start;
+if (start) { history.scrollRestoration = 'manual'; road.go(start, true); }
 addEventListener('hashchange', () => road.go(location.hash.slice(1)));
 
 // The about section rises in once, and the small bar at the bottom steps aside for it.
