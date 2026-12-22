@@ -1,4 +1,11 @@
 // The privacy and terms pages: the contents beside the text mark the section you are reading.
+// The contact page: the copy button puts the email address on the clipboard.
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'copied'; } catch { b.textContent = b.dataset.copy; }
+    setTimeout(() => { b.textContent = 'copy address'; }, 1800);
+  });
+}
 const links = [...document.querySelectorAll('.toc a')];
 const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
 if (links.length) {

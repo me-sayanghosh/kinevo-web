@@ -95,3 +95,18 @@
   .who tr { display: grid; padding: 12px 0; border-bottom: 1px solid rgba(30, 20, 18, .08); }
   .who td { padding: 2px 16px; border: 0; }
 }
+
+/* contact: email, for anything private */
+.mail { margin: 18px 0 0; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px 40px; align-items: center; padding: 34px 34px 32px; border-radius: 28px; background: var(--red); color: var(--cream); }
+.mail .eyebrow { margin: 0 0 8px; color: rgba(255, 244, 226, .75); }
+.mail h2 { margin: 0 0 12px; font: 900 64px/.85 var(--display); text-transform: lowercase; }
+.mail .mailtext > p:last-child { margin: 0; max-width: 30em; color: rgba(255, 244, 226, .9); font-size: 16px; }
+.mailgo { display: grid; gap: 18px; justify-items: start; }
+.mail .addr { color: var(--cream); font: 900 clamp(26px, 3.6vw, 52px)/1 var(--display); text-decoration: none; overflow-wrap: anywhere; border-bottom: 3px solid rgba(255, 244, 226, .35); padding-bottom: 6px; transition: border-color .2s; }
+.mail .addr:hover { border-color: var(--cream); }
+.mailbtns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.lg .mail .big { height: 54px; font-size: 24px; padding: 0 22px 0 20px; background: var(--cream); color: var(--red); box-shadow: 0 6px 0 var(--red-deep); text-decoration: none; }
+.mail .copy { height: 54px; padding: 0 20px; border: 2px solid rgba(255, 244, 226, .5); border-radius: 999px; background: none; color: var(--cream); font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
+.mail .copy:hover { border-color: var(--cream); background: rgba(255, 244, 226, .1); }
+.mail a:focus-visible, .mail button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+@media (max-width: 860px) { .mail { grid-template-columns: 1fr; padding: 26px 22px; } .mail h2 { font-size: 52px; } }
