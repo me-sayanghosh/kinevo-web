@@ -7,7 +7,9 @@ import { TRACK, zoneStart, smooth, shade } from './run.js';
 const CARD_AT = 2300;   // how far into its zone each card stands
 const LIST_AT = 2150;   // where the far end of the list on the floor lies, short of the card
 const PHOTO_AT = 1500;
-const CARD_W = 560, CARD_H = 760, CARD_SCALE = 0.62;
+const CARD_W = 560, CARD_H = 760;
+// On a phone the whole floor is drawn smaller, so the cards are made larger to stay readable.
+const cardScale = () => (innerWidth < 700 ? 0.92 : 0.62);
 
 const PHOTOS = {
   timeline: ['photo_rider.jpg', 'motorcycle2.jpg'],
@@ -96,7 +98,7 @@ export function addCards(run) {
       if (key !== c.key) {
         c.key = key;
         c.sheet.style.transform =
-          `translate3d(${-CARD_W / 2}px, 0, 2px) rotateX(${(-view.tilt * rise).toFixed(2)}deg) scale(${CARD_SCALE})`;
+          `translate3d(${-CARD_W / 2}px, 0, 2px) rotateX(${(-view.tilt * rise).toFixed(2)}deg) scale(${cardScale()})`;
         c.sheet.style.opacity = String(fade);
         c.sheet.classList.toggle('up', rise > 0.95 && fade > 0.9);
       }

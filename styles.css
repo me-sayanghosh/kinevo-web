@@ -226,6 +226,7 @@ button { font: inherit; color: inherit; }
   .nav .link { display: none; }
   .foot { display: none; }
   .hook { top: calc(var(--top) + 90px); }
+  .wm { font-size: 31vw; bottom: 16vh; }
   .hookp { top: calc(var(--top) + 100px + 2 * clamp(36px, 4.6vw, 70px)); }
 }
 
