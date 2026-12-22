@@ -111,7 +111,7 @@
   <div id="cam">
     <!-- 1 -->
     <div class="layer" id="s1">
-      <div id="plabel">kinevo agents · <i>gemini</i></div>
+      <div id="plabel">kinevo · <i>agents</i></div>
       <div id="prompt">
         <svg class="spark" viewBox="0 0 48 48"><path d="M24 2C25.5 15 33 22.5 46 24C33 25.5 25.5 33 24 46C22.5 33 15 25.5 2 24C15 22.5 22.5 15 24 2Z" fill="#be98ff"/></svg>
         <div class="txt"></div>
@@ -128,16 +128,16 @@
     <div class="layer" id="s4">
       <h1 class="kt" id="h4a" style="left:150px;top:96px;font-size:120px"></h1>
       <div id="panel">
-        <div class="bar">Agents <span>gemini · google ai pro</span></div>
+        <div class="bar">Agents <span>on your timeline</span></div>
         <div class="me">cut my ride into a reel</div>
-        <div class="who"><svg viewBox="0 0 48 48"><path d="M24 2C25.5 15 33 22.5 46 24C33 25.5 25.5 33 24 46C22.5 33 15 25.5 2 24C15 22.5 22.5 15 24 2Z" fill="#be98ff"/></svg>Gemini</div>
+        <div class="who"><svg viewBox="0 0 48 48"><path d="M24 2C25.5 15 33 22.5 46 24C33 25.5 25.5 33 24 46C22.5 33 15 25.5 2 24C15 22.5 22.5 15 24 2Z" fill="#be98ff"/></svg>Agent</div>
         <div id="steps"></div>
         <div id="reply">6 clips on the beat, a whoosh on every cut and a warm film look.<u>↶ Undo all of this reply</u></div>
       </div>
       <div id="keys"><div>⌘</div><div>Z</div></div>
     </div>
     <!-- 3 and 7: the name -->
-    <div class="layer" id="s3"><div class="brand" id="b3"></div><div id="tag3">the video editor where ai cuts on a real timeline</div><div id="stem3" class="abs"></div></div>
+    <div class="layer" id="s3"><div class="brand" id="b3"></div><div id="tag3">the video editor where agents cut on a real timeline</div><div id="stem3" class="abs"></div></div>
     <!-- 5 -->
     <div class="layer" id="s5">
       <h1 class="kt" id="h5" style="left:150px;top:300px;font-size:150px"></h1>
@@ -150,7 +150,7 @@
       <h1 class="kt" id="h6b" style="left:960px;top:500px;font-size:190px"></h1>
       <div id="sub6" class="mono" style="position:absolute;left:960px;top:740px;transform:translateX(-50%);font:500 30px var(--mono);color:rgba(255,244,226,.6);white-space:nowrap"></div>
     </div>
-    <div class="layer" id="s7"><div class="brand" id="b7"></div><div id="sub7">free for mac, windows and linux</div><div id="url7">kinevo-app.pages.dev</div></div>
+    <div class="layer" id="s7"><div class="brand" id="b7"></div><div id="sub7">for mac, windows and linux</div><div id="url7"></div></div>
     <svg id="cur" viewBox="0 0 64 80"><path d="M6 4L6 66L21 52L31 75L42 70L32 48L53 48Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/></svg>
   </div>
   <svg id="grain" width="2040" height="1200"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="1"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#gn)"/></svg>
@@ -240,8 +240,8 @@ const W4a = words($('#h4a'), [['ask', 0], ['for', 0], ['the', 0], ['edit.', 0], 
 const W5 = words($('#h5'), [['your', 0], ['reel,', 0]]);
 $('#h5').insertAdjacentHTML('beforeend', '<br>');
 const W5b = (() => { const h5 = $('#h5'); ['cut', 'on', 'the', 'beat.'].forEach((w) => h5.insertAdjacentHTML('beforeend', `<span class="r">${w}</span>${w === 'on' ? '<br>' : ''}`)); return [...h5.querySelectorAll('span.r')]; })();
-const W6a = words($('#h6a'), [['edit', 0], ['with', 0], ['the', 0], ['ai', 0]]);
-const W6b = words($('#h6b'), [['you', 0], ['already', 1], ['pay', 1], ['for.', 1]]);
+const W6a = words($('#h6a'), [['let', 0], ['the', 0], ['agents', 0]]);
+const W6b = words($('#h6b'), [['make', 1], ['the', 1], ['cut.', 1]]);
 
 // steps
 const STEPS = ['Reading the timeline', 'Looking at your footage', 'Whooshes on 5 cuts', 'Checking the result'];
@@ -391,7 +391,7 @@ function render(t) {
       const pin = P(t, D + 0.15, D + 0.55, E.back), pout = P(t, bt(9), bt(9.5));
       pill.style.opacity = clamp(pin * 2) * (1 - pout);
       const done = t >= bt(7.2);
-      pill.querySelector('span').textContent = done ? '6 cuts, on the beat' : 'Gemini is cutting your reel';
+      pill.querySelector('span').textContent = done ? '6 cuts, on the beat' : 'The agent is cutting your reel';
       const bump = done ? Math.exp(-(t - bt(7.2)) * 10) : 0;
       pill.style.transform = `translate(-50%, 0) scale(${(L(0.8, 1, pin) + bump * 0.08).toFixed(3)})`;
       pill.style.borderColor = done ? 'rgba(251,221,4,.6)' : 'rgba(190,152,255,.35)';
@@ -496,7 +496,7 @@ function render(t) {
     W6a.forEach((w, i) => land(w, t, t0 + [0, 0.5, 0.75, 1][i] * BT * 2));
     W6b.forEach((w, i) => land(w, t, bt(36) + [0, 0.5, 1, 1.5][i] * BT * 2));
     const sb = $('#sub6');
-    sb.textContent = 'gemini with google ai pro  ·  your own claude';
+    sb.textContent = '';
     const k = P(t, bt(38.5), bt(39.2), E.expo);
     sb.style.opacity = k; sb.style.transform = `translate(-50%, ${((1 - k) * 14).toFixed(1)}px)`;
     glow = `radial-gradient(ellipse 50% 40% at 50% 50%, rgba(215,25,47,${(0.12 + 0.06 * P(t, bt(36), bt(37))).toFixed(3)}), transparent 72%)`;

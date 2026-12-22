@@ -4,12 +4,12 @@ export const SHARE = {
   site: 'https://kinevo-app.pages.dev',
   home: {
     title: 'Kinevo · the video editor where AI cuts on a real timeline',
-    description: 'Ask Gemini or Claude for the edit, and every cut lands on a real timeline you can change by hand. Free for macOS, Windows and Linux.',
+    description: 'Ask Gemini or Claude for the edit, and every cut lands on a real timeline you can change by hand. For macOS, Windows and Linux.',
     image: '/assets/share/home.png',
   },
   download: {
     title: 'Download Kinevo · macOS, Windows and Linux',
-    description: 'The newest Kinevo for macOS, Windows and Linux. Free. Every release, with its notes and checksums.',
+    description: 'The newest Kinevo for macOS, Windows and Linux. Every release, with its notes and checksums.',
     image: '/assets/share/download.png',
   },
   // One for each feature, at /<key>/, which opens the home page on that tab. The last is the download page itself.
@@ -25,7 +25,7 @@ export const SHARE = {
   // The pages under the footer, at /<key>/, each with its own picture.
   pages: {
     privacy: { title: 'Privacy · Kinevo', description: 'No Kinevo account, no analytics, no tracking. Your footage stays on your computer, and AI runs on your own Google or Claude account.' },
-    terms: { title: 'Terms of use · Kinevo', description: 'Kinevo is free for personal and commercial work. Your videos stay yours. The rules for the app and this website, in plain words.' },
+    terms: { title: 'Terms of use · Kinevo', description: 'Kinevo is for personal and commercial work. Your videos stay yours. The rules for the app and this website, in plain words.' },
     contact: { title: 'Contact · Kinevo', description: 'Report a bug, share an idea, or ask about privacy, on GitHub or by email.' },
   },
 };

@@ -108,7 +108,7 @@
          <span class="big"><span class="hand"><svg><use href="#hand"/></svg></span><span class="lbl"><b>get kinevo</b></span></span>`;
     } else if (key === 'download') {
       card.className = 'card dl';
-      card.innerHTML = `<img class="mark" src="/assets/logo.svg" alt=""><p class="eyebrow">free · macos · windows · linux</p>
+      card.innerHTML = `<img class="mark" src="/assets/logo.svg" alt=""><p class="eyebrow">macos · windows · linux</p>
         <h1>download <em>kinevo</em></h1>
         <div class="plats"><span class="red">get kinevo</span><span>macos</span><span>windows</span><span>linux</span></div>
         <div class="curtain">${ZONES.map((z) => `<span class="bow" style="--bg:${z.bg};--fg:${z.fg}" data-zone="${z.key}"><b>${z.key}</b></span>`).join('')}</div>
@@ -116,7 +116,7 @@
     } else if (SHARE.pages[key]) {
       const PG = {
         privacy: { eyebrow: 'privacy policy', h: 'your<em>privacy</em>', points: ['No Kinevo account.', 'No analytics or tracking.', 'Footage stays on your computer.', 'AI on your own account.'] },
-        terms: { eyebrow: 'terms of use', h: 'the<em>terms</em>', points: ['Free, for personal and paid work.', 'Your videos are yours.', 'Follow the AI services’ terms.', 'As is, no warranty.'] },
+        terms: { eyebrow: 'terms of use', h: 'the<em>terms</em>', points: ['For personal and paid work.', 'Your videos are yours.', 'Follow the AI services’ terms.', 'As is, no warranty.'] },
         contact: { eyebrow: 'contact', h: 'say<em>hello</em>', ways: [['a bug', 'report it', '#D7192F', '#FFF4E2', '#8E0E20'], ['an idea', 'share it', '#5A2A70', '#FFF4E2', '#2E1240'], ['privacy', 'ask us', '#1E1412', '#FFF4E2', '#000']] },
       }[key];
       card.className = 'card pg';

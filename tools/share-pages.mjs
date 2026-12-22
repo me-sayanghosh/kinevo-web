@@ -37,7 +37,7 @@ export function shareTags({ path, title, description, image, alt }) {
 export function pages() {
   return [
     { file: 'index.html', path: '/', ...SHARE.home, alt: 'The Kinevo wordmark on red, under the line: what if your timeline edited itself?' },
-    { file: 'download/index.html', path: '/download/', ...SHARE.download, alt: 'Download Kinevo, free for macOS, Windows and Linux.' },
+    { file: 'download/index.html', path: '/download/', ...SHARE.download, alt: 'Download Kinevo for macOS, Windows and Linux.' },
     ...Object.entries(SHARE.pages).map(([key, p]) => ({
       file: `${key}/index.html`, path: `/${key}/`, image: `/assets/share/${key}.png`, ...p,
       alt: `${p.title.split(' · ')[0]}, Kinevo: ${p.description.split('. ')[0]}.`,

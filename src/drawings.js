@@ -132,7 +132,7 @@ export const UI = {
   queue: () => `${I.ring}<span>2 in line</span>`,
   file: () => `${I.check}<span>reel.mp4</span>`,
   dmg: () => `${I.down}<span class="col"><small>kinevo-macos.dmg</small><span>download</span></span>`,
-  free: () => `<span class="st">free</span><span>no card</span>`,
+  notes: () => `${I.check}<span>release notes</span>`,
 };
 
 // Line drawings of film gear for the roadside, drawn on a 200 by 200 grid.

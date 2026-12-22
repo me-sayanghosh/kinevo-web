@@ -130,9 +130,9 @@ export const ZONES = [
   },
   {
     key: 'download', bg: '#FFF4E2', fg: '#1E1412', side: '#C9B79C', last: true,
-    sub: 'free, on your own computer', kind: 'app', cap: 'get kinevo',
+    sub: 'on your own computer', kind: 'app', cap: 'get kinevo',
     lab: 'every release, with its notes',
-    chips: ['macos', 'windows', 'linux'], more: ['release notes', 'sha-256', 'older versions'], ui: ['dmg', 'free'],
+    chips: ['macos', 'windows', 'linux'], more: ['release notes', 'sha-256', 'older versions'], ui: ['dmg', 'notes'],
     moves: [
       'macos: a disk image, drag it to applications',
       'windows: a zip, then run kinevo.exe',
@@ -159,5 +159,5 @@ export const ABOUT = {
   captions: 'captions written on your mac, set in lockups that look designed.',
   animate: 'in, while and out moves, speed ramps and tracking you can drag.',
   export: 'reels, tiktok and youtube presets, up to 8k, while you keep editing.',
-  download: 'free for macos, windows and linux, every release with its notes.',
+  download: 'for macos, windows and linux, every release with its notes.',
 };
