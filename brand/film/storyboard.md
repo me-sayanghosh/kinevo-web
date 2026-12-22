@@ -109,7 +109,7 @@ Every sound is a recording by a person: the 16 Pixabay effects plus Kinevo's own
 ## Revision: a sharper second half
 
 - The ending is rebuilt in overlay.js. The real logo SVG appears in its original red (#D30100) and yellow (#FBE003),
-  next to the site's own "kinevo" wordmark (assets/wordmark.svg). Its playhead dot drops in last.
+  next to the "kinevo" wordmark (assets/brand/kinevo-wordmark-cream.svg). Its playhead dot drops in last.
   The 3D layer only adds the light, a thin shockwave and sparks behind them.
 - "cut on the beat.", the phone's callouts, "every cut / stays yours." and the feature words are now drawn
   as HTML and SVG over the WebGL frame: vector-sharp, in the site's fonts. The renderer captures the whole page.
