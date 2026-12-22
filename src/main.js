@@ -152,7 +152,7 @@ const chaps = [...document.querySelectorAll('#chap li')];
 const marks = chaps.map((li) => +li.querySelector('button').dataset.t);
 let ticking = 0;
 const chapters = () => {
-  const t = demo.currentTime, d = demo.duration || 33;
+  const t = demo.currentTime, d = demo.duration || 21.5;
   chaps.forEach((li, k) => {
     const a = marks[k], b = marks[k + 1] ?? d;
     li.querySelector('i').style.setProperty('--f', Math.min(1, Math.max(0, (t - a) / (b - a))).toFixed(3));
@@ -176,7 +176,7 @@ snd.addEventListener('click', () => {
   demo.muted = !on;
   snd.setAttribute('aria-pressed', String(on));
   snd.querySelector('span').textContent = on ? 'sound off' : 'sound on';
-  if (on) { if (demo.currentTime > 30) demo.currentTime = 0; demo.play().catch(() => {}); }
+  if (on) { if (demo.currentTime > 19) demo.currentTime = 0; demo.play().catch(() => {}); }
 });
 
 
