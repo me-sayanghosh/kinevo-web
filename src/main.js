@@ -31,6 +31,12 @@ panels.innerHTML = FEATURES.map((z, i) => `
   </article>`).join('');
 
 const tabEls = [...tabs.children];
+// Hidden tabs fetch their screens as the features come near, so switching never shows an empty card.
+new IntersectionObserver((e, o) => {
+  if (!e[0].isIntersecting) return;
+  panels.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+  o.disconnect();
+}, { rootMargin: '900px 0px' }).observe(panels);
 let current = 0, timer = 0, auto = !still, inFeatures = false, where = 'hero';
 function show(i, { focus = false, user = false } = {}) {
   current = (i + FEATURES.length) % FEATURES.length;
