@@ -9,6 +9,30 @@ const $ = (s, r = document) => r.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 wireDownloads();
 
+/* ---------- numbers count up from zero as they come into view ---------- */
+const fmt = (n) => n.toLocaleString('en-US');
+function countUp(el, ms = 1600) {
+  const to = +el.dataset.count;
+  if (still || !to) { el.textContent = fmt(to); return; }
+  // Hold the final width, so the line doesn't move while the digits change.
+  el.style.minWidth = `${el.getBoundingClientRect().width}px`;
+  const t0 = performance.now();
+  cancelAnimationFrame(el._raf);
+  const step = (t) => {
+    const k = Math.min(1, (t - t0) / ms);
+    el.textContent = fmt(Math.round(to * (1 - Math.pow(1 - k, 4))));
+    if (k < 1) el._raf = requestAnimationFrame(step);
+  };
+  el.textContent = '0';
+  el._raf = requestAnimationFrame(step);
+}
+const counted = new IntersectionObserver((es) => es.forEach((e) => {
+  if (!e.isIntersecting) return;
+  countUp(e.target, e.target.dataset.count > 999 ? 2000 : 1500);
+  counted.unobserve(e.target);
+}), { threshold: 0.6 });
+document.querySelectorAll('.facts [data-count]').forEach((el) => counted.observe(el));
+
 /* ---------- features: a list that opens one at a time, beside the real screen ---------- */
 const FEATURES = ZONES.filter((z) => z.shots);
 const flist = $('#flist'), fshots = $('#fshots'), fname = $('#fname');
@@ -17,7 +41,7 @@ flist.innerHTML = FEATURES.map((z, i) => `
   <div class="fi" data-zone="${z.key}">
     <h3 class="fh"><button type="button" id="tab-${z.key}" aria-expanded="false" aria-controls="p-${z.key}"><span class="fn mono">${String(i + 1).padStart(2, '0')}</span><span class="ft">${label(z)}</span></button></h3>
     <div class="fd" id="p-${z.key}" role="region" aria-labelledby="tab-${z.key}"><div>
-      <p class="fsub">${z.sub}</p>
+      <p class="fsub">${z.sub.replace(/^(\d+)/, '<b data-count="$1">$1</b>')}</p>
       <p>${ABOUT[z.key]}</p>
       <ul>${z.moves.slice(0, 4).map((m) => `<li>${m}</li>`).join('')}</ul>
     </div></div>
@@ -40,6 +64,7 @@ function show(i, { focus = false, user = false } = {}) {
   items.forEach((it, k) => { const on = k === current; it.classList.toggle('on', on); tabEls[k].setAttribute('aria-expanded', on); });
   fshots.querySelectorAll('img').forEach((img) => img.classList.toggle('on', img.dataset.zone === key));
   fname.textContent = `kinevo · ${label(FEATURES[current])}`;
+  items[current].querySelectorAll('[data-count]').forEach((n) => countUp(n, 900));
   if (focus) tabEls[current].focus();
   if (user) auto = false;
   if (inFeatures) setAddress();
@@ -148,24 +173,3 @@ document.addEventListener('click', (e) => {
     $('.go', c).firstChild.textContent = `${file.name.slice(file.name.indexOf('.'))} · ${megabytes(file.size)} `;
   }
 })();
-
-/* ---------- the ask box types a request, the way someone would ---------- */
-const typed = $('#typed');
-const asks = ['make the cuts land on the beat', 'give it a warm film look', 'add a whoosh on every cut', 'caption what i say, big and bold'];
-if (typed) {
-  if (still) typed.textContent = asks[0];
-  else {
-    let n = 0, live = false, run = 0;
-    const type = async () => {
-      const id = ++run;
-      while (live && id === run) {
-        const text = asks[n++ % asks.length];
-        for (let i = 1; i <= text.length && live && id === run; i++) { typed.textContent = text.slice(0, i); await new Promise((r) => setTimeout(r, 38 + Math.random() * 40)); }
-        await new Promise((r) => setTimeout(r, 1900));
-        for (let i = text.length; i >= 0 && live && id === run; i--) { typed.textContent = text.slice(0, i); await new Promise((r) => setTimeout(r, 14)); }
-        await new Promise((r) => setTimeout(r, 300));
-      }
-    };
-    new IntersectionObserver((e) => { const was = live; live = e[0].isIntersecting; if (live && !was) type(); }).observe(typed.closest('.asker'));
-  }
-}

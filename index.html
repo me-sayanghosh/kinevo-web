@@ -80,11 +80,11 @@
 
     <section class="facts" aria-label="Kinevo in numbers">
       <ul>
-        <li><b>56</b><span>looks, layered like film</span></li>
-        <li><b>171</b><span>sounds that hit on the cut</span></li>
-        <li><b>36</b><span>title styles</span></li>
-        <li><b>8k</b><span>exports, while you edit</span></li>
-        <li><b>3</b><span>systems: mac, windows, linux</span></li>
+        <li><b data-count="56">56</b><span>looks, layered like film</span></li>
+        <li><b data-count="171">171</b><span>sounds that hit on the cut</span></li>
+        <li><b data-count="36">36</b><span>title styles</span></li>
+        <li><b data-count="7680">7,680</b><span>pixels a side: exports up to 8k, while you edit</span></li>
+        <li><b data-count="3">3</b><span>systems: mac, windows, linux</span></li>
       </ul>
     </section>
 
@@ -108,27 +108,29 @@
         <header class="sechead rv">
           <p class="eyebrow mono">ai edits</p>
           <h2 id="aih">use the ai you <em>already pay for.</em></h2>
-          <p class="lede">kinevo doesn’t sell you another ai subscription. it connects to the one you have, and the ai edits the timeline the way you would: real cuts, real clips, one undo away.</p>
+          <p class="lede">kinevo doesn’t sell you another ai subscription. it connects to the one you have, and the ai edits your timeline the way you would.</p>
         </header>
         <div class="aigrid">
-          <div class="who rv">
-            <article class="acct" style="--bg:#5A2A70">
-              <p class="mono">google</p>
-              <h3>gemini</h3>
-              <p>sign in with your google ai pro or ultra plan through google’s antigravity, or paste a gemini api key. it stays in your system keychain.</p>
-              <ul><li>edits by plain words</li><li>matches a reference video</li><li>15 recipes, on the beat</li></ul>
-            </article>
-            <article class="acct" style="--bg:#C98A3D">
-              <p class="mono">anthropic</p>
-              <h3>claude</h3>
-              <p>press connect in the agents panel, and claude desktop or claude code edits from its own app, on your own account. no claude password ever reaches kinevo.</p>
-              <ul><li>claude desktop</li><li>claude code</li><li>over mcp</li></ul>
-            </article>
+          <div class="aitext rv">
+            <dl class="conn">
+              <div>
+                <dt>gemini</dt>
+                <dd><p>sign in with your google ai pro or ultra plan through google’s antigravity, or paste a gemini api key. the key stays in your system keychain.</p><p class="meta mono">google ai pro · ultra · api key</p></dd>
+              </div>
+              <div>
+                <dt>claude</dt>
+                <dd><p>press connect in the agents panel, and claude desktop or claude code edits from its own app, on your own account. no claude password reaches kinevo.</p><p class="meta mono">claude desktop · claude code · mcp</p></dd>
+              </div>
+            </dl>
+            <ul class="sure">
+              <li><b>real cuts</b><span>every change the ai makes is a clip on your timeline.</span></li>
+              <li><b>one undo</b><span>take back any change, whoever made it.</span></li>
+              <li><b>your rules</b><span>lock a clip or a track, and the ai leaves it alone.</span></li>
+            </ul>
           </div>
-          <figure class="asker rv">
-            <img src="/assets/app/ask.jpg" width="590" height="760" alt="The Agents panel in Kinevo, asking what this video should be, with ready requests: make the cuts faster and land them on the beat, add captions for what is said, give the whole video a warm film look, add sounds to the cuts and movements." loading="lazy">
-            <div class="prompt" aria-hidden="true"><span id="typed"></span><i class="caret"></i><b><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>
-            <figcaption class="mono">the ai sees your timeline, then edits it. every change shows in history, with who made it.</figcaption>
+          <figure class="aiwin rv">
+            <div class="fbar" aria-hidden="true"><i></i><i></i><i></i><span>kinevo · agents</span></div>
+            <img src="/assets/app/ask.jpg" width="590" height="640" alt="The Agents panel in Kinevo, asking what this video should be, with ready requests: make the cuts faster and land them on the beat, add captions for what is said, give the whole video a warm film look, add sounds to the cuts and movements." loading="lazy">
           </figure>
         </div>
       </div>
