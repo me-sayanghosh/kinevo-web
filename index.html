@@ -56,7 +56,7 @@
   <main>
     <section class="hero" id="hero" aria-labelledby="hook">
       <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <a class="pill" href="#ai"><b>new</b>claude edits your timeline too <span aria-hidden="true">→</span></a>
+      <a class="pill" href="#ai"><b>new</b>agents edit your timeline too <span aria-hidden="true">→</span></a>
       <h1 class="hook" id="hook">what if your timeline edited itself?</h1>
       <p class="hookp">kinevo is the video editor for reels. ask gemini or claude for the edit, and every cut lands on a real timeline you can change.</p>
       <span class="wm herowm" role="img" aria-label="kinevo"></span>
@@ -70,12 +70,15 @@
     <section class="product" id="product" aria-label="Kinevo, editing a bike reel">
       <figure class="window" id="window">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>kinevo · full throttle</span></div>
-        <img src="/assets/app/editor.jpg" width="2400" height="1500" alt="Kinevo editing a vertical bike reel: clips, titles, whooshes and wind on the timeline, the program monitor showing the line every road has a story over a mountain road, and the Agents panel ready to take a request.">
-        <i class="dot d1" aria-hidden="true"></i><span class="tag t1"><b>1</b>every cut is a real clip</span>
-        <i class="dot d2" aria-hidden="true"></i><span class="tag t2"><b>2</b>titles that look designed</span>
-        <i class="dot d3" aria-hidden="true"></i><span class="tag t3"><b>3</b>ask gemini or claude</span>
+        <video id="demo" muted playsinline loop preload="metadata" width="1600" height="1000" poster="/assets/video/demo-poster.jpg" aria-label="Kinevo in use: scrubbing a bike reel on the timeline, giving a clip the Evening film look, browsing caption styles, then picking the TikTok export preset."><source src="/assets/video/demo.mp4" type="video/mp4"></video>
       </figure>
-      <figcaption class="cap mono">a real kinevo screen: a bike reel, cut on the beat, with a whoosh on every cut.</figcaption>
+      <ol class="chap" id="chap" aria-label="What the video shows">
+        <li><button type="button" data-t="0"><b class="mono">01</b>scrub the reel<i aria-hidden="true"></i></button></li>
+        <li><button type="button" data-t="6.1"><b class="mono">02</b>a film look in one click<i aria-hidden="true"></i></button></li>
+        <li><button type="button" data-t="16.3"><b class="mono">03</b>captions that look designed<i aria-hidden="true"></i></button></li>
+        <li><button type="button" data-t="20.1"><b class="mono">04</b>export for reels<i aria-hidden="true"></i></button></li>
+      </ol>
+      <p class="cap mono">recorded in kinevo. no mockups, no sped-up footage.</p>
     </section>
 
     <section class="facts" aria-label="Kinevo in numbers">
@@ -124,17 +127,66 @@
                 <dd><p>press connect in the agents panel, and claude desktop or claude code edits from its own app, on your own account. no claude password reaches kinevo.</p><p class="meta mono">claude desktop · claude code · mcp</p></dd>
               </div>
             </dl>
-            <ul class="sure">
-              <li><b>real cuts</b><span>every change the ai makes is a clip on your timeline.</span></li>
-              <li><b>one undo</b><span>take back any change, whoever made it.</span></li>
-              <li><b>your rules</b><span>lock a clip or a track, and the ai leaves it alone.</span></li>
-            </ul>
           </div>
-          <figure class="aiwin rv">
+          <figure class="aiwin rv" id="aiwin">
+            <div class="awwin">
             <div class="fbar" aria-hidden="true"><i></i><i></i><i></i><span>kinevo · agents</span></div>
-            <img src="/assets/app/ask.jpg" width="590" height="640" alt="The Agents panel in Kinevo, asking what this video should be, with ready requests: make the cuts faster and land them on the beat, add captions for what is said, give the whole video a warm film look, add sounds to the cuts and movements." loading="lazy">
+            <div class="aww">
+              <div class="aw" aria-hidden="true">
+                <div class="aw-top">
+                  <div class="aw-prog">
+                    <div class="aw-tab"><b>Program</b></div>
+                    <div class="aw-pic"><img src="/assets/app/reel-before.jpg" alt="" width="360" height="640" loading="lazy"><img class="aw-after" src="/assets/app/reel-after.jpg" alt="" width="360" height="640" loading="lazy"></div>
+                    <div class="aw-tc"><span>00:03:27</span><span>00:08:00</span></div>
+                  </div>
+                  <div class="aw-chat">
+                    <div class="aw-tab"><b class="on">Chat</b><b>History</b><b>Context</b></div>
+                    <div class="aw-log" id="awlog"></div>
+                    <div class="aw-in"><p><span id="awtext"></span><i class="aw-caret"></i><em id="awhint">Describe an edit</em></p><div class="aw-foot"><span>Automatic · Sees your timeline</span><b id="awsend"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></b></div></div>
+                    <div class="aw-ext" id="awext"><p class="mono">meanwhile, in claude desktop</p><p id="awextt"></p></div>
+                  </div>
+                </div>
+                <div class="aw-tl">
+                  <div class="aw-heads"><span></span><span>V2</span><span>V1</span><span>A1 <svg class="aw-lock" viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span><span>A2</span></div>
+                  <div class="aw-tracks">
+                    <div class="aw-ruler"><span>00:00</span><span>00:02</span><span>00:04</span><span>00:06</span><div class="aw-beats"></div></div>
+                    <div class="aw-lane t"><div class="aw-clip ti" style="left:3%;width:15%">Full throttle</div><div class="aw-clip ti" style="left:43%;width:20%">Every road has a…</div></div>
+                    <div class="aw-lane v1">
+                      <div class="aw-clip vc"><b>bike-at-the-pass</b><i style="background-image:url(/assets/app/th-bike-at-the-pass.jpg)"></i></div>
+                      <div class="aw-clip vc"><b>rider-at-lamkhang</b><i style="background-image:url(/assets/app/th-rider-at-lamkhang.jpg)"></i></div>
+                      <div class="aw-clip vc"><b>road-to-dolpa</b><i style="background-image:url(/assets/app/th-road-to-dolpa.jpg)"></i></div>
+                      <div class="aw-clip vc"><b>river-bend</b><i style="background-image:url(/assets/app/th-river-bend.jpg)"></i></div>
+                      <div class="aw-clip vc"><b>night-market</b><i style="background-image:url(/assets/app/th-night-market.jpg)"></i></div>
+                    </div>
+                    <div class="aw-lane a1"><div class="aw-clip au" style="left:0;width:100%"><b>full-throttle-mix.wav</b><svg class="aw-wave" preserveAspectRatio="none"></svg></div></div>
+                    <div class="aw-lane a2"><div class="aw-clip au wh"><svg class="aw-wave" preserveAspectRatio="none"></svg></div><div class="aw-clip au wh"><svg class="aw-wave" preserveAspectRatio="none"></svg></div><div class="aw-clip au wh"><svg class="aw-wave" preserveAspectRatio="none"></svg></div><div class="aw-clip au wh"><svg class="aw-wave" preserveAspectRatio="none"></svg></div></div>
+                    <i class="aw-ph"></i>
+                  </div>
+                </div>
+                <svg class="aw-ptr" viewBox="0 0 14 21"><path d="M1 1v16l4.2-3.8 2.9 6.4 2.6-1.1-2.8-6.2H13z"/></svg>
+              </div>
+            </div>
+            </div>
+            <figcaption class="aicap mono">three requests, acted out on the real agents panel: gemini warms the look, claude adds whooshes from its own app, and one undo takes a whole reply back.</figcaption>
           </figure>
         </div>
+        <ol class="sure" id="sure">
+          <li>
+            <div class="sv" aria-hidden="true"><span class="sv-clip"><i>fx</i>road-to-dolpa</span><span class="sv-clip"><i>fx</i>river-bend</span></div>
+            <b>real cuts</b>
+            <p>every change an agent makes is a clip on your timeline, the same as one you put there. open it, trim it, keep it.</p>
+          </li>
+          <li>
+            <div class="sv" aria-hidden="true"><kbd>⌘</kbd><kbd>Z</kbd><span class="sv-undo"><svg viewBox="0 0 16 16"><path d="M5 4 2 7l3 3M2.5 7H10a3.5 3.5 0 0 1 0 7H7"/></svg>Undo all of this reply</span></div>
+            <b>one undo</b>
+            <p>take back a whole reply in one click, or any single change with ⌘z, whichever agent made it. the timeline goes back to how it was before you asked.</p>
+          </li>
+          <li>
+            <div class="sv" aria-hidden="true"><span class="sv-track"><span>A1</span>Music<svg viewBox="0 0 16 16"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span></div>
+            <b>your rules</b>
+            <p>lock a clip or a track and every agent leaves it alone. the music you cut to stays exactly where you put it.</p>
+          </li>
+        </ol>
       </div>
     </section>
 

@@ -3,6 +3,7 @@ import { ZONES, ABOUT, zonePath } from './zones.js';
 import { wireDownloads } from './get.js';
 import { SHARE } from './share.js';
 import { releases, detectPlatform, latestFor, megabytes } from './releases.js';
+import './agents.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 const $ = (s, r = document) => r.querySelector(s);
@@ -144,7 +145,30 @@ if (!still) {
   addEventListener('resize', lean);
   lean();
 }
-new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { win.classList.add('lit'); o.disconnect(); } }, { threshold: 0.45 }).observe(win);
+
+/* ---------- the demo plays while it can be seen; its chapters follow it ---------- */
+const demo = $('#demo');
+const chaps = [...document.querySelectorAll('#chap li')];
+const marks = chaps.map((li) => +li.querySelector('button').dataset.t);
+let ticking = 0;
+const chapters = () => {
+  const t = demo.currentTime, d = demo.duration || 26.4;
+  chaps.forEach((li, k) => {
+    const a = marks[k], b = marks[k + 1] ?? d;
+    li.querySelector('i').style.setProperty('--f', Math.min(1, Math.max(0, (t - a) / (b - a))).toFixed(3));
+    li.classList.toggle('on', t >= a && t < b);
+  });
+  ticking = demo.paused ? 0 : requestAnimationFrame(chapters);
+};
+demo.addEventListener('play', () => { ticking ||= requestAnimationFrame(chapters); });
+demo.addEventListener('seeked', chapters);
+chaps.forEach((li, k) => li.querySelector('button').addEventListener('click', () => {
+  demo.currentTime = marks[k];
+  demo.play().catch(() => {});
+}));
+if (!still) {
+  new IntersectionObserver(([e]) => { e.isIntersecting ? demo.play().catch(() => {}) : demo.pause(); }, { threshold: 0.35 }).observe(demo);
+}
 
 /* ---------- reveal, and the nav's shadow once the page moves ---------- */
 const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
