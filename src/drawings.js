@@ -148,5 +148,5 @@ const GEAR = {
 };
 export const GEAR_KEYS = Object.keys(GEAR);
 export function gear(key) {
-  return `<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,244,226,.85)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GEAR[key]}<path d="M10 192h180" stroke-dasharray="2 6"/></svg>`;
+  return `<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,244,226,.9)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GEAR[key]}<path d="M10 192h180" stroke-dasharray="2 6"/></svg>`;
 }
