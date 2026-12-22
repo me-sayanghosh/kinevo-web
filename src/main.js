@@ -162,7 +162,19 @@ const chapters = () => {
 };
 demo.addEventListener('play', () => { ticking ||= requestAnimationFrame(chapters); });
 demo.addEventListener('seeked', chapters);
-chaps.forEach((li, k) => li.querySelector('button').addEventListener('click', () => {
+// The host answers range requests with the whole file, so a streamed video can't seek. The first
+// jump loads the film once as a local copy (usually from the cache), which seeks anywhere.
+let local = null;
+const seekable = () => {
+  if (demo.seekable.length && demo.seekable.end(0) > 1) return Promise.resolve();
+  local ||= fetch(demo.currentSrc).then((r) => r.blob()).then((b) => new Promise((ok) => {
+    demo.addEventListener('loadedmetadata', ok, { once: true });
+    demo.src = URL.createObjectURL(b);
+  }));
+  return local;
+};
+chaps.forEach((li, k) => li.querySelector('button').addEventListener('click', async () => {
+  await seekable().catch(() => {});
   demo.currentTime = marks[k];
   demo.play().catch(() => {});
 }));
@@ -176,7 +188,7 @@ snd.addEventListener('click', () => {
   demo.muted = !on;
   snd.setAttribute('aria-pressed', String(on));
   snd.querySelector('span').textContent = on ? 'sound off' : 'sound on';
-  if (on) { if (demo.currentTime > 19) demo.currentTime = 0; demo.play().catch(() => {}); }
+  if (on) { if (demo.currentTime > 19) seekable().then(() => { demo.currentTime = 0; }).catch(() => {}); demo.play().catch(() => {}); }
 });
 
 
