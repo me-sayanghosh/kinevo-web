@@ -9,7 +9,7 @@ const wd = document.getElementById('wd');
 wd.innerHTML = ZONES.map((z, i) =>
   `<li style="--n:${i + 2}"><a href="${zonePath(z)}" data-zone="${z.key}" style="${z.last ? '--bg:#1E1412;--fg:#FFF4E2;--side:#000000' : `--bg:${z.bg};--fg:${z.fg};--side:${z.side}`}"><i>${String(i + 1).padStart(2, '0')}</i><em aria-hidden="true">→</em><b>${z.key}</b><span>${ABOUT[z.key]}</span></a></li>`).join('');
 document.getElementById('curtain').innerHTML = ZONES.map((z) =>
-  `<button class="bow" type="button" data-key="${z.key}" style="--bg:${z.bg};--fg:${z.fg}" aria-label="back to ${z.key}"><b>${z.key}</b></button>`).join('');
+  `<a class="bow" href="${zonePath(z)}" data-zone="${z.key}" style="--bg:${z.bg};--fg:${z.fg}" aria-label="back to ${z.key}"><b>${z.key}</b></a>`).join('');
 
 // The second hero line sits under the first, however many lines the first takes.
 const hook = document.getElementById('hook'), hookp = document.getElementById('hookp');
@@ -20,7 +20,7 @@ new ResizeObserver(() => { placeHookp(); dispatchEvent(new Event('resize')); }).
 const road = createRoad();
 wireDownloads();
 
-// The rail and the grid link to each stretch's own page, such as /sound/, so the link people copy
+// The rail, the grid and the film frames on the last screen link to each stretch's own page, such as /sound/, so the link people copy
 // or open in a new tab has that stretch's preview. A plain click scrolls there in place instead,
 // and the address bar takes the stretch's address, ready to share.
 document.addEventListener('click', (e) => {
@@ -34,8 +34,6 @@ document.addEventListener('click', (e) => {
   // Older links, such as /#sound, still work.
   const a = e.target.closest('a[href^="#"]');
   if (a && road.go(a.getAttribute('href').slice(1))) e.preventDefault();
-  const bow = e.target.closest('.bow');
-  if (bow) road.go(bow.dataset.key);
 });
 document.getElementById('herobig').addEventListener('click', () => road.toEnd());
 document.getElementById('getnav').addEventListener('click', (e) => { e.preventDefault(); road.toEnd(); });

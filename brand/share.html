@@ -94,7 +94,7 @@
       card.innerHTML = `<img class="mark" src="/assets/logo.svg" alt=""><p class="eyebrow">free · macos · windows · linux</p>
         <h1>download <em>kinevo</em></h1>
         <div class="plats"><span class="red">get kinevo</span><span>macos</span><span>windows</span><span>linux</span></div>
-        <div class="curtain">${ZONES.map((z) => `<span class="bow" style="--bg:${z.bg};--fg:${z.fg}" data-key="${z.key}"><b>${z.key}</b></span>`).join('')}</div>
+        <div class="curtain">${ZONES.map((z) => `<span class="bow" style="--bg:${z.bg};--fg:${z.fg}" data-zone="${z.key}"><b>${z.key}</b></span>`).join('')}</div>
         <div class="line"></div><span class="url">${host}/download</span><span class="url r">made in rust, for reels</span>`;
     } else {
       const k = ZONES.findIndex((z) => z.key === key);
