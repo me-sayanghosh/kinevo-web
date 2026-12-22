@@ -1,9 +1,13 @@
 import { createRun } from './run.js';
 import { addCards } from './cards.js';
+import { addEnding } from './ending.js';
+import { wireDownloads } from './get.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 const run = createRun();
 addCards(run);
+addEnding(run);
+wireDownloads();
 
 // Links to a stretch of the runway, such as #sound, scroll to it.
 document.addEventListener('click', (e) => {

@@ -228,3 +228,27 @@ button { font: inherit; color: inherit; }
   .hook { top: calc(var(--top) + 90px); }
   .hookp { top: calc(var(--top) + 100px + 2 * clamp(36px, 4.6vw, 70px)); }
 }
+
+/* ---------- the footer row at the end of every page ---------- */
+.endfoot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 24px calc(18px + env(safe-area-inset-bottom, 0px));
+  border-top: 1.5px solid rgba(30, 20, 18, 0.12);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.endfoot nav { display: flex; gap: 22px; }
+.endfoot a { text-decoration: none; color: var(--ink-2); }
+.endfoot a:hover { color: var(--ink); text-decoration: underline; }
+@media (max-width: 640px) {
+  .endfoot > .mono:last-child { display: none; }
+}
+.credit { margin: 0; font-size: 11px; color: var(--ink-2); opacity: 0.8; }
+.credit a { color: inherit; }

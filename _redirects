@@ -1,0 +1,7 @@
+# Addresses people are likely to type or remember, sent to the page that has the answer.
+/download        /download/    301
+/get             /download/    302
+/install         /download/#help  302
+/help            /download/#help  302
+/releases        https://github.com/me-sayanghosh/kinevo-releases/releases  302
+/latest          https://github.com/me-sayanghosh/kinevo-releases/releases/latest  302

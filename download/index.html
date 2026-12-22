@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Download Kinevo · macOS, Windows and Linux</title>
+  <meta name="description" content="Download the newest Kinevo for macOS, Windows or Linux. Free. Every release, with its notes and checksums.">
+  <link rel="canonical" href="https://kinevo.pages.dev/download/">
+  <meta name="theme-color" content="#fff4e2">
+  <meta property="og:title" content="Download Kinevo">
+  <meta property="og:description" content="The newest Kinevo for macOS, Windows and Linux.">
+  <meta property="og:url" content="https://kinevo.pages.dev/download/">
+  <meta property="og:image" content="https://kinevo.pages.dev/assets/screenshot.jpg">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/download.css">
+  <script type="module" src="/src/download-page.js"></script>
+</head>
+<body class="paper">
+  <nav class="nav" aria-label="Kinevo">
+    <a href="/" class="home" aria-label="Kinevo home"><img class="pic" src="/assets/icon.svg" alt="" width="34" height="34"></a>
+    <span class="ver" id="navver"></span>
+    <a class="link" href="/">the tour</a>
+    <a class="get" href="#help">help</a>
+  </nav>
+
+  <main class="dl">
+    <header class="dl-head">
+      <p class="eyebrow mono">free · macos · windows · linux</p>
+      <h1>download <em>kinevo</em></h1>
+      <p class="lede">the video editor where ai cuts on a real timeline. every cut stays yours.</p>
+      <p class="relline mono" id="relline" aria-live="polite">asking github for the newest version…</p>
+    </header>
+
+    <section class="plats" id="plats" aria-label="Downloads">
+      <article class="plat" data-platform="mac">
+        <span class="tag mono">your system</span>
+        <h2>macos</h2>
+        <p class="needs">macOS 12 or later, Apple silicon</p>
+        <a class="big" href="https://github.com/me-sayanghosh/kinevo-releases/releases" aria-disabled="true"><span class="lbl">.dmg</span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="meta mono">&nbsp;</p>
+      </article>
+      <article class="plat" data-platform="windows">
+        <span class="tag mono">your system</span>
+        <h2>windows</h2>
+        <p class="needs">Windows 10 or later, 64-bit</p>
+        <a class="big" href="https://github.com/me-sayanghosh/kinevo-releases/releases" aria-disabled="true"><span class="lbl">.zip</span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="meta mono">&nbsp;</p>
+      </article>
+      <article class="plat" data-platform="linux">
+        <span class="tag mono">your system</span>
+        <h2>linux</h2>
+        <p class="needs">x86-64, with Vulkan graphics</p>
+        <a class="big" href="https://github.com/me-sayanghosh/kinevo-releases/releases" aria-disabled="true"><span class="lbl">.tar.gz</span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="meta mono">&nbsp;</p>
+      </article>
+    </section>
+
+    <section class="help" id="help" aria-labelledby="helph">
+      <h2 id="helph">before you open it</h2>
+      <ol class="steps">
+        <li>
+          <h3>install ffmpeg</h3>
+          <p>Kinevo reads and writes video with FFmpeg from your computer.</p>
+          <div class="cmds">
+            <p><span class="mono">macos</span><code>brew install ffmpeg</code><button type="button" class="copy mono">copy</button></p>
+            <p><span class="mono">windows</span><code>winget install Gyan.FFmpeg</code><button type="button" class="copy mono">copy</button></p>
+            <p><span class="mono">linux</span><code>sudo apt install ffmpeg</code><button type="button" class="copy mono">copy</button></p>
+          </div>
+        </li>
+        <li>
+          <h3>open it the first time</h3>
+          <p class="mac-only"><b>macOS:</b> open the .dmg and drag Kinevo into Applications. It is not yet notarised by Apple, so macOS stops it once: go to System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p>
+          <p><b>Windows:</b> unzip, keep the <code>pack</code> folder beside <code>Kinevo.exe</code>, and run it. If SmartScreen warns you, click <b>More info</b>, then <b>Run anyway</b>.</p>
+          <p><b>Linux:</b> unpack and run <code>kinevo/kinevo</code>.</p>
+        </li>
+        <li>
+          <h3>connect an ai</h3>
+          <p><b>Gemini:</b> install Google's <a href="https://antigravity.google/download">Antigravity</a> command line tool, then sign in with your Google AI Pro or Ultra plan from the Agents panel. Or paste a Gemini API key.</p>
+          <p><b>Claude:</b> in the Agents panel, press <b>Connect Claude Desktop</b>, or copy the Claude Code command. Claude edits from its own app, on your own account.</p>
+        </li>
+      </ol>
+      <p class="check mono">every download has a <code>.sha256</code> beside it. to check yours: <code>shasum -a 256 Kinevo-macos.dmg</code></p>
+    </section>
+
+    <section class="notes" id="notes" aria-labelledby="notesh">
+      <h2 id="notesh">what changed</h2>
+      <ol class="rels" id="rels"></ol>
+      <p class="mono all"><a href="https://github.com/me-sayanghosh/kinevo-releases/releases">every release on github →</a></p>
+      <p class="credit mono">light leaks, embers, bokeh and film gate: <a href="https://www.beachfrontbroll.com">Beachfront B-Roll</a>, CC BY 3.0</p>
+    </section>
+  </main>
+
+  <footer class="endfoot paperfoot">
+    <img src="/assets/icon.svg" alt="" width="28" height="28">
+    <nav class="mono" aria-label="Kinevo">
+      <a href="/">the tour</a>
+      <a href="https://github.com/me-sayanghosh/kinevo-releases/releases">releases</a>
+      <a href="#help">help</a>
+    </nav>
+    <span class="mono">made in rust, for reels</span>
+  </footer>
+</body>
+</html>

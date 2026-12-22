@@ -1,0 +1,68 @@
+/* The download page: the cream end of the runway, as a page of its own. */
+body.paper { background: var(--cream); color: var(--ink); }
+.paper ::selection { background: var(--red); color: var(--cream); }
+.dl { max-width: 1120px; margin: 0 auto; padding: 120px 24px 80px; }
+.dl a { color: var(--ink); text-underline-offset: 3px; }
+.dl-head { text-align: center; display: grid; justify-items: center; gap: 10px; }
+.eyebrow { margin: 0; font-size: 12px; color: var(--ink-2); letter-spacing: 0.04em; }
+.dl-head h1 { margin: 0; font: 900 clamp(80px, 15vw, 210px)/0.82 var(--display); color: #4d3f38; letter-spacing: -0.005em; }
+.dl-head h1 em { font-style: normal; color: var(--red); }
+.lede { margin: 8px 0 0; font: 600 clamp(17px, 1.8vw, 22px)/1.35 var(--body); max-width: 560px; text-wrap: balance; }
+.relline { margin: 6px 0 0; font-size: 13px; color: var(--ink-2); min-height: 1.5em; }
+
+.plats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 64px 0 0; }
+.plat {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  gap: 10px;
+  padding: 28px 26px 24px;
+  border-radius: 28px;
+  background: var(--paper-2);
+  border: 2px solid transparent;
+  transition: transform 0.4s var(--back), border-color 0.2s;
+}
+.plat:hover { transform: translateY(-4px) rotate(-0.4deg); }
+.plat.mine { border-color: var(--ink); background: #fff; box-shadow: 0 6px 0 var(--ink); }
+.plat .tag { display: none; position: absolute; top: 18px; right: 18px; padding: 5px 9px; border-radius: 999px; background: var(--ink); color: var(--cream); font-size: 11px; }
+.plat.mine .tag { display: block; }
+.plat h2 { margin: 0; font: 900 64px/0.85 var(--display); }
+.plat .needs { margin: 0 0 12px; color: var(--ink-2); font-size: 15px; }
+.plat .big { height: 56px; font-size: 26px; padding: 0 24px 0 22px; }
+.plat .big[aria-disabled="true"] { background: #cdbfa8; box-shadow: 0 6px 0 #b4a58c; color: var(--cream); }
+.plat .meta { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); }
+
+.help, .notes { margin: 96px 0 0; }
+.help > h2, .notes > h2 { margin: 0 0 28px; font: 900 clamp(48px, 7vw, 96px)/0.85 var(--display); color: #4d3f38; }
+.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: grid; gap: 14px; }
+.steps > li { counter-increment: s; position: relative; padding: 24px 26px 24px 92px; border-radius: 24px; background: var(--paper-2); }
+.steps > li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 26px; top: 22px; font: 900 44px/1 var(--display); color: var(--red); }
+.steps h3 { margin: 0 0 6px; font: 700 21px/1.2 var(--body); }
+.steps p { margin: 0 0 8px; max-width: 760px; }
+code { font: 500 0.88em var(--mono); padding: 2px 6px; border-radius: 6px; background: rgba(30, 20, 18, 0.07); }
+.cmds { display: grid; gap: 8px; margin-top: 12px; }
+.cmds p { display: flex; align-items: center; gap: 12px; margin: 0; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--ink); color: var(--cream); max-width: 560px; }
+.cmds span { width: 66px; font-size: 11px; opacity: 0.6; }
+.cmds code { flex: 1; background: none; padding: 0; font-size: 14px; }
+.copy { padding: 7px 11px; border: 0; border-radius: 999px; background: rgba(255, 244, 226, 0.14); color: var(--cream); font-size: 11px; cursor: pointer; }
+.copy:hover { background: rgba(255, 244, 226, 0.26); }
+.check { margin: 18px 0 0; font-size: 12px; color: var(--ink-2); }
+
+.rels { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.rels li { display: grid; grid-template-columns: 160px 1fr; gap: 4px 24px; padding: 22px 0; border-bottom: 2px solid rgba(30, 20, 18, 0.15); }
+.rels h3 { margin: 0; font: 900 44px/0.9 var(--display); }
+.rels .mono { align-self: center; font-size: 12px; color: var(--ink-2); }
+.rels p { grid-column: 2; margin: 0; white-space: pre-wrap; max-width: 720px; }
+.rels:empty::after { content: "nothing published yet."; display: block; padding: 22px 0; color: var(--ink-2); font-family: var(--mono); font-size: 13px; }
+.notes .all { margin: 18px 0 0; font-size: 13px; }
+
+.paperfoot { position: static; color: var(--ink-2); }
+.paper .nav { box-shadow: 0 0 0 3px var(--ink), 0 10px 30px rgba(60, 0, 10, 0.12); }
+
+@media (max-width: 860px) {
+  .plats { grid-template-columns: 1fr; }
+  .rels li { grid-template-columns: 1fr; }
+  .rels p { grid-column: 1; }
+  .steps > li { padding-left: 26px; padding-top: 70px; }
+}
