@@ -57,37 +57,51 @@ new IntersectionObserver((e, o) => {
   fshots.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
   o.disconnect();
 }, { rootMargin: '900px 0px' }).observe(fshots);
-let current = 0, timer = 0, auto = !still, inFeatures = false, where = 'hero';
-function show(i, { focus = false, user = false } = {}) {
-  current = (i + FEATURES.length) % FEATURES.length;
+let current = -1, inFeatures = false, where = 'hero';
+function show(i) {
+  i = Math.max(0, Math.min(FEATURES.length - 1, i));
+  if (i === current) return;
+  current = i;
   const key = FEATURES[current].key;
-  items.forEach((it, k) => { const on = k === current; it.classList.toggle('on', on); tabEls[k].setAttribute('aria-expanded', on); });
+  items.forEach((it, k) => { const on = k === current; it.classList.toggle('on', on); it.classList.toggle('past', k < current); tabEls[k].setAttribute('aria-expanded', on); });
   fshots.querySelectorAll('img').forEach((img) => img.classList.toggle('on', img.dataset.zone === key));
   fname.textContent = `kinevo · ${label(FEATURES[current])}`;
+  fsteps.forEach((s, k) => s.classList.toggle('done', k <= current));
   items[current].querySelectorAll('[data-count]').forEach((n) => countUp(n, 900));
-  if (focus) tabEls[current].focus();
-  if (user) auto = false;
   if (inFeatures) setAddress();
-  runBar();
 }
-// While the features are on screen and nobody has chosen, the list moves on by itself.
-const DWELL = 6500;
-function stopBar() { clearTimeout(timer); timer = 0; items.forEach((it) => it.querySelector('.bar').getAnimations().forEach((a) => a.cancel())); }
-function runBar() {
-  stopBar();
-  if (!auto || !inFeatures) return;
-  items[current].querySelector('.bar').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DWELL, easing: 'linear', fill: 'forwards' });
-  timer = setTimeout(() => show(current + 1), DWELL);
+
+// The features hold still while scrolling moves through them, one stretch of scroll each, then the page goes on.
+const track = $('#fscroll');
+const feat = $('.feat', track);
+feat.insertAdjacentHTML('afterbegin', `<div class="fsteps" aria-hidden="true">${FEATURES.map(() => '<i></i>').join('')}</div>`);
+const fsteps = [...feat.querySelectorAll('.fsteps i')];
+const span = () => Math.max(1, track.offsetHeight - innerHeight);
+const topOf = () => track.getBoundingClientRect().top + scrollY;
+function follow() {
+  const p = Math.min(0.9999, Math.max(0, (scrollY - topOf()) / span()));
+  const at = p * FEATURES.length;
+  show(Math.floor(at));
+  // the active line fills as you scroll through its stretch
+  items.forEach((it, k) => it.querySelector('.bar').style.transform = `scaleX(${k === current ? (at - current).toFixed(3) : 0})`);
 }
+let fraf = 0;
+addEventListener('scroll', () => { fraf ||= requestAnimationFrame(() => { fraf = 0; follow(); }); }, { passive: true });
+addEventListener('resize', follow);
+// Choosing a feature scrolls to its stretch.
+const goTo = (i, smooth = true) => scrollTo({ top: topOf() + ((i + 0.08) / FEATURES.length) * span(), behavior: smooth && !still ? 'smooth' : 'auto' });
 flist.addEventListener('click', (e) => {
   const b = e.target.closest('.fh button');
-  if (!b) return;
-  show(tabEls.indexOf(b), { user: true });
+  if (b) goTo(tabEls.indexOf(b));
 });
 flist.addEventListener('keydown', (e) => {
   if (!e.target.closest('.fh button')) return;
   const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
-  if (step) { e.preventDefault(); tabEls[(tabEls.indexOf(e.target.closest('button')) + step + tabEls.length) % tabEls.length].focus(); }
+  if (!step) return;
+  e.preventDefault();
+  const i = Math.max(0, Math.min(FEATURES.length - 1, tabEls.indexOf(e.target.closest('button')) + step));
+  goTo(i, false);
+  tabEls[i].focus({ preventScroll: true });
 });
 
 /* ---------- where you are: the address bar and title follow, ready to share ---------- */
@@ -101,10 +115,8 @@ const featuresEl = $('#features'), downloadEl = $('#download');
 let urlT = 0;
 function locate() {
   const f = featuresEl.getBoundingClientRect(), d = downloadEl?.getBoundingClientRect();
-  const was = inFeatures;
   inFeatures = f.top < innerHeight * 0.6 && f.bottom > innerHeight * 0.4;
   const next = inFeatures ? 'features' : d && d.top < innerHeight * 0.6 && d.bottom > innerHeight * 0.4 ? 'download' : 'hero';
-  if (inFeatures !== was) (inFeatures ? runBar : stopBar)();
   if (next !== where) { where = next; clearTimeout(urlT); urlT = setTimeout(setAddress, 200); }
 }
 addEventListener('scroll', locate, { passive: true });
@@ -112,9 +124,10 @@ addEventListener('scroll', locate, { passive: true });
 // A feature's own page, such as /sound/, opens on that feature.
 const start = location.hash.slice(1) || document.documentElement.dataset.start;
 const startAt = FEATURES.findIndex((z) => z.key === start);
-if (startAt >= 0) { auto = false; history.scrollRestoration = 'manual'; }
-show(startAt >= 0 ? startAt : 0);
-if (startAt >= 0) scrollTo(0, flist.getBoundingClientRect().top + scrollY - 110);
+if (startAt >= 0) history.scrollRestoration = 'manual';
+show(0);
+if (startAt >= 0) goTo(startAt, false);
+follow();
 locate();
 
 /* ---------- the product shot leans back, then settles as it comes up ---------- */

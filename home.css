@@ -89,7 +89,10 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 
 /* ---------- features: a list that opens one at a time, beside the real screen ---------- */
 .features { max-width: 1240px; margin: 0 auto; padding: clamp(96px, 13vw, 170px) clamp(16px, 4vw, 40px) 0; }
-.feat { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(40px, 5vw, 64px); }
+/* the track is as tall as seven stretches of scroll; the features stay pinned while you go through it */
+.fscroll { position: relative; height: calc(100svh + 7 * 55svh); margin-top: clamp(16px, 2vw, 32px); }
+.feat { position: sticky; top: 0; height: 100svh; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 56px); align-items: center; align-content: center; padding: 84px 0 24px; box-sizing: border-box; }
+.fsteps { display: none; }
 .flist { border-top: 1px solid var(--rule); }
 .fi { position: relative; border-bottom: 1px solid var(--rule); }
 .fh { margin: 0; }
@@ -109,22 +112,39 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 .fd li { position: relative; padding-left: 16px; font: 600 14px/1.4 var(--body); color: var(--ink); }
 .fd li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; background: var(--red); }
 .fi .bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--red); transform: scaleX(0); transform-origin: 0 50%; }
-.fi.on .bar { transform: scaleX(1); }
 
 /* the screen: one window, the shots cross-fade inside it */
-.fstage { position: sticky; top: 100px; margin: 0; border-radius: 12px; background: #141414; overflow: hidden; box-shadow: 0 0 0 1px rgba(30, 20, 18, .14), 0 30px 70px -24px rgba(30, 20, 18, .45); }
+.fstage { position: relative; margin: 0; border-radius: 12px; background: #141414; overflow: hidden; box-shadow: 0 0 0 1px rgba(30, 20, 18, .14), 0 30px 70px -24px rgba(30, 20, 18, .45); }
 .fbar { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; background: #1d1d1d; border-bottom: 1px solid #000; }
 .fbar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
 .fbar span { flex: 1; margin-right: 44px; text-align: center; font: 500 12px/1 var(--mono); color: #8d8d8d; }
 .fshots { position: relative; aspect-ratio: 16 / 11; background: radial-gradient(80% 70% at 50% 40%, #202020, #141414); }
 .fshots img { position: absolute; inset: 0; margin: auto; max-width: calc(100% - 40px); max-height: calc(100% - 40px); width: auto; height: auto; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 24px 48px -12px rgba(0, 0, 0, .7); opacity: 0; transform: translateY(8px) scale(.99); transition: opacity .45s var(--out), transform .7s var(--out); }
 .fshots img.on { opacity: 1; transform: none; }
-@media (max-width: 900px) {
-  .feat { grid-template-columns: 1fr; }
-  .fstage { position: relative; top: 0; order: -1; }
-  .fshots { aspect-ratio: 4 / 3; }
-  .fshots img { max-width: calc(100% - 28px); max-height: calc(100% - 28px); }
+/* short screens: a tighter list, so the whole thing fits while pinned */
+@media (max-height: 820px) and (min-width: 901px) {
+  .fh button { padding: 11px 0 10px; }
+  .ft { font-size: 30px; }
+  .fd ul { margin: 10px 0 16px; }
 }
+@media (max-height: 680px) and (min-width: 901px) { .fd ul { display: none; } }
+/* phones: the screen on top, a row of seven steps, then only the feature you are on */
+@media (max-width: 900px) {
+  .feat { grid-template-columns: 1fr; align-content: start; align-items: start; gap: 14px; padding-top: 76px; }
+  .fstage { order: -1; }
+  .fshots { aspect-ratio: 4 / 3; }
+  .fshots img { max-width: calc(100% - 24px); max-height: calc(100% - 24px); }
+  .fsteps { display: flex; gap: 4px; }
+  .fsteps i { flex: 1; height: 3px; background: var(--rule); transition: background .3s; }
+  .fsteps i.done { background: var(--red); }
+  .flist { border-top: 0; }
+  .fi { border-bottom: 0; }
+  .fi:not(.on) { display: none; }
+  .fi .bar { display: none; }
+  .fh button { padding: 2px 0 10px; }
+  .ft { font-size: 40px; }
+}
+@media (max-width: 900px) and (max-height: 740px) { .fd ul { display: none; } }
 @media (max-width: 560px) { .fd > div { padding-left: 0; } }
 
 /* ---------- reveal as it scrolls in ---------- */
