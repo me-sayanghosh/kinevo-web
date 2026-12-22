@@ -15,3 +15,4 @@ document.addEventListener('click', (e) => {
   if (a && run.go(a.getAttribute('href').slice(1))) e.preventDefault();
 });
 if (location.hash) run.go(location.hash.slice(1), true);
+addEventListener('hashchange', () => run.go(location.hash.slice(1)));

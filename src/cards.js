@@ -39,7 +39,7 @@ export function addCards(run) {
     // The card, built lying flat, hinged at its near edge.
     const sheet = document.createElement('article');
     sheet.className = 'sheet' + (ink ? ' ink' : '');
-    sheet.id = z.id;
+    sheet.id = `card-${z.id}`;
     sheet.style.top = `${-d - CARD_H}px`;
     sheet.style.setProperty('--zc', z.color);
     sheet.innerHTML = `
