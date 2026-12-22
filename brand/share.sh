@@ -1,5 +1,5 @@
 #!/bin/sh
-# Draws the link-preview images into assets/share/: home, download, and one per stretch of the road.
+# Draws the link-preview images into assets/share/: home, download, each feature and each paper page.
 # usage: brand/share.sh [name ...]   (no names: all of them)
 # Serves the site on 127.0.0.1 for the length of the run, renders brand/share.html with headless
 # Chrome at 1200 by 630, and stops the server again.
@@ -21,3 +21,5 @@ for n in $names; do
   test -s "$out"
   echo "$out"
 done
+# The pages' preview tags carry each picture's fingerprint: write them again for the new pictures.
+node tools/share-pages.mjs
