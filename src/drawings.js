@@ -6,7 +6,6 @@ const PH = '/assets/photos/';
 const IMG = {
   day: PH + 'photo_day.jpg', night: PH + 'photo_night.jpg', rider: PH + 'photo_rider.jpg',
   amber: PH + 'leak_amber.jpg', bokeh: PH + 'bokeh_gold.jpg',
-  app: '/assets/screenshot.jpg',
 };
 
 // The plate's frame: a strip of film, 400 by 500 before it is scaled to fit.
@@ -81,9 +80,6 @@ function media(z, k) {
         return T(48, y, n, 'nm') + T(252, y, t, 'tx') +
           `<rect class="t" x="48" y="${y + 12}" width="244" height="20" rx="10"/><rect class="fl grow" x="48" y="${y + 12}" width="${(244 * v) / 100}" height="20" rx="10" ${i ? `opacity="${1 - i * 0.25}"` : ''}/>`;
       }).join('');
-    case 'app':
-      return `<rect class="o" x="34" y="66" width="272" height="196" rx="12"/><circle class="t" cx="50" cy="80" r="4"/><circle class="t" cx="64" cy="80" r="4"/><circle class="t" cx="78" cy="80" r="4"/>` +
-        `<clipPath id="${id}"><rect x="40" y="92" width="260" height="164" rx="4"/></clipPath><image href="${IMG.app}" x="40" y="92" width="260" height="164" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id})"/>`;
   }
   return '';
 }
@@ -110,7 +106,6 @@ const I = {
   up: '<svg viewBox="0 0 40 40"><path d="M4 30 14 20l7 6 15-16" fill="none" stroke="#1F7A3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 10h9v9" fill="none" stroke="#1F7A3A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   target: '<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="4" fill="none" stroke="#1E1412" stroke-width="3" stroke-dasharray="7 5"/><circle cx="20" cy="20" r="5" fill="#D7192F"/></svg>',
   ring: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="#EFE4D3" stroke-width="7"/><circle cx="20" cy="20" r="15" fill="none" stroke="#D7192F" stroke-width="7" stroke-dasharray="60 94.2" transform="rotate(-90 20 20)"/></svg>',
-  down: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#1E1412"/><path d="M20 11v16M13 21l7 7 7-7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 };
 const thumb = (k) => `<img class="th" src="${IMG[k]}" alt="">`;
 export const UI = {
@@ -128,6 +123,4 @@ export const UI = {
   track: () => `${I.target}<span>tracked</span>`,
   queue: () => `${I.ring}<span>2 in line</span>`,
   file: () => `${I.check}<span>reel.mp4</span>`,
-  dmg: () => `${I.down}<span class="col"><small>kinevo-macos.dmg</small><span>download</span></span>`,
-  notes: () => `${I.check}<span>release notes</span>`,
 };

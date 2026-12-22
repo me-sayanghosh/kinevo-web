@@ -123,22 +123,9 @@ export const ZONES = [
       'sound only, when that is all you need',
     ],
   },
-  {
-    key: 'download', bg: '#FFF4E2', fg: '#1E1412', side: '#C9B79C', last: true,
-    sub: 'on your own computer', kind: 'app', cap: 'get kinevo',
-    chips: ['macos', 'windows', 'linux'], more: ['release notes', 'sha-256', 'older versions'], ui: ['dmg', 'notes'],
-    moves: [
-      'macos: a disk image, drag it to applications',
-      'windows: a zip, then run kinevo.exe',
-      'linux: a tar.gz, then run ./kinevo',
-      'every release, with its notes',
-      'a sha-256 for every file',
-      'agents on the ai plan you already have',
-      'desktop agents, through their own apps',
-      'ffmpeg, installed once',
-      'old projects, settings and keys carry over',
-    ],
-  },
+  // Not a feature tab: the download page, which only needs its colours here, for its film frame in the
+  // download picture and so the feature pictures count it.
+  { key: 'download', bg: '#FFF4E2', fg: '#1E1412', last: true },
 ];
 
 /** The address to share for a stretch: its own page, or the download page for the last one. */
@@ -153,5 +140,4 @@ export const ABOUT = {
   captions: 'captions written on your mac, set in lockups that look designed.',
   animate: 'in, while and out moves, speed ramps and tracking you can drag.',
   export: 'reels, tiktok and youtube presets, up to 8k, while you keep editing.',
-  download: 'for macos, windows and linux, every release with its notes.',
 };
