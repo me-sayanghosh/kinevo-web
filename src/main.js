@@ -9,63 +9,60 @@ const $ = (s, r = document) => r.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 wireDownloads();
 
-/* ---------- feature tabs: each one shows the real app ---------- */
+/* ---------- features: a list that opens one at a time, beside the real screen ---------- */
 const FEATURES = ZONES.filter((z) => z.shots);
-const tabs = $('#tabs'), panels = $('#panels');
-const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg>';
-const tone = (z) => `--bg:${z.bg};--fg:${z.fg};--side:${z.side}`;
+const flist = $('#flist'), fshots = $('#fshots'), fname = $('#fname');
 const label = (z) => (z.key === 'gemini' ? 'ai edits' : z.key);
-tabs.innerHTML = FEATURES.map((z) =>
-  `<a role="tab" id="tab-${z.key}" href="${zonePath(z)}" data-zone="${z.key}" aria-controls="p-${z.key}" aria-selected="false" tabindex="-1" style="${tone(z)}">${label(z)}<i></i></a>`).join('');
-panels.innerHTML = FEATURES.map((z, i) => `
-  <article class="panel" role="tabpanel" id="p-${z.key}" aria-labelledby="tab-${z.key}" hidden style="${tone(z)}">
-    <div class="ptext">
-      <p class="eyebrow mono"><b>${String(i + 1).padStart(2, '0')}</b> / ${String(FEATURES.length).padStart(2, '0')} · ${label(z)}</p>
-      <h3>${z.sub}</h3>
+flist.innerHTML = FEATURES.map((z, i) => `
+  <div class="fi" data-zone="${z.key}">
+    <h3 class="fh"><button type="button" id="tab-${z.key}" aria-expanded="false" aria-controls="p-${z.key}"><span class="fn mono">${String(i + 1).padStart(2, '0')}</span><span class="ft">${label(z)}</span></button></h3>
+    <div class="fd" id="p-${z.key}" role="region" aria-labelledby="tab-${z.key}"><div>
+      <p class="fsub">${z.sub}</p>
       <p>${ABOUT[z.key]}</p>
-      <ul>${z.moves.slice(0, 5).map((m) => `<li>${tick}<span>${m}</span></li>`).join('')}</ul>
-      <p class="more">and ${z.moves.slice(5).join(', ')}.</p>
-    </div>
-    <div class="stage${z.shots.length > 1 ? ' duo' : ''}">${z.shots.map((s) =>
-      `<img src="/assets/app/${s.src}.jpg" width="${s.w}" height="${s.h}" alt="${s.alt.replace(/"/g, '&quot;')}" loading="lazy" decoding="async">`).join('')}</div>
-  </article>`).join('');
-
-const tabEls = [...tabs.children];
-// Hidden tabs fetch their screens as the features come near, so switching never shows an empty card.
+      <ul>${z.moves.slice(0, 4).map((m) => `<li>${m}</li>`).join('')}</ul>
+    </div></div>
+    <i class="bar" aria-hidden="true"></i>
+  </div>`).join('');
+fshots.innerHTML = FEATURES.map((z) => z.shots.map((s) =>
+  `<img src="/assets/app/${s.src}.jpg" width="${s.w}" height="${s.h}" alt="${s.alt.replace(/"/g, '&quot;')}" data-zone="${z.key}" loading="lazy" decoding="async">`).join('')).join('');
+const items = [...flist.children];
+const tabEls = items.map((it) => $('button', it));
+// Every screen loads as the features come near, so switching never shows an empty frame.
 new IntersectionObserver((e, o) => {
   if (!e[0].isIntersecting) return;
-  panels.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+  fshots.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
   o.disconnect();
-}, { rootMargin: '900px 0px' }).observe(panels);
+}, { rootMargin: '900px 0px' }).observe(fshots);
 let current = 0, timer = 0, auto = !still, inFeatures = false, where = 'hero';
 function show(i, { focus = false, user = false } = {}) {
   current = (i + FEATURES.length) % FEATURES.length;
-  tabEls.forEach((t, k) => { const on = k === current; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
-  [...panels.children].forEach((p, k) => { p.hidden = k !== current; p.classList.toggle('in', k === current); });
+  const key = FEATURES[current].key;
+  items.forEach((it, k) => { const on = k === current; it.classList.toggle('on', on); tabEls[k].setAttribute('aria-expanded', on); });
+  fshots.querySelectorAll('img').forEach((img) => img.classList.toggle('on', img.dataset.zone === key));
+  fname.textContent = `kinevo · ${label(FEATURES[current])}`;
   if (focus) tabEls[current].focus();
-  if (user) { auto = false; stopBar(); }
+  if (user) auto = false;
   if (inFeatures) setAddress();
   runBar();
 }
-// While the features are on screen and nobody has chosen, the tabs move on by themselves.
-const DWELL = 7000;
-function stopBar() { clearTimeout(timer); tabEls.forEach((t) => t.querySelector('i').getAnimations().forEach((a) => a.cancel())); }
+// While the features are on screen and nobody has chosen, the list moves on by itself.
+const DWELL = 6500;
+function stopBar() { clearTimeout(timer); timer = 0; items.forEach((it) => it.querySelector('.bar').getAnimations().forEach((a) => a.cancel())); }
 function runBar() {
   stopBar();
   if (!auto || !inFeatures) return;
-  tabEls[current].querySelector('i').animate([{ width: '0%' }, { width: '100%' }], { duration: DWELL, easing: 'linear', fill: 'forwards' });
+  items[current].querySelector('.bar').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: DWELL, easing: 'linear', fill: 'forwards' });
   timer = setTimeout(() => show(current + 1), DWELL);
 }
-tabs.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-zone]');
-  if (!t || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-  e.preventDefault();
-  show(tabEls.indexOf(t), { user: true });
+flist.addEventListener('click', (e) => {
+  const b = e.target.closest('.fh button');
+  if (!b) return;
+  show(tabEls.indexOf(b), { user: true });
 });
-tabs.addEventListener('keydown', (e) => {
-  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-  if (step) { e.preventDefault(); show(current + step, { focus: true, user: true }); }
-  if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : FEATURES.length - 1, { focus: true, user: true }); }
+flist.addEventListener('keydown', (e) => {
+  if (!e.target.closest('.fh button')) return;
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+  if (step) { e.preventDefault(); tabEls[(tabEls.indexOf(e.target.closest('button')) + step + tabEls.length) % tabEls.length].focus(); }
 });
 
 /* ---------- where you are: the address bar and title follow, ready to share ---------- */
@@ -92,7 +89,7 @@ const start = location.hash.slice(1) || document.documentElement.dataset.start;
 const startAt = FEATURES.findIndex((z) => z.key === start);
 if (startAt >= 0) { auto = false; history.scrollRestoration = 'manual'; }
 show(startAt >= 0 ? startAt : 0);
-if (startAt >= 0) scrollTo(0, tabs.getBoundingClientRect().top + scrollY - 92);
+if (startAt >= 0) scrollTo(0, flist.getBoundingClientRect().top + scrollY - 110);
 locate();
 
 /* ---------- the product shot leans back, then settles as it comes up ---------- */
