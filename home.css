@@ -40,7 +40,9 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 .hero .pill span { transition: transform .3s var(--back); }
 .hero .pill:hover span { transform: translateX(3px); }
 .hook { position: relative; z-index: 3; margin: 0; padding: calc(env(safe-area-inset-top, 0px) + 134px) 20px 0; text-align: center; font: 900 clamp(34px, 4.6vw, 68px)/.92 var(--display); text-transform: lowercase; text-wrap: balance; }
-.hookp { position: relative; z-index: 3; max-width: 640px; margin: 14px auto 0; padding: 0 20px; text-align: center; text-wrap: balance; font: 600 clamp(15px, 1.45vw, 19px)/1.4 var(--body); color: rgba(255, 244, 226, .92); }
+.hookp { position: relative; z-index: 3; margin: 14px auto 0; padding: 0 20px; text-align: center; text-wrap: balance; font: 600 clamp(15px, 1.45vw, 19px)/1.4 var(--body); color: rgba(255, 244, 226, .92); }
+/* one line wherever it fits: it is about 53 times its font size wide, under 1000px at the largest */
+@media (min-width: 860px) { .hookp { white-space: nowrap; } }
 /* as wide as fits between the words above and the hill below */
 .herowm { position: absolute; z-index: 1; left: 50%; bottom: 13%; width: min(68cqw, 1000px, (87cqh - 292px) * 1.57); aspect-ratio: 1.57; transform: translateX(-50%); color: var(--cream); -webkit-mask-position: bottom center; mask-position: bottom center; }
 .hero .hill { position: absolute; z-index: 2; left: 50%; top: 80%; width: 300vmax; height: 300vmax; margin-left: -150vmax; border-radius: 50%; background: var(--cream); }
