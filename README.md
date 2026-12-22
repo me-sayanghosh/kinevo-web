@@ -35,21 +35,37 @@ It builds and uploads `Kinevo-macos.dmg`; the app's CI adds `Kinevo-windows.zip`
 same release. `src/config.js` holds the releases repository, these file names, and `notarised`: set it to `true` once
 Mac builds are notarised, and the "Open Anyway" step disappears.
 
-## How the page works
+## How the site works
 
-The home page is one sticky stage (`#stage`) 100vh tall inside a section as long as the whole scroll. Scrolling
-moves a camera along a 3D floor (`#world`, CSS `perspective` and `rotateX`): first the red hero tips back, then the
-floor carries you through one coloured stretch per feature, and at the end cream rises like daybreak.
+The home page is a product page: the red hero with the wordmark, the film, the Agents panel acted out, one tab per
+feature with real screenshots, then download and questions. Each feature also has its own address (`/timeline/`,
+`/agents/` and so on): a copy of the home page that opens on that tab, so its link gets its own preview.
 
 | | |
 |---|---|
-| `src/zones.js` | the words, cards, callouts and lists for each stretch: edit the copy here |
-| `src/road.js` | the road: camera, tilt, dotted ground, standing words, plates, lists, callout, rail, daybreak |
-| `src/drawings.js` | the outline drawings on the plates, the little cards that pop off them, the film gear beside the road |
-| `src/releases.js`, `src/get.js` | the newest release, and the buttons that download it for the visitor's system |
-| `download/` | the download page: every system, install help and release notes |
-| `styles.css` | colours, type, nav, buttons, footer (shared by every page) |
-| `road.css`, `download.css` | the road on the home page, the download page |
+| `index.html`, `home.css`, `src/main.js` | the home page: hero, feature tabs, counters, reveal on scroll |
+| `src/agents.js` | the Agents panel, acted out |
+| `src/zones.js` | each feature's words, lists and screenshots: edit the copy here |
+| `src/releases.js`, `src/get.js`, `src/config.js` | the newest release, and the buttons that download it for the visitor's system |
+| `download/`, `download.css`, `src/download-page.js` | the download page: every system, install help and release notes |
+| `privacy/`, `terms/`, `contact/`, `legal.css`, `src/legal.js` | the paper pages |
+| `styles.css` | colours, type, the wordmark, nav, buttons, footers (shared by every page) |
+| `src/share.js`, `tools/share-pages.mjs` | each page's title, description and preview tags; the feature pages are written from `index.html` |
+
+After changing `index.html` or `src/share.js`, run `node tools/share-pages.mjs` to rewrite the feature pages and the
+preview tags; the tests fail while any page is out of date.
+
+### Pictures and brand
+
+| | |
+|---|---|
+| `brand/share.html`, `brand/share.sh` | the 1200 by 630 link-preview pictures in `assets/share/`, drawn with `src/drawings.js` |
+| `brand/banner.html`, `brand/render.sh` | the profile banner in `assets/brand/` |
+| `brand/film/` | the hero film (`assets/video/kinevo.mp4`), built in 3D and scored; see its `storyboard.md` |
+| `assets/brand/` | the brand kit: mark, wordmark, lockups, avatar and app icon (see its README) |
+
+None of `brand/` is uploaded with the site.
 
 Type is Sofia Sans Extra Condensed (display), Hanken Grotesk (text) and JetBrains Mono (labels), from Google Fonts.
-The photos in `assets/photos` come from the app's own previews; the light leaks are from Beachfront B-Roll (CC BY 3.0).
+The photos in `assets/photos` come from the app's own previews; the light leak and bokeh are from Beachfront B-Roll
+(CC BY 3.0).

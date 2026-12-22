@@ -16,7 +16,7 @@ test('every file a page links to is uploaded and exists', () => {
   }
 });
 
-test('every stretch of the road has its drawing, cards and a full list', async () => {
+test('every feature has its drawing, cards and a full list', async () => {
   const { ZONES, ABOUT } = await import('../src/zones.js');
   const src = read('src/drawings.js');
   const keys = new Set();
@@ -27,7 +27,7 @@ test('every stretch of the road has its drawing, cards and a full list', async (
     for (const u of z.ui) assert.ok(new RegExp(`\\b${u}: \\(\\)`).test(src), `${z.key} has no card ${u}`);
     assert.equal(z.moves.length, 9, `${z.key} lists ${z.moves.length}`);
     assert.equal(z.chips.length, 3);
-    assert.ok(ABOUT[z.key], `${z.key} has no line under the road`);
+    assert.ok(ABOUT[z.key], `${z.key} has no line on the home page`);
   }
 });
 
