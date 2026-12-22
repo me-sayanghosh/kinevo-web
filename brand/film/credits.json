@@ -1,34 +1,16 @@
 {
- "music": "\"Cinematic electronic\" by 331music, Pixabay Content License",
- "effects": [
-  "click",
-  "ding",
-  "impact",
-  "impact_big_real",
-  "impact_punch",
-  "impact_suck",
-  "key",
-  "pop",
-  "pop_bubble",
-  "punch",
-  "reverse_whoosh",
-  "riser_rush",
-  "room",
-  "scan",
-  "shimmer_short",
-  "shutter",
-  "swish_blade",
-  "swish_soft",
-  "whoosh_deep",
-  "whoosh_fast",
-  "whoosh_hard",
-  "whoosh_real_swipe",
-  "whoosh_slow"
- ],
- "credits": [
-  "\"Big Cinematic Impact\" by Rizzard, CC0, through Openverse",
-  "\"Swipe Whoosh\" by qubodup, CC0, through Openverse",
-  "Made with earshot",
-  "sfx-kit by Wyzowl, CC0"
- ]
+ "music": "\"Science (44 sec)\" by prettyjohn1, Pixabay Content License",
+ "effects_note": "Sixteen sound effects from Pixabay, Pixabay Content License. Our file names, by author:",
+ "effects": {
+  "LordSonny20": ["whoosh_cine", "glass_cine", "whoosh_rev"],
+  "DRAGON-STUDIO1": ["whoosh_cine2", "riser_cine", "riser_swoosh", "sub_drop"],
+  "Universfield1": ["glass_hit", "impact_hit", "impact_boom"],
+  "lucadialessandro126": ["impact_cine"],
+  "bryansantosbreton": ["braam"],
+  "u_1pruylktlg": ["riser7"],
+  "DJARTMUSIC405": ["sub_boom"],
+  "SoundShelfStudio122": ["ui_scifi"],
+  "Audley_Fergine27": ["ui_click"]
+ },
+ "note": "Every recording was made by a person; nothing is generated. The pictures are rendered in WebGL2 by engine.js, with no stock footage."
 }

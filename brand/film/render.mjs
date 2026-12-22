@@ -11,7 +11,7 @@ mkdirSync(out, { recursive: true });
 const chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const profile = mkdtempSync(join(tmpdir(), 'promo-'));
 const proc = spawn(chrome, ['--headless=new', `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, '--hide-scrollbars',
-  '--force-device-scale-factor=1', '--window-size=1920,1080', '--autoplay-policy=no-user-gesture-required', '--disable-features=Translate', 'about:blank'], { stdio: 'ignore' });
+  '--force-device-scale-factor=1', '--use-angle=metal', '--enable-gpu', '--window-size=1920,1080', '--autoplay-policy=no-user-gesture-required', '--disable-features=Translate', 'about:blank'], { stdio: 'ignore' });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let list;

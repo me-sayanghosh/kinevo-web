@@ -1,0 +1,29 @@
+<!doctype html><html><body style="margin:0;background:#000"><canvas id=c width=1920 height=1080></canvas>
+<script type=module>
+import { makeGL, program, target, geometry, bind } from './gl.js';
+import { WORLDS } from './worlds.js';
+const gl = makeGL(document.getElementById('c'));
+const G = geometry(gl);
+const VS = `#version 300 es
+in vec2 aPos; void main(){ gl_Position = vec4(aPos, 0, 1); }`;
+const progs = WORLDS.map((s, i) => program(gl, VS, s, 'world' + i));
+const SHOW = program(gl, VS, `#version 300 es
+precision highp float; out vec4 o; uniform sampler2D uT; uniform vec2 uOff; uniform vec2 uSz;
+vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
+void main(){ vec2 uv=(gl_FragCoord.xy-uOff)/uSz; vec3 c=texture(uT,uv).rgb; c=aces(c*1.); o=vec4(pow(c,vec3(1./2.2)),1); }`, 'show');
+const q = new URLSearchParams(location.search);
+const one = q.has('w') ? +q.get('w') : -1;
+const rt = target(gl, one >= 0 ? 1920 : 640, one >= 0 ? 1080 : 360);
+window.render = (t) => {
+  const list = one >= 0 ? [one] : [0, 1, 2, 3, 4, 5];
+  list.forEach((w, k) => {
+    bind(gl, rt); progs[w].use().f('uRes', rt.w, rt.h).f('uT', t).f('uV', +(q.get('v') || 0)); G.tri();
+    bind(gl, null);
+    if (one >= 0) { gl.viewport(0, 0, 1920, 1080); SHOW.use().t('uT', rt.tex).f('uOff', 0, 0).f('uSz', 1920, 1080); }
+    else { gl.viewport((k % 3) * 640, (1 - Math.floor(k / 3)) * 360 + 180, 640, 360); SHOW.use().t('uT', rt.tex).f('uOff', (k % 3) * 640, (1 - Math.floor(k / 3)) * 360 + 180).f('uSz', 640, 360); }
+    G.tri();
+  });
+  gl.finish();
+};
+window.ready = Promise.resolve();
+</script></body></html>
