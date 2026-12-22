@@ -42,7 +42,7 @@ export function pages() {
       file: `${key}/index.html`, path: `/${key}/`, image: `/assets/share/${key}.png`, ...p,
       alt: `${p.title.split(' · ')[0]}, Kinevo: ${p.description.split('. ')[0]}.`,
     })),
-    // A copy of the home page for each stretch of the road, so its link has its own preview.
+    // A copy of the home page for each feature, so its link has its own preview and opens on its tab.
     // data-start tells the page which stretch to open on.
     ...Object.entries(SHARE.zones).map(([key, z]) => ({
       file: `${key}/index.html`, base: 'index.html', start: key, path: `/${key}/`, image: `/assets/share/${key}.png`,

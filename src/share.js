@@ -12,7 +12,7 @@ export const SHARE = {
     description: 'The newest Kinevo for macOS, Windows and Linux. Free. Every release, with its notes and checksums.',
     image: '/assets/share/download.png',
   },
-  // One for each stretch of the road, at /<key>/. The last stretch is the download page itself.
+  // One for each feature, at /<key>/, which opens the home page on that tab. The last is the download page itself.
   zones: {
     timeline: { title: 'Kinevo · a real timeline, not a black box', description: 'Every cut the AI makes lands on tracks you can trim, ripple, razor and keyframe by hand.' },
     gemini: { title: 'Kinevo · ask for the edit, watch it land', description: 'Ask Gemini or Claude in plain words. It edits the timeline, with your Google AI plan or your own Claude app.' },

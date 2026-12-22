@@ -9,7 +9,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 wireDownloads();
 
-/* ---------- feature tabs, one per stretch of the old road ---------- */
+/* ---------- feature tabs: each one shows the real app ---------- */
 const FEATURES = ZONES.filter((z) => z.shots);
 const tabs = $('#tabs'), panels = $('#panels');
 const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg>';
@@ -86,7 +86,7 @@ const start = location.hash.slice(1) || document.documentElement.dataset.start;
 const startAt = FEATURES.findIndex((z) => z.key === start);
 if (startAt >= 0) { auto = false; history.scrollRestoration = 'manual'; }
 show(startAt >= 0 ? startAt : 0);
-if (startAt >= 0) featuresEl.scrollIntoView({ block: 'start' });
+if (startAt >= 0) scrollTo(0, tabs.getBoundingClientRect().top + scrollY - 92);
 locate();
 
 /* ---------- the product shot leans back, then settles as it comes up ---------- */

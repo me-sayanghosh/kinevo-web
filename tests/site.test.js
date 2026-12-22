@@ -56,11 +56,26 @@ test('every shared page has current preview tags and a 1200 by 630 picture', asy
   }
 });
 
-test('the rail and grid link to a shared page for every stretch', async () => {
+test('every feature tab links to a shared page and shows real screens that exist', async () => {
   const { ZONES, zonePath } = await import('../src/zones.js');
   const { pages } = await import('../tools/share-pages.mjs');
   const shared = new Set(pages().map((p) => p.path));
+  const features = ZONES.filter((z) => z.shots);
+  assert.equal(features.length, ZONES.length - 1, 'every stretch but download is a feature tab');
   for (const z of ZONES) assert.ok(shared.has(zonePath(z)), `${z.key} links to ${zonePath(z)}, which has no share page`);
+  for (const z of features) for (const s of z.shots) {
+    const jpg = readFileSync(new URL(`../assets/app/${s.src}.jpg`, import.meta.url));
+    // The size the page reserves must be the picture's own, or the page jumps as it loads.
+    let i = 2;
+    while (jpg[i] === 0xff && !(jpg[i + 1] >= 0xc0 && jpg[i + 1] <= 0xc2)) i += 2 + jpg.readUInt16BE(i + 2);
+    assert.deepEqual([jpg.readUInt16BE(i + 7), jpg.readUInt16BE(i + 5)], [s.w, s.h], `${s.src}.jpg`);
+    assert.ok(s.alt.length > 40, `${s.src} needs a real description`);
+  }
+});
+
+test('the home page holds the sections its links go to', () => {
+  const html = read('index.html');
+  for (const [, id] of html.matchAll(/href="#([a-z]+)"/g)) assert.ok(html.includes(`id="${id}"`), `#${id} goes nowhere`);
 });
 
 test('every page links to privacy, terms and contact', () => {
