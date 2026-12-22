@@ -48,6 +48,7 @@
     <span class="ver" id="navver"></span>
     <a class="link" href="#features">features</a>
     <a class="link" href="#ai">ai</a>
+    <a class="link" href="#how">how it works</a>
     <a class="link" href="#faq">faq</a>
     <a href="#download" id="getnav">download</a>
   </nav>
@@ -96,14 +97,105 @@
       <div class="tabs rv" role="tablist" aria-label="Features" id="tabs"></div>
       <div class="panels" id="panels"></div>
     </section>
+
+    <section class="ai" id="ai" aria-labelledby="aih">
+      <div class="aibox">
+        <header class="sechead rv">
+          <p class="eyebrow mono">ai edits</p>
+          <h2 id="aih">use the ai you <em>already pay for.</em></h2>
+          <p class="lede">kinevo doesn’t sell you another ai subscription. it connects to the one you have, and the ai edits the timeline the way you would: real cuts, real clips, one undo away.</p>
+        </header>
+        <div class="aigrid">
+          <div class="who rv">
+            <article class="acct" style="--bg:#5A2A70">
+              <p class="mono">google</p>
+              <h3>gemini</h3>
+              <p>sign in with your google ai pro or ultra plan through google’s antigravity, or paste a gemini api key. it stays in your system keychain.</p>
+              <ul><li>edits by plain words</li><li>matches a reference video</li><li>15 recipes, on the beat</li></ul>
+            </article>
+            <article class="acct" style="--bg:#C98A3D">
+              <p class="mono">anthropic</p>
+              <h3>claude</h3>
+              <p>press connect in the agents panel, and claude desktop or claude code edits from its own app, on your own account. no claude password ever reaches kinevo.</p>
+              <ul><li>claude desktop</li><li>claude code</li><li>over mcp</li></ul>
+            </article>
+          </div>
+          <figure class="asker rv">
+            <img src="/assets/app/ask.jpg" width="590" height="760" alt="The Agents panel in Kinevo, asking what this video should be, with ready requests: make the cuts faster and land them on the beat, add captions for what is said, give the whole video a warm film look, add sounds to the cuts and movements." loading="lazy">
+            <div class="prompt" aria-hidden="true"><span id="typed"></span><i class="caret"></i><b><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b></div>
+            <figcaption class="mono">the ai sees your timeline, then edits it. every change shows in history, with who made it.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="howh">
+      <header class="sechead c rv">
+        <p class="eyebrow mono">how it works</p>
+        <h2 id="howh">from clips to a reel <em>in three steps.</em></h2>
+      </header>
+      <ol class="steps3">
+        <li class="rv"><figure><img src="/assets/app/bin.jpg" width="800" height="827" alt="The project bin in Kinevo with five bike photos, the ride’s audio and three sounds." loading="lazy"></figure><b>01</b><h3>drop your clips</h3><p>footage, photos, music and voice. kinevo opens what your phone and camera record, and your own looks, fonts and subtitles too.</p></li>
+        <li class="rv"><figure><img src="/assets/app/timeline.jpg" width="1600" height="827" alt="The edit on Kinevo’s timeline: five clips cut on the beat, two titles, the ride’s audio, a whoosh on every cut and wind underneath." loading="lazy" style="object-position: left top"></figure><b>02</b><h3>ask for the edit</h3><p>say what the video should be. gemini or claude cuts it on the beat, adds looks, sounds and captions, and tells you what it did.</p></li>
+        <li class="rv"><figure><img src="/assets/app/presets.jpg" width="600" height="1071" alt="Kinevo’s export presets: Instagram Reel, TikTok, YouTube 1080p and 4K, 4K, 8K, small file, HEVC, ProRes 422 and audio only." loading="lazy"></figure><b>03</b><h3>finish it, export it</h3><p>change anything by hand: every cut is a clip you can move. then export for reels, tiktok or youtube, while you keep editing.</p></li>
+      </ol>
+      <ul class="promise rv" aria-label="Promises">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg>no kinevo account</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg>your footage stays on your computer</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg>no analytics or tracking</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#tick"/></svg>free, every release</li>
+      </ul>
+    </section>
+
+    <section class="get" id="download" aria-labelledby="geth">
+      <div class="getbox">
+        <header class="sechead c rv">
+          <p class="eyebrow mono">download</p>
+          <h2 id="geth">get kinevo. <em>it’s free.</em></h2>
+          <p class="lede" id="relline">for macos, windows and linux. every release comes with its notes and a checksum.</p>
+        </header>
+        <div class="plats3 rv">
+          <a class="plat3" data-platform="mac" href="/download/"><span class="tag mono">your system</span><h3>macos</h3><p>macOS 12 or later, Apple silicon</p><span class="go mono">.dmg <i>→</i></span></a>
+          <a class="plat3" data-platform="windows" href="/download/"><span class="tag mono">your system</span><h3>windows</h3><p>Windows 10 or later, 64-bit</p><span class="go mono">.zip <i>→</i></span></a>
+          <a class="plat3" data-platform="linux" href="/download/"><span class="tag mono">your system</span><h3>linux</h3><p>x86-64, with Vulkan graphics</p><span class="go mono">.tar.gz <i>→</i></span></a>
+        </div>
+        <p class="needs mono rv">kinevo uses ffmpeg from your computer. <a href="/download/#help">install help</a> · <a href="https://github.com/me-sayanghosh/kinevo-releases/releases">every release</a></p>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faqh">
+      <header class="sechead rv">
+        <p class="eyebrow mono">questions</p>
+        <h2 id="faqh">good <em>questions.</em></h2>
+      </header>
+      <div class="qs rv">
+        <details><summary>is kinevo really free?</summary><p>yes. download it and use it for personal and paid work. there is no kinevo account and nothing to pay. the <a href="/terms/">terms</a> say so in plain words.</p></details>
+        <details><summary>do i need an ai subscription?</summary><p>only for the ai edits. gemini works with a google ai pro or ultra plan, or your own gemini api key. claude works through your own claude desktop or claude code. everything else in kinevo works without any ai.</p></details>
+        <details><summary>does my video get uploaded anywhere?</summary><p>no. kinevo edits and exports on your computer. when you ask an ai to look or listen, it receives still frames or short audio clips from your project, through your own account. the <a href="/privacy/">privacy page</a> lists exactly what goes where.</p></details>
+        <details><summary>can i change what the ai did?</summary><p>always. every cut the ai makes is a normal clip on the timeline. move it, trim it, or undo it. you can lock clips and tracks so the ai leaves them alone.</p></details>
+        <details><summary>how is it different from other editors?</summary><p>kinevo is a full timeline editor, laid out like the pro editors you already know, with the ai built into it. other ai tools hand you a finished video you can’t open up. kinevo hands you the edit.</p></details>
+        <details><summary>which computers does it run on?</summary><p>macos 12 or later on apple silicon, windows 10 or later (64-bit), and linux on x86-64 with vulkan graphics. it needs ffmpeg, which the <a href="/download/#help">install help</a> covers in one line.</p></details>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="finh">
+      <h2 id="finh" class="rv">ready for a better <em>cut?</em></h2>
+      <div class="cta rv">
+        <a class="big" href="#download" data-get><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>download kinevo</b><b>it's free</b></span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="getsub">free for macos, windows and linux</p>
+      </div>
+      <span class="wm finwm" aria-hidden="true"></span>
+    </section>
   </main>
 
-  <footer class="site-foot">
-    <div class="box">
-      <img src="/assets/logo.svg" alt="Kinevo" width="56" height="56" loading="lazy">
-      <nav aria-label="Footer"><a href="/download/">download</a><a href="https://github.com/me-sayanghosh/kinevo-releases/releases">releases</a><a href="/download/#help">help</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a><a href="/contact/">contact</a></nav>
-      <p>kinevo, made in rust, for reels. light leaks, embers, bokeh and film gate: <a href="https://www.beachfrontbroll.com">Beachfront B-Roll</a>, CC BY 3.0.</p>
+  <footer class="foot">
+    <div class="fbox">
+      <div class="fbrand"><img src="/assets/logo.svg" alt="" width="44" height="44" loading="lazy"><span class="wm" role="img" aria-label="kinevo"></span><p>the video editor where ai cuts on a real timeline. made in rust, for reels.</p></div>
+      <nav aria-label="Product"><h3 class="mono">product</h3><a href="#features">features</a><a href="#ai">ai edits</a><a href="#how">how it works</a><a href="#faq">questions</a></nav>
+      <nav aria-label="Download"><h3 class="mono">download</h3><a href="/download/">download</a><a href="https://github.com/me-sayanghosh/kinevo-releases/releases">releases</a><a href="/download/#help">install help</a></nav>
+      <nav aria-label="Company"><h3 class="mono">kinevo</h3><a href="/contact/">contact</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a></nav>
     </div>
+    <p class="fsmall mono">light leaks, embers, bokeh and film gate: <a href="https://www.beachfrontbroll.com">Beachfront B-Roll</a>, CC BY 3.0. google, gemini, anthropic and claude are trademarks of their owners.</p>
   </footer>
 </body>
 </html>

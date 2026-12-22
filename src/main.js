@@ -2,6 +2,7 @@
 import { ZONES, ABOUT, zonePath } from './zones.js';
 import { wireDownloads } from './get.js';
 import { SHARE } from './share.js';
+import { releases, detectPlatform, latestFor, megabytes } from './releases.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 const $ = (s, r = document) => r.querySelector(s);
@@ -119,3 +120,49 @@ document.addEventListener('click', (e) => {
   e.preventDefault();
   target.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
 });
+
+/* ---------- download cards: yours first, each straight to its file once a release is out ---------- */
+(async () => {
+  const mine = detectPlatform();
+  const cards = [...document.querySelectorAll('.plat3')];
+  const card = cards.find((c) => c.dataset.platform === mine);
+  if (card) { card.classList.add('mine'); card.parentElement.prepend(card); }
+  const result = await releases();
+  const line = $('#relline');
+  if (result.state === 'none') {
+    line.textContent = 'the first release is on its way. these buttons fill in by themselves when it is out.';
+    cards.forEach((c) => { const go = $('.go', c); go.classList.add('soon'); go.firstChild.textContent = 'coming soon '; });
+    return;
+  }
+  if (result.state !== 'ready') return;
+  line.textContent = `v${result.releases[0].version}, for macos, windows and linux. every release comes with its notes and a checksum.`;
+  for (const c of cards) {
+    const rel = latestFor(result.releases, c.dataset.platform);
+    if (!rel) continue;
+    const file = rel.files[c.dataset.platform];
+    c.href = file.url;
+    c.setAttribute('download', file.name);
+    $('.go', c).firstChild.textContent = `${file.name.slice(file.name.indexOf('.'))} · ${megabytes(file.size)} `;
+  }
+})();
+
+/* ---------- the ask box types a request, the way someone would ---------- */
+const typed = $('#typed');
+const asks = ['make the cuts land on the beat', 'give it a warm film look', 'add a whoosh on every cut', 'caption what i say, big and bold'];
+if (typed) {
+  if (still) typed.textContent = asks[0];
+  else {
+    let n = 0, live = false, run = 0;
+    const type = async () => {
+      const id = ++run;
+      while (live && id === run) {
+        const text = asks[n++ % asks.length];
+        for (let i = 1; i <= text.length && live && id === run; i++) { typed.textContent = text.slice(0, i); await new Promise((r) => setTimeout(r, 38 + Math.random() * 40)); }
+        await new Promise((r) => setTimeout(r, 1900));
+        for (let i = text.length; i >= 0 && live && id === run; i--) { typed.textContent = text.slice(0, i); await new Promise((r) => setTimeout(r, 14)); }
+        await new Promise((r) => setTimeout(r, 300));
+      }
+    };
+    new IntersectionObserver((e) => { const was = live; live = e[0].isIntersecting; if (live && !was) type(); }).observe(typed.closest('.asker'));
+  }
+}

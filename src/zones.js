@@ -115,7 +115,7 @@ export const ZONES = [
     sub: 'reels, tiktok, youtube. done.', kind: 'export', cap: 'exported. post it.',
     lab: 'it runs while you keep editing',
     chips: ['reels', '4k', 'prores'], more: ['8k', 'hevc', 'sound only'], ui: ['queue', 'file'],
-    shots: [{ src: 'export', w: 2400, h: 1500, alt: 'The Export window: presets for Instagram Reel, TikTok, YouTube 1080p and 4K, 8K, HEVC and ProRes, beside a preview of the reel.' }],
+    shots: [{ src: 'export', w: 1600, h: 1213, alt: 'The Export window: presets for Instagram Reel, TikTok, YouTube 1080p and 4K, 8K, HEVC, ProRes and audio only, with the format, size and quality settings beside a preview of the reel.' }],
     moves: [
       'presets for reels, tiktok and youtube',
       '4k and 8k',
