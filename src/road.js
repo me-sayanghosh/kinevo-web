@@ -302,6 +302,8 @@ void main(){
   const backEl = $('#backb'), dawnEl = $('#dawn'), endEl = $('#endc'), legalEl = $('#legalbar');
   const tintM = document.querySelector('meta[name="theme-color"]');
   let lastCam = 0, speed = 0, cur = 0, lastT = performance.now(), lastCur = -1, lastMx = 9;
+  let lastWhere = '';
+  const sectionFns = [];
   let seg = 0, labOn = false, labFor = -1, labLitNext = false, labW = 230, labH = 48, dgR = null, shR = null, tint = '';
   let px = -1, py = -1, pIn = false, moved = false;
 
@@ -434,6 +436,9 @@ void main(){
     show(backEl, on > 0);
     const rs = clamp(Math.floor((cam + camOff + 500) / S), 0, NS - 1);
     railLi.forEach((l, i) => tog(l, 'on', i === rs));
+    // Where you are, in words: the hero, a stretch's key, or the end.
+    const where = p >= P.dawn0 ? 'end' : tl < 0.5 ? 'hero' : ZONES[rs].key;
+    if (where !== lastWhere) { lastWhere = where; sectionFns.forEach((fn) => fn(where)); }
 
     // Daybreak: cream rises, and the last screen asks you to download.
     const dw = ss(P.dawn0, P.dawn1, p);
@@ -510,6 +515,8 @@ void main(){
 
   return {
     toEnd,
+    /** Calls fn with 'hero', a stretch's key or 'end' each time that changes. */
+    onSection(fn) { sectionFns.push(fn); if (lastWhere) fn(lastWhere); },
     /** Scroll to the stretch named by key, such as "sound". Returns false for an unknown key. */
     go(key, instant) {
       const k = ZONES.findIndex((z) => z.key === key);

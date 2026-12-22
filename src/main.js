@@ -1,6 +1,7 @@
 import { createRoad } from './road.js';
 import { ZONES, ABOUT, zonePath } from './zones.js';
 import { wireDownloads } from './get.js';
+import { SHARE } from './share.js';
 
 document.documentElement.classList.replace('no-js', 'js');
 
@@ -27,8 +28,6 @@ document.addEventListener('click', (e) => {
   const z = e.target.closest('a[data-zone]');
   if (z && !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && road.go(z.dataset.zone)) {
     e.preventDefault();
-    const zone = ZONES.find((x) => x.key === z.dataset.zone);
-    history.replaceState(null, '', zone.last ? '/' : zonePath(zone));
     return;
   }
   // Older links, such as /#sound, still work.
@@ -41,6 +40,22 @@ document.getElementById('getnav').addEventListener('click', (e) => { e.preventDe
 const start = location.hash.slice(1) || document.documentElement.dataset.start;
 if (start) { history.scrollRestoration = 'manual'; road.go(start, true); }
 addEventListener('hashchange', () => road.go(location.hash.slice(1)));
+
+// The address bar and the tab's title follow the road: /sound/ while you are on sound, / on the hero and at the end.
+// The download stretch shows /#download, because /download/ is a page of its own. It replaces the
+// address rather than adding to history, so Back still leaves the page, and waits for the scroll to
+// settle so a fast scroll past several stretches writes once.
+let urlT = 0;
+road.onSection((where) => {
+  clearTimeout(urlT);
+  urlT = setTimeout(() => {
+    const z = ZONES.find((x) => x.key === where);
+    let url = !z ? '/' : z.last ? '/#download' : zonePath(z);
+    if (where === 'end' && location.hash === '#about') url = '/#about';
+    if (location.pathname + location.hash !== url) history.replaceState(null, '', url);
+    document.title = (z && SHARE.zones[z.key] || SHARE.home).title;
+  }, 250);
+});
 
 // The about section rises in once, and the small bar at the bottom steps aside for it.
 const about = document.getElementById('about');
