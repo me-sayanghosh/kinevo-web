@@ -14,3 +14,12 @@
 /captions        /captions/    301
 /animate         /animate/    301
 /export          /export/    301
+
+# The pages under the footer, and the names people guess for them.
+/privacy           /privacy/    301
+/terms             /terms/    301
+/contact           /contact/    301
+/privacy-policy    /privacy/    301
+/tos               /terms/    301
+/terms-of-service  /terms/    301
+/legal             /terms/    301

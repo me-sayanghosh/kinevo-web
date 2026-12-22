@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- The link-preview images, 1200 by 630. brand/share.sh renders one per address after the #:
-     #home, #download, or a stretch of the road such as #sound. Not uploaded with the site. -->
+     #home, #download, a page such as #privacy, or a stretch of the road such as #sound. Not uploaded with the site. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -35,6 +35,23 @@
   .dl .line { position: absolute; left: 0; right: 0; bottom: 64px; border-top: 2px dotted rgba(30, 20, 18, .22); }
   .dl .url { position: absolute; left: 56px; bottom: 22px; font: 500 16px/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
   .dl .url.r { left: auto; right: 56px; }
+
+  /* privacy, terms, contact: the paper pages, with their red card */
+  .pg { --bg: #FFF4E2; --fg: #1E1412; }
+  .pg .mark { position: absolute; left: 64px; top: 52px; width: 58px; height: 58px; }
+  .pg .eyebrow { position: absolute; left: 140px; top: 70px; margin: 0; font: 500 18px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
+  .pg h1 { position: absolute; left: 58px; top: 150px; margin: 0; font: 900 196px/.82 var(--display); text-transform: lowercase; letter-spacing: -.01em; white-space: nowrap; }
+  .pg h1 em { font-style: normal; color: var(--red); display: block; }
+  .pg .url { position: absolute; left: 64px; bottom: 40px; font: 500 17px/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
+  .pg .tl { position: absolute; right: 64px; top: 300px; width: 480px; padding: 38px 38px 22px; box-sizing: border-box; translate: 0 -50%; border-radius: 34px; background: var(--red); color: var(--cream); box-shadow: 0 10px 0 var(--red-deep); transform: rotate(1.6deg); }
+  .pg .tl h2 { margin: 0 0 22px; font: 900 56px/.85 var(--display); text-transform: lowercase; }
+  .pg .tl li { position: relative; list-style: none; padding-left: 36px; margin: 0 0 22px; font: 600 28px/1.22 var(--body); }
+  .pg .tl ul { margin: 0; padding: 0; }
+  .pg .tl li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 5px var(--red), 0 0 0 2px var(--cream); }
+  .pg .tl.ways { background: none; box-shadow: none; padding: 0; transform: none; display: grid; gap: 22px; align-content: start; width: 500px; }
+  .pg .tl.ways span { display: flex; align-items: center; gap: 18px; padding: 34px 30px; border-radius: 28px; background: var(--b); color: var(--f); box-shadow: 0 7px 0 var(--s); font: 900 64px/.85 var(--display); text-transform: lowercase; }
+  .pg .tl.ways span:nth-child(2) { transform: rotate(-1.5deg); }
+  .pg .tl.ways small { font: 600 21px/1.2 var(--body); text-transform: none; opacity: .85; }
 
   /* a stretch of the road */
   .zone .edge { top: 0; bottom: 0; height: auto; }
@@ -96,6 +113,17 @@
         <div class="plats"><span class="red">get kinevo</span><span>macos</span><span>windows</span><span>linux</span></div>
         <div class="curtain">${ZONES.map((z) => `<span class="bow" style="--bg:${z.bg};--fg:${z.fg}" data-zone="${z.key}"><b>${z.key}</b></span>`).join('')}</div>
         <div class="line"></div><span class="url">${host}/download</span><span class="url r">made in rust, for reels</span>`;
+    } else if (SHARE.pages[key]) {
+      const PG = {
+        privacy: { eyebrow: 'privacy policy', h: 'your<em>privacy</em>', points: ['No Kinevo account.', 'No analytics or tracking.', 'Footage stays on your computer.', 'AI on your own account.'] },
+        terms: { eyebrow: 'terms of use', h: 'the<em>terms</em>', points: ['Free, for personal and paid work.', 'Your videos are yours.', 'Follow the AI services’ terms.', 'As is, no warranty.'] },
+        contact: { eyebrow: 'contact', h: 'say<em>hello</em>', ways: [['a bug', 'report it', '#D7192F', '#FFF4E2', '#8E0E20'], ['an idea', 'share it', '#5A2A70', '#FFF4E2', '#2E1240'], ['privacy', 'ask us', '#1E1412', '#FFF4E2', '#000']] },
+      }[key];
+      card.className = 'card pg';
+      card.innerHTML = `<img class="mark" src="/assets/logo.svg" alt=""><p class="eyebrow">${PG.eyebrow} · kinevo</p>
+        <h1>${PG.h}</h1><span class="url">${host}/${key} →</span>` + (PG.ways
+        ? `<div class="tl ways">${PG.ways.map(([h, s, b, f, d]) => `<span style="--b:${b};--f:${f};--s:${d}">${h}<small>${s} on github →</small></span>`).join('')}</div>`
+        : `<div class="tl"><h2>the short version</h2><ul>${PG.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>`);
     } else {
       const k = ZONES.findIndex((z) => z.key === key);
       const z = ZONES[k];

@@ -6,7 +6,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
 const deploy = read('tools/deploy.sh');
 
 test('every file a page links to is uploaded and exists', () => {
-  for (const page of ['index.html', 'download/index.html', '404.html']) {
+  for (const page of ['index.html', 'download/index.html', '404.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html']) {
     const html = read(page);
     for (const [, href] of html.matchAll(/(?:href|src)="\/([^"#?]+)"/g)) {
       const top = href.split('/')[0];
@@ -61,4 +61,11 @@ test('the rail and grid link to a shared page for every stretch', async () => {
   const { pages } = await import('../tools/share-pages.mjs');
   const shared = new Set(pages().map((p) => p.path));
   for (const z of ZONES) assert.ok(shared.has(zonePath(z)), `${z.key} links to ${zonePath(z)}, which has no share page`);
+});
+
+test('every page links to privacy, terms and contact', () => {
+  for (const page of ['index.html', 'download/index.html', 'privacy/index.html', 'terms/index.html', 'contact/index.html']) {
+    const html = read(page);
+    for (const p of ['/privacy/', '/terms/', '/contact/']) assert.ok(html.includes(`href="${p}"`), `${page} has no link to ${p}`);
+  }
 });

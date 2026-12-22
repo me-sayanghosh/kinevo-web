@@ -144,6 +144,7 @@ button, input { font: inherit; color: inherit; }
   .legalbar { left: 50%; right: auto; transform: translateX(-50%); bottom: 6px; white-space: nowrap; }
   .legalbar a { font-size: 12px; padding: 6px 5px; }
   .endfoot { grid-template-columns: 1fr auto; row-gap: 10px; }
-  .endfoot nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; }
+  .endfoot nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 10px; }
+  .endfoot nav .wide { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

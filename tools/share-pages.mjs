@@ -38,6 +38,10 @@ export function pages() {
   return [
     { file: 'index.html', path: '/', ...SHARE.home, alt: 'The Kinevo wordmark on red, under the line: what if your timeline edited itself?' },
     { file: 'download/index.html', path: '/download/', ...SHARE.download, alt: 'Download Kinevo, free for macOS, Windows and Linux.' },
+    ...Object.entries(SHARE.pages).map(([key, p]) => ({
+      file: `${key}/index.html`, path: `/${key}/`, image: `/assets/share/${key}.png`, ...p,
+      alt: `${p.title.split(' · ')[0]}, Kinevo: ${p.description.split('. ')[0]}.`,
+    })),
     // A copy of the home page for each stretch of the road, so its link has its own preview.
     // data-start tells the page which stretch to open on.
     ...Object.entries(SHARE.zones).map(([key, z]) => ({

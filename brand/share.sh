@@ -11,7 +11,7 @@ python3 -m http.server "$port" --bind 127.0.0.1 >/dev/null 2>&1 &
 server=$!
 trap 'kill "$server" 2>/dev/null' EXIT
 sleep 1
-names=${*:-"home download $(node -e "import('./src/share.js').then(m=>console.log(Object.keys(m.SHARE.zones).join(' ')))")"}
+names=${*:-"home download $(node -e "import('./src/share.js').then(m=>console.log([...Object.keys(m.SHARE.zones),...Object.keys(m.SHARE.pages)].join(' ')))")"}
 mkdir -p assets/share
 for n in $names; do
   out="assets/share/$n.png"

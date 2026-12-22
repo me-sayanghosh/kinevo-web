@@ -22,4 +22,10 @@ export const SHARE = {
     animate: { title: 'Kinevo · keyframes you can drag', description: 'In, while and out moves, speed that follows the beat, tracking and slow motion by optical flow.' },
     export: { title: 'Kinevo · reels, tiktok, youtube. done.', description: 'Presets up to 8K, HEVC and ProRes, a queue that waits in line, and you keep editing while it runs.' },
   },
+  // The pages under the footer, at /<key>/, each with its own picture.
+  pages: {
+    privacy: { title: 'Privacy · Kinevo', description: 'No Kinevo account, no analytics, no tracking. Your footage stays on your computer, and AI runs on your own Google or Claude account.' },
+    terms: { title: 'Terms of use · Kinevo', description: 'Kinevo is free for personal and commercial work. Your videos stay yours. The rules for the app and this website, in plain words.' },
+    contact: { title: 'Contact · Kinevo', description: 'Report a bug, share an idea, or ask about privacy. Kinevo is built in the open, on GitHub.' },
+  },
 };
