@@ -10,7 +10,7 @@
 <style>
   html, body { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
   .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--fg); }
-  .panes i { position: absolute; background: var(--shade); border-radius: 6px; transform: skewX(-8deg); }
+  .panes i { position: absolute; background: var(--shade); border-radius: 4px; transform: skewX(-8deg); }
 
   /* the home card: the hero itself */
   .home { --bg: #D7192F; --fg: #FFF4E2; }
@@ -27,7 +27,7 @@
   .dl h1 { position: absolute; left: 56px; right: 56px; top: 136px; margin: 0; font: 900 170px/.82 var(--display); text-transform: lowercase; letter-spacing: -.01em; }
   .dl h1 em { font-style: normal; color: var(--red); }
   .dl .plats { position: absolute; left: 56px; top: 300px; display: flex; gap: 12px; }
-  .dl .plats span { padding: 14px 22px; border-radius: 999px; box-shadow: inset 0 0 0 2px rgba(30, 20, 18, .2); font: 600 24px/1 var(--body); }
+  .dl .plats span { padding: 14px 22px; border-radius: 6px; box-shadow: inset 0 0 0 2px rgba(30, 20, 18, .2); font: 600 24px/1 var(--body); }
   .dl .plats span.red { background: var(--red); color: var(--cream); box-shadow: 0 5px 0 var(--red-deep); font: 900 28px/1 var(--display); text-transform: lowercase; }
   .dl .curtain { bottom: 64px; gap: 14px; }
   .dl .bow { --h: 178px; }
@@ -43,13 +43,13 @@
   .pg h1 { position: absolute; left: 58px; top: 150px; margin: 0; font: 900 196px/.82 var(--display); text-transform: lowercase; letter-spacing: -.01em; white-space: nowrap; }
   .pg h1 em { font-style: normal; color: var(--red); display: block; }
   .pg .url { position: absolute; left: 64px; bottom: 40px; font: 500 17px/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
-  .pg .tl { position: absolute; right: 64px; top: 300px; width: 480px; padding: 38px 38px 22px; box-sizing: border-box; translate: 0 -50%; border-radius: 34px; background: var(--red); color: var(--cream); box-shadow: 0 10px 0 var(--red-deep); transform: rotate(1.6deg); }
+  .pg .tl { position: absolute; right: 64px; top: 300px; width: 480px; padding: 38px 38px 22px; box-sizing: border-box; translate: 0 -50%; border-radius: 12px; background: var(--red); color: var(--cream); box-shadow: 0 10px 0 var(--red-deep);  }
   .pg .tl h2 { margin: 0 0 22px; font: 900 56px/.85 var(--display); text-transform: lowercase; }
   .pg .tl li { position: relative; list-style: none; padding-left: 36px; margin: 0 0 22px; font: 600 28px/1.22 var(--body); }
   .pg .tl ul { margin: 0; padding: 0; }
-  .pg .tl li::before { content: ""; position: absolute; left: 0; top: .3em; width: 16px; height: 16px; border-radius: 50%; background: var(--cream); box-shadow: inset 0 0 0 5px var(--red), 0 0 0 2px var(--cream); }
+  .pg .tl li::before { content: ""; position: absolute; left: 0; top: .3em; width: 14px; height: 14px; border-radius: 2px; background: var(--cream); box-shadow: inset 0 0 0 4px var(--red), 0 0 0 2px var(--cream); }
   .pg .tl.ways { background: none; box-shadow: none; padding: 0; transform: none; display: grid; gap: 22px; align-content: start; width: 500px; }
-  .pg .tl.ways span { display: flex; align-items: center; gap: 18px; padding: 34px 30px; border-radius: 28px; background: var(--b); color: var(--f); box-shadow: 0 7px 0 var(--s); font: 900 64px/.85 var(--display); text-transform: lowercase; }
+  .pg .tl.ways span { display: flex; align-items: center; gap: 18px; padding: 34px 30px; border-radius: 12px; background: var(--b); color: var(--f); box-shadow: 0 7px 0 var(--s); font: 900 64px/.85 var(--display); text-transform: lowercase; }
   .pg .tl.ways span:nth-child(2) { transform: rotate(-1.5deg); }
   .pg .tl.ways small { font: 600 21px/1.2 var(--body); text-transform: none; opacity: .85; }
 
@@ -57,7 +57,7 @@
   .zone .edge { top: 0; bottom: 0; height: auto; }
   .zone .edge.l { left: 24px; } .zone .edge.r { left: auto; right: 24px; }
   .zone .head { position: absolute; left: 64px; top: 48px; display: flex; align-items: center; gap: 14px; font: 500 18px/1 var(--mono); letter-spacing: .06em; }
-  .zone .head img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 0 0 2px var(--sln); }
+  .zone .head img { width: 46px; height: 46px; border-radius: 8px; box-shadow: 0 0 0 2px var(--sln); }
   .zone .head .wm { width: 104px; height: 34px; color: var(--fg); -webkit-mask-position: left center; mask-position: left center; }
   .zone .head span { opacity: .75; }
   /* the word, solid, with its slices stepping down behind it like the words on the road */
@@ -72,7 +72,7 @@
   .zone .plate .pr.d { left: 24px; top: 22px; width: 360px; height: 443px; margin: 0; }
   .zone .plate .go { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); height: 56px; padding: 0 22px 0 18px; font-size: 22px; gap: 8px; box-shadow: 0 6px 0 var(--gside); }
   .zone .plate .go svg { width: 24px; height: 24px; }
-  .zone .ui { opacity: 1; visibility: visible; transform: none; font-size: 22px; padding: 12px 16px; gap: 10px; border-radius: 18px; box-shadow: 0 8px 0 rgba(0, 0, 0, .14); }
+  .zone .ui { opacity: 1; visibility: visible; transform: none; font-size: 22px; padding: 12px 16px; gap: 10px; border-radius: 8px; box-shadow: 0 8px 0 rgba(0, 0, 0, .14); }
   .zone .ui svg { width: 32px; height: 32px; }
   .zone .ui small { font-size: 13px; }
   .zone .ui .th { width: 36px; height: 44px; }
