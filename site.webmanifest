@@ -1,11 +1,14 @@
 {
   "name": "Kinevo",
   "short_name": "Kinevo",
+  "description": "The video editor where AI cuts on a real timeline.",
   "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "/assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+    { "src": "/assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/logo.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
-  "theme_color": "#d7192f",
-  "background_color": "#d7192f",
+  "theme_color": "#D7192F",
+  "background_color": "#D7192F",
   "display": "browser"
 }

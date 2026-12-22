@@ -35,3 +35,11 @@ test('the site and the releases repository agree on file names', async () => {
   const { SITE } = await import('../src/config.js');
   assert.deepEqual(Object.values(SITE.assets), ['Kinevo-macos.dmg', 'Kinevo-windows.zip', 'Kinevo-linux.tar.gz']);
 });
+
+test('the icons the manifest names exist, and favicon.ico holds three sizes', () => {
+  const manifest = JSON.parse(read('site.webmanifest'));
+  for (const icon of manifest.icons) assert.ok(existsSync(new URL(`..${icon.src}`, import.meta.url)), `missing ${icon.src}`);
+  const ico = readFileSync(new URL('../favicon.ico', import.meta.url));
+  assert.equal(ico.readUInt16LE(2), 1, 'not an icon file');
+  assert.equal(ico.readUInt16LE(4), 3);
+});
