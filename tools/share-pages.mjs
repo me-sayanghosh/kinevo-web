@@ -8,6 +8,17 @@ import { SHARE } from '../src/share.js';
 const root = new URL('../', import.meta.url);
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+/** What search engines show for the site: its name, logo and what it is. */
+const SITE_DATA = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', name: 'Kinevo', url: SHARE.site + '/', logo: SHARE.site + '/assets/brand/kinevo-mark-1024.png' },
+    { '@type': 'SoftwareApplication', name: 'Kinevo', url: SHARE.site + '/', applicationCategory: 'MultimediaApplication',
+      operatingSystem: 'macOS, Windows, Linux', image: SHARE.site + '/assets/brand/kinevo-app-icon-1024.png',
+      description: 'The video editor where agents cut on a real timeline you can change by hand.' },
+  ],
+};
+
 /** The tags for one address: its title, description, canonical address and preview image. */
 export function shareTags({ path, title, description, image, alt }) {
   const url = SHARE.site + path, img = SHARE.site + image;
@@ -17,10 +28,14 @@ export function shareTags({ path, title, description, image, alt }) {
     `<link rel="canonical" href="${url}">`,
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Kinevo">',
+    '<meta property="og:locale" content="en_US">',
     `<meta property="og:title" content="${esc(title)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
     `<meta property="og:url" content="${url}">`,
+    // One 1200 by 630 picture, under 200 KB, serves every previewer: Facebook, LinkedIn, X, WhatsApp,
+    // Discord, Telegram, Slack and iMessage all read these tags. Discord's embed stripe takes theme-color.
     `<meta property="og:image" content="${img}">`,
+    `<meta property="og:image:secure_url" content="${img}">`,
     '<meta property="og:image:type" content="image/png">',
     '<meta property="og:image:width" content="1200">',
     '<meta property="og:image:height" content="630">',
@@ -30,6 +45,8 @@ export function shareTags({ path, title, description, image, alt }) {
     `<meta name="twitter:description" content="${esc(description)}">`,
     `<meta name="twitter:image" content="${img}">`,
     `<meta name="twitter:image:alt" content="${esc(alt)}">`,
+    `<link rel="image_src" href="${img}">`,
+    ...(path === '/' ? [`<script type="application/ld+json">${JSON.stringify(SITE_DATA)}</script>`] : []),
   ].map((t) => '  ' + t).join('\n');
 }
 

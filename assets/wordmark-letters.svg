@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1138 726" fill="none" stroke="#fff4e2" stroke-width="78" stroke-linecap="round" stroke-linejoin="round">
+  <!-- kinevo without the dot of its i: the site paints the dot on its own, in yellow (wordmark-dot.svg) -->
+  <path d="M39 39V687M64 486L149 252M97 418L149 687"/>
+  <path d="M257 270V687"/>
+  <path d="M365 687V330C365 280 385 250 420 250C455 250 475 280 475 330V687"/>
+  <path d="M583 468H693V330C693 280 673 250 638 250C603 250 583 280 583 330V607C583 657 603 687 638 687C668 687 686 668 693 640"/>
+  <path d="M801 250L856 687L911 250"/>
+  <path d="M989 330C989 280 1009 250 1044 250C1079 250 1099 280 1099 330V607C1099 657 1079 687 1044 687C1009 687 989 657 989 607Z"/>
+</svg>
