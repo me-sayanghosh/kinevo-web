@@ -54,7 +54,7 @@
 /* contact: three ways in, as the download page's three systems */
 .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 64px 0 0; }
 .way { display: grid; align-content: start; justify-items: start; gap: 10px; padding: 30px 26px 26px; border-radius: 12px; background: var(--paper-2); transition: transform .4s var(--back); }
-.way:hover { transform: translateY(-3px); }
+@media (hover: hover) { .way:hover { transform: translateY(-3px); } }
 .way .ic { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 0 6px; border-radius: 8px; background: var(--bg, var(--red)); color: var(--fg, var(--cream)); box-shadow: 0 5px 0 var(--sd, var(--red-deep)); }
 .way .ic svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .way h2 { margin: 0; font: 900 52px/.85 var(--display); text-transform: lowercase; }
@@ -79,13 +79,15 @@
 .paperfoot a[aria-current="page"] { color: var(--red); }
 
 @media (max-width: 900px) {
-  .lg-body { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; }
+  .lg-body { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 56px; }
   .toc { position: static; }
   .toc ol { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
-  .toc a { padding: 8px 12px; margin: 0; border: 0; border-radius: 6px; background: var(--paper-2); font-size: 14px; }
+  .toc a { padding: 12px 14px; margin: 0; border: 0; border-radius: 6px; background: var(--paper-2); font-size: 14px; }
+  .toc a:active { background: #eadbc3; }
   .toc a::before { display: none; }
-  .tldr ul { grid-template-columns: 1fr; }
-  .ways, .before { grid-template-columns: 1fr; }
+  .tldr ul { grid-template-columns: minmax(0, 1fr); }
+  .ways, .before { grid-template-columns: minmax(0, 1fr); }
+  .before code { overflow-wrap: anywhere; }
   .who td:first-child { white-space: normal; }
 }
 @media (max-width: 560px) {
@@ -101,11 +103,13 @@
 .mail h2 { margin: 0 0 12px; font: 900 64px/.85 var(--display); text-transform: lowercase; }
 .mail .mailtext > p:last-child { margin: 0; max-width: 30em; color: rgba(255, 244, 226, .9); font-size: 16px; }
 .mailgo { display: grid; gap: 18px; justify-items: start; }
-.mail .addr { color: var(--cream); font: 900 clamp(26px, 3.6vw, 52px)/1 var(--display); text-decoration: none; overflow-wrap: anywhere; border-bottom: 3px solid rgba(255, 244, 226, .35); padding-bottom: 6px; transition: border-color .2s; }
-.mail .addr:hover { border-color: var(--cream); }
+.mail .addr { display: inline-block; padding-top: 6px; color: var(--cream); font: 900 clamp(26px, 3.6vw, 52px)/1 var(--display); text-decoration: none; overflow-wrap: anywhere; border-bottom: 3px solid rgba(255, 244, 226, .35); padding-bottom: 6px; transition: border-color .2s; }
+@media (hover: hover) { .mail .addr:hover { border-color: var(--cream); } }
 .mailbtns { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .lg .mail .big { height: 54px; font-size: 24px; padding: 0 22px 0 20px; background: var(--cream); color: var(--red); box-shadow: 0 6px 0 var(--red-deep); text-decoration: none; }
 .mail .copy { height: 54px; padding: 0 20px; border: 2px solid rgba(255, 244, 226, .5); border-radius: 6px; background: none; color: var(--cream); font-size: 14px; cursor: pointer; transition: border-color .2s, background .2s; }
-.mail .copy:hover { border-color: var(--cream); background: rgba(255, 244, 226, .1); }
+@media (hover: hover) { .mail .copy:hover { border-color: var(--cream); background: rgba(255, 244, 226, .1); } }
 .mail a:focus-visible, .mail button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
-@media (max-width: 860px) { .mail { grid-template-columns: 1fr; padding: 26px 22px; } .mail h2 { font-size: 52px; } }
+@media (max-width: 860px) { .mail { grid-template-columns: minmax(0, 1fr); padding: 26px 22px; } .mail h2 { font-size: 52px; } }
+/* phones: the address on one line, as large as fits */
+@media (max-width: 560px) { .mail .addr { font-size: clamp(20px, 7.4vw, 30px); } }
