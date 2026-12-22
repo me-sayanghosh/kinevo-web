@@ -237,3 +237,12 @@ body.home { background: var(--cream); color: var(--ink); }
   .herowm { width: min(90cqw, (83cqh - 318px) * 1.57); bottom: 17%; }
   .final h2 { font-size: 58px; }
 }
+@media (max-width: 560px) {
+  .plats3 { gap: 10px; }
+  .plat3 { padding: 22px 22px 20px; gap: 4px; }
+  .plat3 h3 { font-size: 50px; }
+  .plat3 p { margin-bottom: 12px; }
+  .plat3 .tag { top: 16px; right: 16px; }
+}
+.plat3:focus-visible, .tabs a:focus-visible, .pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.foot a:focus-visible, .qs summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
