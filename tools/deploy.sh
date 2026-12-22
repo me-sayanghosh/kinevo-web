@@ -9,7 +9,7 @@ trap 'rm -rf "$out"' EXIT
 # Without 404.html, Cloudflare would answer every unknown address with the home page.
 cp -R index.html 404.html favicon.ico _redirects _headers styles.css road.css home.css download.css \
     site.webmanifest robots.txt sitemap.xml assets src download \
-    timeline gemini looks sound captions animate export \
+    timeline agents looks sound captions animate export \
     privacy terms contact legal.css "$out/"
 find "$out" -name .DS_Store -delete
 npx --yes wrangler@4 pages deploy "$out" --project-name kinevo-app --branch main

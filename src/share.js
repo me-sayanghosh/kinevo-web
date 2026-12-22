@@ -4,7 +4,7 @@ export const SHARE = {
   site: 'https://kinevo-app.pages.dev',
   home: {
     title: 'Kinevo · the video editor where AI cuts on a real timeline',
-    description: 'Ask Gemini or Claude for the edit, and every cut lands on a real timeline you can change by hand. For macOS, Windows and Linux.',
+    description: 'Ask the agents for the edit, and every cut lands on a real timeline you can change by hand. For macOS, Windows and Linux.',
     image: '/assets/share/home.png',
   },
   download: {
@@ -15,7 +15,7 @@ export const SHARE = {
   // One for each feature, at /<key>/, which opens the home page on that tab. The last is the download page itself.
   zones: {
     timeline: { title: 'Kinevo · a real timeline, not a black box', description: 'Every cut the AI makes lands on tracks you can trim, ripple, razor and keyframe by hand.' },
-    gemini: { title: 'Kinevo · ask for the edit, watch it land', description: 'Ask Gemini or Claude in plain words. It edits the timeline, with your Google AI plan or your own Claude app.' },
+    agents: { title: 'Kinevo · ask for the edit, watch it land', description: 'Ask the agents in plain words. They edit the timeline, on the AI plan you already have.' },
     looks: { title: 'Kinevo · 56 looks, layered like film', description: 'Film stocks, light leaks and grain, each look a stack you can open and change. Your own .cube looks too.' },
     sound: { title: 'Kinevo · 171 sounds that hit on the cut', description: 'Whoosh, typing and pop in one click, dialogue clean-up, and music that dips under speech.' },
     captions: { title: 'Kinevo · captions that look designed', description: 'Captions written on your Mac, Bengali and Hindi too, set in lockups with one huge word.' },

@@ -1,5 +1,5 @@
-// The Agents panel, acted out: Gemini warms the look, Claude adds whooshes
-// from its own app, Gemini moves the cuts onto the beat, and one undo takes
+// The Agents panel, acted out: one agent warms the look, a desktop agent adds whooshes
+// from its own app, the agent moves the cuts onto the beat, and one undo takes
 // that reply back. The wording is the panel's own.
 
 const fig = document.getElementById('aiwin');
@@ -120,7 +120,7 @@ if (fig) {
     const sug = [...log.querySelectorAll('.aw-sug')][2];
     await point(sug, 0.35, 0.6); sug.classList.add('hot'); await wait(250); await click(); away();
     await sent(ASK[2], false);
-    const undo = await reply('Gemini', [['Reading the timeline', 650], ['Looking at your footage', 900], ['Evening film on all 5 clips', 900], ['Checking the result', 700]],
+    const undo = await reply('Agent', [['Reading the timeline', 650], ['Looking at your footage', 900], ['Evening film on all 5 clips', 900], ['Checking the result', 700]],
       'Every clip has Evening film now: warmer light and a soft grain. The titles stay as they were.', {
         2: async () => {
           light(0);
@@ -139,7 +139,7 @@ if (fig) {
     await wait(300); log.replaceChildren();
     extText.textContent = 'add a whoosh on every cut';
     ext.classList.add('on'); await wait(2300); ext.classList.remove('on'); await wait(350);
-    await reply('Claude', [['4 whooshes on the cuts', 300]], null, {
+    await reply('Desktop agent', [['4 whooshes on the cuts', 300]], null, {
       0: async () => { light(0); for (const w of wh) { w.classList.add('in'); await wait(160); } },
     });
     await wait(2800);
@@ -152,7 +152,7 @@ if (fig) {
     const ask = ASK[0];
     await type(ask);
     await sent(ask);
-    const undo = await reply('Gemini', [['Reading the timeline', 600], ['Listening', 1000], ['Cuts moved onto the beat', 1100], ['Checking the result', 650]],
+    const undo = await reply('Agent', [['Reading the timeline', 600], ['Listening', 1000], ['Cuts moved onto the beat', 1100], ['Checking the result', 650]],
       'Every cut now lands on a beat. The music track is locked, so it stays exactly as it was.', {
         1: async () => { beats.classList.add('on'); },
         2: async () => {
@@ -185,7 +185,7 @@ if (fig) {
   // Without motion: the warm look, done, as it stands after the first request.
   reset();
   if (still) {
-    log.replaceChildren(el('div', 'aw-me', ASK[2]), el('div', 'aw-by', 'Gemini'));
+    log.replaceChildren(el('div', 'aw-me', ASK[2]), el('div', 'aw-by', 'Agent'));
     const list = el('ul', 'aw-steps');
     for (const s of ['Reading the timeline', 'Looking at your footage', 'Evening film on all 5 clips', 'Checking the result']) { const li = el('li', 'done', s); list.append(li); }
     log.append(list, el('p', 'aw-said', 'Every clip has Evening film now: warmer light and a soft grain. The titles stay as they were.'));

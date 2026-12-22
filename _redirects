@@ -8,7 +8,9 @@
 
 # Each stretch of the road has its own page, so its link shows its own preview.
 /timeline        /timeline/    301
-/gemini          /gemini/    301
+/agents          /agents/    301
+/gemini          /agents/    301
+/gemini/         /agents/    301
 /looks           /looks/    301
 /sound           /sound/    301
 /captions        /captions/    301

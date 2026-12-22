@@ -37,7 +37,7 @@ document.querySelectorAll('.facts [data-count]').forEach((el) => counted.observe
 /* ---------- features: a list that opens one at a time, beside the real screen ---------- */
 const FEATURES = ZONES.filter((z) => z.shots);
 const flist = $('#flist'), fshots = $('#fshots'), fname = $('#fname');
-const label = (z) => (z.key === 'gemini' ? 'ai edits' : z.key);
+const label = (z) => (z.key === 'agents' ? 'ai edits' : z.key);
 flist.innerHTML = FEATURES.map((z, i) => `
   <div class="fi" data-zone="${z.key}">
     <h3 class="fh"><button type="button" id="tab-${z.key}" aria-expanded="false" aria-controls="p-${z.key}"><span class="fn mono">${String(i + 1).padStart(2, '0')}</span><span class="ft">${label(z)}</span></button></h3>
