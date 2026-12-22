@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- The link-preview images, 1200 by 630. brand/share.sh renders one per address after the #:
+     #home, #download, or a stretch of the road such as #sound. Not uploaded with the site. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500&display=block">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/road.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
+  .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--fg); }
+  .panes i { position: absolute; background: var(--shade); border-radius: 6px; transform: skewX(-8deg); }
+
+  /* the home card: the hero itself */
+  .home { --bg: #D7192F; --fg: #FFF4E2; }
+  .home h1 { position: absolute; left: 0; right: 0; top: 46px; margin: 0; text-align: center; font: 900 66px/.92 var(--display); text-transform: lowercase; }
+  .home p { position: absolute; left: 0; right: 0; top: 122px; margin: 0; text-align: center; font: 600 22px/1.3 var(--body); }
+  .home .wm { position: absolute; left: 50%; top: 176px; width: 660px; height: 421px; margin-left: -330px; color: var(--cream); -webkit-mask-position: top center; mask-position: top center; }
+  .home .hill { position: absolute; left: 50%; top: 520px; width: 3000px; height: 3000px; margin-left: -1500px; border-radius: 50%; background: var(--cream); transform: none; z-index: 1; }
+  .home .big { position: absolute; z-index: 2; left: 50%; top: 542px; transform: translateX(-50%); height: 62px; font-size: 30px; }
+
+  /* the download card: daybreak */
+  .dl { --bg: #FFF4E2; --fg: #1E1412; }
+  .dl .mark { position: absolute; left: 56px; top: 50px; width: 58px; height: 58px; }
+  .dl .eyebrow { position: absolute; left: 132px; top: 66px; margin: 0; font: 500 18px/1 var(--mono); letter-spacing: .06em; color: var(--ink-2); }
+  .dl h1 { position: absolute; left: 56px; right: 56px; top: 136px; margin: 0; font: 900 170px/.82 var(--display); text-transform: lowercase; letter-spacing: -.01em; }
+  .dl h1 em { font-style: normal; color: var(--red); }
+  .dl .plats { position: absolute; left: 56px; top: 300px; display: flex; gap: 12px; }
+  .dl .plats span { padding: 14px 22px; border-radius: 999px; box-shadow: inset 0 0 0 2px rgba(30, 20, 18, .2); font: 600 24px/1 var(--body); }
+  .dl .plats span.red { background: var(--red); color: var(--cream); box-shadow: 0 5px 0 var(--red-deep); font: 900 28px/1 var(--display); text-transform: lowercase; }
+  .dl .curtain { bottom: 64px; gap: 14px; }
+  .dl .bow { --h: 178px; }
+  .dl .bow b { left: 18px; right: 18px; font-size: 27px; }
+  .dl .line { position: absolute; left: 0; right: 0; bottom: 64px; border-top: 2px dotted rgba(30, 20, 18, .22); }
+  .dl .url { position: absolute; left: 56px; bottom: 22px; font: 500 16px/1 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
+  .dl .url.r { left: auto; right: 56px; }
+
+  /* a stretch of the road */
+  .zone .edge { top: 0; bottom: 0; height: auto; }
+  .zone .edge.l { left: 24px; } .zone .edge.r { left: auto; right: 24px; }
+  .zone .head { position: absolute; left: 64px; top: 48px; display: flex; align-items: center; gap: 14px; font: 500 18px/1 var(--mono); letter-spacing: .06em; }
+  .zone .head img { width: 46px; height: 46px; border-radius: 12px; box-shadow: 0 0 0 2px var(--sln); }
+  .zone .head .wm { width: 104px; height: 34px; color: var(--fg); -webkit-mask-position: left center; mask-position: left center; }
+  .zone .head span { opacity: .75; }
+  /* the word, solid, with its slices stepping down behind it like the words on the road */
+  .zone .word { position: absolute; left: 58px; top: 104px; margin: 0; font: 900 232px/.86 var(--display); text-transform: lowercase; letter-spacing: .01em; color: var(--tf); white-space: nowrap; }
+  .zone .sub { position: absolute; left: 64px; width: 600px; top: 336px; margin: 0; font: italic 600 46px/1.06 var(--body); letter-spacing: -.02em; }
+  .zone .chips { position: absolute; left: 64px; top: 466px; display: flex; gap: 10px; }
+  .zone .ch { height: 50px; padding: 0 20px; font-size: 22px; border-color: var(--sln); }
+  .zone .url { position: absolute; left: 64px; bottom: 34px; font: 500 17px/1 var(--mono); letter-spacing: .04em; opacity: .8; }
+  /* the plate, standing on the right with its drawing and the two cards that pop off it */
+  .zone .plate { position: absolute; right: 70px; top: 40px; width: 408px; height: 550px; background: var(--sbg); border: 2px solid var(--sln); box-shadow: 0 12px 0 var(--slip); }
+  .zone .plate .pr { opacity: 1; transform: none; }
+  .zone .plate .pr.d { left: 24px; top: 22px; width: 360px; height: 443px; margin: 0; }
+  .zone .plate .go { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); height: 56px; padding: 0 22px 0 18px; font-size: 22px; gap: 8px; box-shadow: 0 6px 0 var(--gside); }
+  .zone .plate .go svg { width: 24px; height: 24px; }
+  .zone .ui { opacity: 1; visibility: visible; transform: none; font-size: 22px; padding: 12px 16px; gap: 10px; border-radius: 18px; box-shadow: 0 8px 0 rgba(0, 0, 0, .14); }
+  .zone .ui svg { width: 32px; height: 32px; }
+  .zone .ui small { font-size: 13px; }
+  .zone .ui .th { width: 36px; height: 44px; }
+  .zone .ui .aa { font-size: 32px; }
+  .zone .ui .st { font-size: 22px; }
+  .zone .ui.a { left: -64px; top: 120px; transform: rotate(-3deg); }
+  .zone .ui.b { left: auto; right: -40px; top: 262px; transform: rotate(2deg); }
+  .zone .dg .grow { transform: none; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <div id="card"></div>
+  <script type="module">
+    import { ZONES } from '/src/zones.js';
+    import { diagram, UI } from '/src/drawings.js';
+    import { SHARE } from '/src/share.js';
+
+    const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
+    const host = new URL(SHARE.site).host;
+    const panes = (list) => `<div class="panes">${list.map(([x, y, w, h]) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></i>`).join('')}</div>`;
+    const card = document.getElementById('card');
+    const key = location.hash.slice(1) || 'home';
+
+    if (key === 'home') {
+      card.className = 'card home';
+      card.innerHTML = panes([[-40, 40, 250, 210], [230, 40, 250, 210], [-40, 270, 250, 210], [230, 270, 250, 210], [760, -10, 190, 160], [970, -10, 190, 160], [760, 170, 190, 160], [970, 170, 190, 160]]) +
+        `<h1>what if your timeline edited itself?</h1><p>ask gemini or claude for the edit. every cut stays yours.</p>
+         <span class="wm"></span><div class="hill"></div>
+         <span class="big"><span class="hand"><svg><use href="#hand"/></svg></span><span class="lbl"><b>get kinevo</b></span></span>`;
+    } else if (key === 'download') {
+      card.className = 'card dl';
+      card.innerHTML = `<img class="mark" src="/assets/logo.svg" alt=""><p class="eyebrow">free · macos · windows · linux</p>
+        <h1>download <em>kinevo</em></h1>
+        <div class="plats"><span class="red">get kinevo</span><span>macos</span><span>windows</span><span>linux</span></div>
+        <div class="curtain">${ZONES.map((z) => `<span class="bow" style="--bg:${z.bg};--fg:${z.fg}" data-key="${z.key}"><b>${z.key}</b></span>`).join('')}</div>
+        <div class="line"></div><span class="url">${host}/download</span><span class="url r">made in rust, for reels</span>`;
+    } else {
+      const k = ZONES.findIndex((z) => z.key === key);
+      const z = ZONES[k];
+      const dark = z.fg === '#FFF4E2', light = z.bg === '#FFF4E2' || z.bg === '#FFB3C4';
+      const tf = light ? '#D7192F' : '#FFF4E2';
+      const ts = light ? '#8E0E20' : mix(z.side, '#000000', 0.15), tk = light ? '#5A0812' : mix(z.side, '#000000', 0.45);
+      const depth = Array.from({ length: 16 }, (_, i) => `${i + 1}px ${(i + 1) * 0.9}px 0 ${i === 15 ? tk : ts}`).join(',');
+      card.className = 'card zone';
+      card.style.cssText = `--bg:${z.bg};--fg:${z.fg};--tf:${tf};--sbg:${dark ? mix(z.bg, '#FFFFFF', 0.07) : mix(z.bg, '#000000', 0.05)};--sln:${dark ? 'rgba(255,244,226,.36)' : 'rgba(30,20,18,.28)'};--slip:${mix(z.bg, '#000000', 0.38)};--gside:${dark ? mix(z.fg, z.side, 0.62) : mix(z.fg, z.bg, 0.32)}`;
+      card.innerHTML = `<span class="edge l"></span><span class="edge r"></span>
+        <div class="head"><img src="/assets/logo.svg" alt=""><span class="wm"></span><span>${String(k + 1).padStart(2, '0')} / ${String(ZONES.length).padStart(2, '0')}</span></div>
+        <h1 class="word" style="text-shadow:${depth}">${z.key}</h1>
+        <p class="sub">${z.sub}</p>
+        <div class="chips">${z.chips.map((c) => `<span class="ch">${c}</span>`).join('')}<span class="ch" style="border-style:dashed">+${z.more.length}</span></div>
+        <span class="url">${host}/${z.key} →</span>
+        <div class="plate"><div class="pr d">${diagram(z, k)}</div>
+          <div class="ui a"${z.kind === 'chat' ? ' style="top:34px"' : ''}>${UI[z.ui[0]]()}</div><div class="ui b">${UI[z.ui[1]]()}</div>
+          <span class="go"><svg><use href="#hand"/></svg>start with ${z.key}</span></div>`;
+    }
+    await document.fonts.ready;
+    // A long word shrinks until it clears the plate.
+    const word = card.querySelector('.word');
+    if (word) for (let px = 232; word.offsetWidth > 540 && px > 120; px -= 4) word.style.fontSize = px + 'px';
+    await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+    document.body.dataset.ready = '1';
+  </script>
+</body>
+</html>
