@@ -2,7 +2,6 @@
    Shared pieces (tokens, nav, the big button, footers) are in styles.css. */
 body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(--ink); }
 .home ::selection { background: var(--red); color: var(--cream); }
-.wrap { max-width: 1240px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
 .eyebrow { margin: 0; font-size: 12px; letter-spacing: .08em; color: var(--ink-2); text-transform: lowercase; }
 
 /* ---------- nav: more links on a product page ---------- */

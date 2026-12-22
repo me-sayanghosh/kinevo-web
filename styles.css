@@ -1,5 +1,5 @@
 /* Kinevo website. Plain CSS, no build step.
-   Shared by every page: tokens, base, nav, the big button, the about grid, footers.
+   Shared by every page: tokens, base, the wordmark, nav, the big button, footers.
    The home and feature pages add home.css; download, 404 and the paper pages add download.css. */
 
 :root {
@@ -23,7 +23,6 @@ html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 400 17px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { max-width: 100%; }
 button, input { font: inherit; color: inherit; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .mono { font-family: var(--mono); font-weight: 500; }
 
 /* The wordmark: the letters in whatever colour it sits in, and the dot of the i, Kinevo's playhead,
@@ -75,8 +74,6 @@ button, input { font: inherit; color: inherit; }
 .big .arr { display: inline-block; width: 0; opacity: 0; overflow: hidden; font: 700 22px/1 var(--body); transition: width .45s var(--out), opacity .3s; }
 .big:hover .arr { width: 22px; opacity: 1; }
 .getsub { margin: 0; font: 500 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--ink-2); text-align: center; }
-.note { margin: 0; font: 500 12px/1.5 var(--mono); letter-spacing: .04em; color: var(--ink-2); }
-.note a { color: var(--ink); text-underline-offset: 3px; }
 
 /* ---------- footers ---------- */
 /* The last line of a cream page. */
@@ -97,6 +94,5 @@ button, input { font: inherit; color: inherit; }
 @media (max-width: 760px) {
   .endfoot { grid-template-columns: 1fr auto; row-gap: 10px; }
   .endfoot nav { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 10px; }
-  .endfoot nav .wide { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
