@@ -152,7 +152,7 @@ const chaps = [...document.querySelectorAll('#chap li')];
 const marks = chaps.map((li) => +li.querySelector('button').dataset.t);
 let ticking = 0;
 const chapters = () => {
-  const t = demo.currentTime, d = demo.duration || 26.4;
+  const t = demo.currentTime, d = demo.duration || 33;
   chaps.forEach((li, k) => {
     const a = marks[k], b = marks[k + 1] ?? d;
     li.querySelector('i').style.setProperty('--f', Math.min(1, Math.max(0, (t - a) / (b - a))).toFixed(3));
@@ -169,6 +169,16 @@ chaps.forEach((li, k) => li.querySelector('button').addEventListener('click', ()
 if (!still) {
   new IntersectionObserver(([e]) => { e.isIntersecting ? demo.play().catch(() => {}) : demo.pause(); }, { threshold: 0.35 }).observe(demo);
 }
+// The film is scored: sound is off until asked for, as browsers require.
+const snd = $('#snd');
+snd.addEventListener('click', () => {
+  const on = demo.muted;
+  demo.muted = !on;
+  snd.setAttribute('aria-pressed', String(on));
+  snd.querySelector('span').textContent = on ? 'sound off' : 'sound on';
+  if (on) { if (demo.currentTime > 30) demo.currentTime = 0; demo.play().catch(() => {}); }
+});
+
 
 /* ---------- reveal, and the nav's shadow once the page moves ---------- */
 const rv = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); rv.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });

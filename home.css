@@ -57,6 +57,17 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 .window .bar i:nth-child(1) { background: #ff5f57; } .window .bar i:nth-child(2) { background: #febc2e; } .window .bar i:nth-child(3) { background: #28c840; }
 .window .bar span { flex: 1; margin-right: 46px; text-align: center; font: 500 12px/1 var(--mono); color: #9a9a9a; }
 .window video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; background: #141414; }
+.window.film { border-radius: 14px; }
+.window.film video { aspect-ratio: 16 / 9; background: var(--cream); }
+.snd { position: absolute; left: clamp(12px, 1.6vw, 24px); bottom: clamp(12px, 1.6vw, 24px); display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px 10px 11px; border: 0; border-radius: 6px; background: var(--ink); color: var(--cream); font: 600 14px/1 var(--body); cursor: pointer; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .5); transition: background .2s, transform .15s; }
+.snd:hover { background: var(--red); }
+.snd:active { transform: scale(.96); }
+.snd:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.snd .spk { fill: currentColor; }
+.snd .on { display: none; }
+.snd[aria-pressed="true"] .on { display: block; }
+.snd[aria-pressed="true"] .off { display: none; }
 .chap { max-width: 1280px; margin: 18px auto 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 clamp(12px, 2vw, 28px); }
 .chap button { position: relative; display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 14px 0 0; border: 0; background: none; text-align: left; cursor: pointer; font: 600 clamp(13px, 1.1vw, 15px)/1.3 var(--body); color: var(--ink-2); transition: color .25s; }
 .chap button::before, .chap i { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rule); }
@@ -370,3 +381,7 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 }
 .plat3:focus-visible, .pill:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .foot a:focus-visible, .qs summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
+@media (max-width: 600px) {
+  .snd { left: 8px; bottom: 8px; gap: 5px; padding: 6px 9px 6px 7px; font-size: 11px; border-radius: 4px; }
+  .snd svg { width: 13px; height: 13px; }
+}
