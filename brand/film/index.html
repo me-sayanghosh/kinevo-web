@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@900&family=Hanken+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
-<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}body{position:relative;width:1920px;height:1080px}</style></head>
 <body><canvas id="c" width="1920" height="1080"></canvas>
 <script type="module">
 import { makeGL } from './gl.js';
@@ -9,6 +9,7 @@ import { loadFonts, buildAtlas } from './text.js';
 import { makeUI } from './ui.js';
 import { createEngine } from './engine.js';
 import { scene, STRINGS, END } from './shots.js';
+import { makeOverlay } from './overlay.js';
 window.ready = (async () => {
   await loadFonts();
   window.WAVE = await (await fetch('./wave.json')).json();
@@ -17,9 +18,10 @@ window.ready = (async () => {
   const ui = makeUI(gl);
   await ui.logo();
   const eng = createEngine(gl, atlas);
+  const ov = await makeOverlay();
   const q = new URLSearchParams(location.search);
   const S = +(q.get('s') || 8);
-  window.render = (t) => eng.frame((tt) => scene(tt, ui, atlas), t, Math.round(t * 60), { samples: S });
+  window.render = (t) => { ov(t); eng.frame((tt) => scene(tt, ui, atlas), t, Math.round(t * 60), { samples: S }); };
   window.END = END;
 })();
 window.ready.catch((e) => { document.title = 'ERR ' + e.message; console.error(e); });

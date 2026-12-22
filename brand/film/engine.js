@@ -248,7 +248,7 @@ void main(){
   c *= vec3(1.01, .995, .985);
   c *= 1. - uVig * smoothstep(.2, .9, r2 * 2.2);
   float g = hsh(vUV * vec2(1920., 1080.) + uFrame * 17.31) - .5;
-  c += g * .035 * (1. - c * .6);
+  c += g * .012 * (1. - c * .6);
   c *= uFade;
   o = vec4(c + (hsh(vUV * 999. + uFrame) - .5) / 255., 1.);
 }`;
@@ -468,8 +468,8 @@ export function createEngine(gl, atlas) {
     }
     const bloom = blurChain(accum, bch, bup, .9);
     bind(gl, null);
-    P.final.use().t('uT', accum.tex).t('uB', bloom.tex).f('uExp', (probe.exposure ?? 1) * (1 + flash)).f('uBloom', probe.bloom ?? .16).f('uFrame', frameIndex)
-      .f('uFade', fade).f('uCA', probe.ca ?? .012).f('uVig', probe.vig ?? .55);
+    P.final.use().t('uT', accum.tex).t('uB', bloom.tex).f('uExp', (probe.exposure ?? 1) * (1 + flash)).f('uBloom', probe.bloom ?? .13).f('uFrame', frameIndex)
+      .f('uFade', fade).f('uCA', probe.ca ?? .004).f('uVig', probe.vig ?? .55);
     G.tri();
     gl.finish();
   }

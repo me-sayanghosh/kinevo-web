@@ -176,10 +176,24 @@ const seekable = () => {
 chaps.forEach((li, k) => li.querySelector('button').addEventListener('click', async () => {
   await seekable().catch(() => {});
   demo.currentTime = marks[k];
+  held = false;
   demo.play().catch(() => {});
 }));
+// A click on the film, or the pause button, pauses it; a pause by hand stays until you play it again.
+const pp = $('#pp'), flash = $('#ppflash');
+let held = still;
+const showPlay = () => { const p = demo.paused; pp.classList.toggle('paused', p); pp.setAttribute('aria-label', p ? 'play the film' : 'pause the film'); };
+demo.addEventListener('play', showPlay); demo.addEventListener('pause', showPlay);
+const toggle = (fromFilm) => {
+  held = !demo.paused;
+  if (held) demo.pause(); else demo.play().catch(() => {});
+  if (fromFilm) { flash.className = 'ppflash ' + (held ? 'pause' : 'play'); void flash.offsetWidth; flash.classList.add('go'); }
+};
+demo.addEventListener('click', () => toggle(true));
+pp.addEventListener('click', () => toggle(false));
+showPlay();
 if (!still) {
-  new IntersectionObserver(([e]) => { e.isIntersecting ? demo.play().catch(() => {}) : demo.pause(); }, { threshold: 0.35 }).observe(demo);
+  new IntersectionObserver(([e]) => { e.isIntersecting ? (held || demo.play().catch(() => {})) : demo.pause(); }, { threshold: 0.35 }).observe(demo);
 }
 // The film is scored: sound is off until asked for, as browsers require.
 const snd = $('#snd');
@@ -188,7 +202,7 @@ snd.addEventListener('click', () => {
   demo.muted = !on;
   snd.setAttribute('aria-pressed', String(on));
   snd.querySelector('span').textContent = on ? 'sound off' : 'sound on';
-  if (on) { if (demo.currentTime > 28) seekable().then(() => { demo.currentTime = 0; }).catch(() => {}); demo.play().catch(() => {}); }
+  if (on) { if (demo.currentTime > 28) seekable().then(() => { demo.currentTime = 0; }).catch(() => {}); held = false; demo.play().catch(() => {}); }
 });
 
 

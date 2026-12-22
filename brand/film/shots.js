@@ -1,3 +1,4 @@
+import { logoCentre } from './overlay.js';
 // The film, as a function of time. Every moment returns a camera and a list of things to draw.
 import { M, add, sub, scl, norm, lerp3 } from './gl.js';
 import { glyphItems } from './text.js';
@@ -443,34 +444,8 @@ function act2(t, ui, atlas) {
     items.push(solid(body, [2.94, 4.98], [.012, .012, .014, 1], { radius: .44, border: [1, .95, .9, .4 * mu], alpha: 1 }));
     items.push({ kind: 'glass', layer: 1, M: M.mul(phoneM, M.trs([0, 0, .02], [0, 0, 0], [2.94, 4.98, 1])), size: [2.94, 4.98], radius: .44, frost: 0, dark: 1, tint: [1, 1, 1, 0], alpha: .45 * mu, sweep: mix(-1, 2, seg(t, B(43), B(45))) });
     items.push(solid(M.mul(phoneM, M.trs([0, 2.12, .03], [0, 0, 0], [.7, .18, 1])), [.7, .18], [0, 0, 0, 1], { radius: .09, alpha: mu }));
-    // callouts
-    const lines = [['9:16', 1.6, B(41)], ['8 cuts · on the beat', 0, B(42)], ['30 s · made for reels', -1.6, B(43)]];
-    for (const [str, y, st] of lines) {
-      const a = seg(t, st, st + .3); if (a <= 0) continue;
-      const line = atlas.layout(str, 'C', .2);
-      const n = Math.floor(seg(t, st, st + .4) * str.length + .999);
-      const x1 = -.2;
-      items.push(solid(quadM([mix(x1, x1 - 1.4, 0) - .7 * a, y + .07, -9.9], [0, 0, 0], [1.4 * a, .012]), [...hdr(CREAM, .6), 1], { layer: 2 }));
-      items.push(...glyphItems(line, M.trs([x1 - 1.6, y, -9.9], [0, 0, 0]), hdr(CREAM, 1.1), (g, i) => ({ a: g.i < n ? 1 : 0 }), { align: 'right', z: 5 }));
-      items.push(bills([{ p: [x1 + .05, y + .07, -9.9], s: .16, c: hdr(YEL, 3), a: a }]));
-    }
   }
 
-  // "cut on the beat."
-  const W4 = [B(33), B(34), B(35), B(36)];
-  if (t > W4[0] - .02 && t < B(39.2)) {
-    const line = atlas.layout('cut on the beat.', 'D', .82, .004);
-    const word = (g) => line.glyphs.slice(0, g.i).filter((x) => x.space).length;
-    items.push(...glyphItems(line, M.trs([0, -.28, -5], [0, 0, 0]), hdr(CREAM, 1.7), (g, n) => {
-      const w = word(g), s = t - W4[w];
-      if (s < 0) return { a: 0 };
-      const k = E.expo(seg(s, 0, .3));
-      const A = { s: mix(1.45, 1, k), a: cl(s / .05), blur: (1 - k) * 1.5, color: w === 3 ? [1.4, .035, .06] : undefined };
-      const kk = E.i3(seg(t, B(38) + R(g.i, 51) * .08, B(39) + R(g.i, 51) * .1));
-      if (kk > 0) { A.dz = kk * (2.5 + R(g.i, 52) * 2); A.dx = kk * (g.x - line.width / 2) * .6; A.dy = kk * (R(g.i, 53) - .5) * 1.5; A.rz = kk * (R(g.i, 54) - .5) * 2; A.a *= 1 - kk; A.blur = kk * 2.5; }
-      return A;
-    }, { z: 10 }));
-  }
 
   items.push(bills([...dust([-8, 8, -5, 5, -18, -3], t, 120, 9, mu * .7), ...glows()]));
   return { cam, items, worlds, bg: [.0035, .003, .0035], flash, shutter, samples, exposure: 1.05 };
@@ -484,7 +459,7 @@ function act3(t, ui, atlas) {
   const items = [], worlds = [];
   // rack focus: the window goes soft while the words are on
   const rack = E.io3(seg(t, B(51.7), B(52.3))) * (1 - E.io3(seg(t, B(55.5), B(56.1))));
-  const cam = { pos: [Math.sin(t * .5) * .1, Math.sin(t * .4) * .06, 0], target: [0, 0, -19], fov: 35, focus: mix(19.5, 12, rack), ap: mix(5, 64, rack), maxBlur: 26 };
+  const cam = { pos: [Math.sin(t * .5) * .1, Math.sin(t * .4) * .06, 0], target: [0, 0, -19], fov: 35, focus: 19.5, ap: 2.5, maxBlur: 10 };
 
   // the window's pose: arrives, settles lower for the feature words, then folds into the playhead at centre frame
   const low = E.io3(seg(t, B(55.4), B(56.1)));
@@ -499,7 +474,7 @@ function act3(t, ui, atlas) {
   const F = M.mul(win, M.mul(M.trs([phx, -3.0, 0], [0, 0, 0], [1 - fold * .996, 1 - fold * .6, 1]), M.trs([-phx, 3.0, 0])));
   const at = (p, r, size) => M.mul(F, M.trs(p, r || [0, 0, 0], [size[0], size[1], 1]));
   const ga = 1 - seg(fold, .75, 1);
-  const dim = 1 - rack * .68;
+  const dim = 1 - rack * .35;
 
   // order of clips: 3 and 4 swap places by hand
   const DROP = B(52);
@@ -509,11 +484,11 @@ function act3(t, ui, atlas) {
   const clipAt = (x) => { let s = 0; for (const j of order) { const x1 = WX0 + (s + WIDTH[j]) * WU; if (x < x1) return j; s += WIDTH[j]; } return order[7]; };
 
   // panels
-  items.push({ kind: 'glass', layer: 1, M: at([0, 0, -.1], null, [21.2, 12.6]), size: [21.2, 12.6], radius: .5, tint: [1, 1, 1, .02], dark: .32, alpha: ga, rim: [1, .12, .16, .35] });
+  items.push({ kind: 'glass', layer: 1, M: at([0, 0, -.1], null, [21.2, 12.6]), size: [21.2, 12.6], radius: .5, tint: [1, 1, 1, .012], dark: .66, alpha: ga, rim: [1, .12, .16, .22] });
   const tick = (tt) => t > tt;
   const shown = [1, seg(t, DROP + .1, DROP + .4), seg(t, B(56), B(56.6)), seg(t, B(58), B(58.6)), seg(t, B(60), B(60.6))];
   const agentsTex = ui.agents({ shown, ticks: [1, tick(DROP + .35), tick(B(56.4)), tick(B(58.4)), tick(B(60.4))].map((v) => (v ? 1 : 0)) });
-  items.push({ kind: 'glass', layer: 1, M: at([-7.25, 2.65, .05], null, [6, 6.4]), size: [6, 6.4], radius: .3, content: agentsTex, tint: [1, 1, 1, .03], dark: .7, alpha: ga });
+  items.push({ kind: 'glass', layer: 1, M: at([-7.25, 2.65, .05], null, [6, 6.4]), size: [6, 6.4], radius: .3, content: agentsTex, tint: [1, 1, 1, .018], dark: .86, alpha: ga });
   // viewer
   const cur = clipAt(phx);
   const vw = { id: ORDER[cur], v: VAR[cur], t: t + cur * .7, w: 1280, h: 720, slot: 'viewer' };
@@ -576,7 +551,7 @@ function act3(t, ui, atlas) {
   if (t > B(58) && t < B(59.8)) {
     const x = sweepX(t);
     const sa = ga * (1 - seg(t, B(59.3), B(59.7)));
-    items.push({ kind: 'glass', layer: 1, M: at([x - .7, -.4, .8], [0, 0, 0], [1.4, 10.2]), size: [1.4, 10.2], radius: .12, frost: 0, dark: 1, tint: [1, .45, .12, .06], alpha: sa, rim: [1, .5, .2, .3] });
+    items.push(bills([{ p: M.apply(F, [x, -.4, 1]).slice(0, 3), s: 3.2, c: [2.4, .9, .25], a: .35 * sa }]));
     items.push(solid(at([x, -.4, .85], null, [.035, 10.2]), [3.2, 1.3, .35, 1], { alpha: sa }));
     items.push(bills([{ p: M.apply(F, [x, -.4, 1]).slice(0, 3), s: 4, c: [1.2, .45, .12], a: .35 }]));
   }
@@ -613,78 +588,36 @@ function act3(t, ui, atlas) {
     items.push({ kind: 'decal', layer: 2, M: M.mul(F, M.trs(add(p, [.45, -.45, .2]), [0, 0, 0], [1.05, 1.05, 1])), tex: ui.cursor(press), alpha: 1, z: 0 });
   }
 
-  // words: "every cut / stays yours.", in front of the soft window
-  if (t > B(52) - .02 && t < B(56.3)) {
-    const out = E.i3(seg(t, B(55.3), B(55.9)));
-    const L1 = atlas.layout('every cut', 'D', 1.6, .004), L2 = atlas.layout('stays yours.', 'D', 1.6, .004);
-    const anim = (st, colFn) => (g, n) => {
-      const s = t - (st + n * .03); if (s < 0) return { a: 0 };
-      const k = E.expo(seg(s, 0, .5));
-      return { dy: -(1 - k) * 1.7 + out * 1.7, maskY: -L1.desc * .9 + out * 1.7, maskTopY: L1.asc * 1.02 + out * 0, a: 1, blur: out * 1.5, color: colFn ? colFn(g) : undefined };
-    };
-    items.push(...glyphItems(L1, M.trs([0, .95, -12], [0, 0, 0]), hdr(CREAM, 1.45), anim(B(52), null), { z: 8 }));
-    items.push(...glyphItems(L2, M.trs([0, -.85, -12], [0, 0, 0]), hdr(CREAM, 1.45), anim(B(53.5), (g) => (g.i >= 6 ? [1.4, .035, .06] : undefined)), { z: 8 }));
-  }
-  // the rolling feature word, in the band above the window
-  const FEAT = [['sound', B(56)], ['looks', B(58)], ['captions', B(60)]];
-  FEAT.forEach(([wd, st], i) => {
-    const end = i < 2 ? FEAT[i + 1][1] : B(61.8);
-    if (t < st - .02 || t > end + .3) return;
-    const line = atlas.layout(wd, 'D', 1.15, .004);
-    const outK = E.i3(seg(t, end - .06, end + .18));
-    const col = i === 0 ? hdr([.62, .5, 1], 1.9) : i === 1 ? [1.6, .5, .1] : hdr(YEL, 1.9);
-    items.push(...glyphItems(line, M.trs([0, 2.62, -12], [0, 0, 0]), col, (g, n) => {
-      const k = E.expo(seg(t, st + n * .022, st + n * .022 + .38));
-      return { dy: -(1 - k) * 1.3 + outK * 1.3, maskY: -line.desc * .9, maskTopY: line.asc * 1.02, a: 1, blur: outK * 1.2 };
-    }, { z: 8 }));
-  });
 
   items.push(bills([...dust([-14, 14, -8, 8, -30, -4], t, 120, 13, .5), ...glows()]));
   const whip = seg(t, B(48) - .12, B(48) + .12);
-  return { cam, items, worlds, bg: [.0035, .003, .0035], exposure: 1.05, shutter: whip > 0 && whip < 1 ? 1.4 : .5, samples: whip > 0 && whip < 1 ? 14 : 8, flash: t > B(63.6) ? .8 * seg(t, B(63.6), B(64)) : 0 };
+  return { cam, items, worlds, bg: [.0035, .003, .0035], exposure: 1.05, shutter: whip > 0 && whip < 1 ? 1.4 : .5, samples: (whip > 0 && whip < 1) || (t > B(58) && t < B(59.5)) || t > B(61.8) ? 32 : 8, flash: t > B(63.6) ? .8 * seg(t, B(63.6), B(64)) : 0 };
 }
 
 // =====================================================================
 // ACT 4 · 27.46 → end: kinevo
 // =====================================================================
 function act4(t, ui, atlas) {
+  // The logo, wordmark and line are drawn crisp by overlay.js; here: the light, the shockwave and sparks behind them.
   const items = [];
   const s = t - SPLICE;
-  const cam = { pos: [0, .1, mix(15, 13.6, E.o2(seg(s, 0, 2.7)))], target: [0, 0, 0], fov: 34, focus: 14, ap: 4, maxBlur: 8 };
-  const slam = E.expo(seg(s, 0, .2));
-  const k = spring(s, 2.2, .5);
-  const slide = E.io3(seg(s, .28, .78));
-  const tileX = mix(0, -3.6, slide);
-  const z = mix(-34, 0, slam);
-  const sz = 3.4 * (1 + .1 * (1 - k) * Math.sign(1 - k));
-  const rot = [mix(-.3, 0, k) + Math.sin(s * .8) * .015, mix(.85, -.1, k) + slide * .06 + Math.sin(s * .6) * .02, mix(.25, 0, k)];
-  items.push({ kind: 'tile', M: quadM([tileX, .35, z], rot, [sz, sz]), size: [3.4, 3.4], tex: ui.logoTex(), radius: .77, bezel: .03, emit: 1 + .8 * Math.exp(-s * 6), sweep: mix(-.8, 2.2, E.io2(seg(s, .2, .9))), rim: [1, .3, .3, 0] });
-  // shockwave and sparks
+  const cz = mix(15, 13.6, E.o2(seg(s, 0, 2.7)));
+  const cam = { pos: [0, 0, cz], target: [0, 0, 0], fov: 34, focus: 14, ap: 0 };
+  const slam = E.expo(seg(s, 0, .22));
+  const ppu = 1080 / (2 * (cz + .5) * Math.tan(17 * Math.PI / 180));
+  const [px, py] = logoCentre(t);
+  const LX = (px - 960) / ppu, LY = (540 - py) / ppu;
   if (s < 1) {
     const r = E.expo(seg(s, 0, .9)) * 9, pts = [];
-    for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; pts.push([Math.cos(a) * r, .35 + Math.sin(a) * r * .9, -.5]); }
-    items.push(ribbon(pts, .5 + r * .08, [1.2, .5, .4, (1 - s) * .5], true, -800));
+    for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2; pts.push([LX + Math.cos(a) * r, LY + Math.sin(a) * r * .9, -.5]); }
+    items.push(ribbon(pts, .12 + r * .025, [2.2, .25, .3, (1 - E.o3(seg(s, 0, .9))) * .5], true, -800));
     const sp = [];
-    for (let i = 0; i < 70; i++) { const life = .4 + R(i, 61) * .7, a = 1 - s / life; if (a <= 0) continue; const ang = R(i, 62) * Math.PI * 2, v = 3 + R(i, 63) * 9; const vv = [Math.cos(ang) * v, Math.sin(ang) * v, R(i, 64) * 3]; sp.push({ p: [vv[0] * s, .35 + vv[1] * s - 3 * s * s, vv[2] * s], s: .025, c: [6, 3, 1.4], a: a * a, st: scl(vv, .025) }); }
+    for (let i = 0; i < 70; i++) { const life = .4 + R(i, 61) * .7, a = 1 - s / life; if (a <= 0) continue; const ang = R(i, 62) * Math.PI * 2, v = 3 + R(i, 63) * 9; const vv = [Math.cos(ang) * v, Math.sin(ang) * v, R(i, 64) * 3]; sp.push({ p: [LX + vv[0] * s, LY + vv[1] * s - 3 * s * s, vv[2] * s - 1], s: .025, c: [6, 2.4, 1], a: a * a, st: scl(vv, .025) }); }
     if (sp.length) items.push(bills(sp));
   }
-  // wordmark
-  const wm = atlas.layout('kinevo', 'D', 3.6, .006);
-  items.push(...glyphItems(wm, M.trs([-1.45, -.62, 0], [0, 0, 0]), hdr(CREAM, 1.45), (g, n) => {
-    const st = .42 + n * .045, x = s - st; if (x < 0) return { a: 0 };
-    const kk = E.expo(seg(x, 0, .6));
-    return { dy: -(1 - kk) * 3, maskY: -wm.desc * .6, a: 1 };
-  }, { align: 'left', z: 1 }));
-  // the line and the platforms
-  const tag = atlas.layout('the video editor where agents cut.', 'U', .5);
-  const tw = tag.glyphs.map((g) => g.i);
-  const word = (g) => tag.glyphs.slice(0, g.i).filter((x) => x.space).length;
-  items.push(...glyphItems(tag, M.trs([0, -2.75, 0], [0, 0, 0]), hdr(CREAM, .95), (g) => { const x = s - (1.0 + word(g) * .07); if (x < 0) return { a: 0 }; const kk = E.o3(seg(x, 0, .5)); return { dy: -(1 - kk) * .25, a: kk }; }, { z: 1 }));
-  const plat = atlas.layout('mac · windows · linux', 'C', .26);
-  items.push(...glyphItems(plat, M.trs([0, -3.55, 0], [0, 0, 0]), hdr(CREAM, .55), () => ({ a: E.o3(seg(s, 1.45, 1.9)) }), { z: 1 }));
-  items.push(bills([...dust([-12, 12, -7, 7, -20, 8], t, 120, 17, .4), ...glows([{ p: [tileX, .35, -2], s: 9, c: hdr(RED, 1.4), a: .3 * slam }])]));
+  items.push(bills([...dust([-12, 12, -7, 7, -20, 8], t, 120, 17, .35), ...glows([{ p: [LX, LY, -3], s: 10, c: hdr(RED, 1.2), a: .34 * slam }, { p: [LX + 4.5, LY - 1.4, -6], s: 14, c: hdr(RED, .5), a: .18 * slam }])]));
   const fade = 1 - E.io2(seg(t, END - .62, END - .02));
-  return { cam, items, worlds: [], bg: [.0035, .003, .0035], flash: 1.1 * Math.exp(-s * 8), exposure: 1.05, fade, shutter: s < .25 ? 1 : .5, samples: s < .25 ? 12 : 8 };
+  return { cam, items, worlds: [], bg: [.0035, .003, .0035], flash: .9 * Math.exp(-s * 8), exposure: 1.05, fade, shutter: s < .25 ? 1 : .5, samples: s < .25 ? 12 : 8 };
 }
 
 export function scene(t, ui, atlas) {

@@ -105,3 +105,14 @@ Every sound is a recording by a person: the 16 Pixabay effects plus Kinevo's own
 3. **Type could repeat the same move.** Every line gets a different move: a flip-up (1), a scatter at the camera (2), rise out of a mask (3), a scale slam (4), a two-tone build (5), and a masked rise for the wordmark (6).
 4. **Too much text?** It's 15 words across 30 s, each held at least 0.8 s.
 5. **Readability on a small hero:** the film plays at about 1000 px wide on the site, so no interface text smaller than 26 px at 1080.
+
+## Revision: a sharper second half
+
+- The ending is rebuilt in overlay.js. The real logo SVG appears in its original red (#D30100) and yellow (#FBE003),
+  next to the site's own "kinevo" wordmark (assets/wordmark.svg). Its playhead dot drops in last.
+  The 3D layer only adds the light, a thin shockwave and sparks behind them.
+- "cut on the beat.", the phone's callouts, "every cut / stays yours." and the feature words are now drawn
+  as HTML and SVG over the WebGL frame: vector-sharp, in the site's fonts. The renderer captures the whole page.
+- The window shot drops its focus pull. A dark wash sits behind the words instead, and the window glass is deeper.
+- The look is cleaner: grain .035 → .012, chromatic aberration .012 → .004, bloom .16 → .13.
+- Encoded at full 1920×1080, CRF 20.

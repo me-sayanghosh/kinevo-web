@@ -12,15 +12,27 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 
 /* ---------- the hero, as it was: red, the hook, the wordmark rising behind the hill ---------- */
 .hero { position: relative; height: max(640px, 100svh); container-type: size; overflow: hidden; background: var(--red); color: var(--cream); isolation: isolate; }
-.hero .panes i { position: absolute; border-radius: 6px; background: var(--shade); transform: skewX(-8deg); }
-.hero .panes i:nth-child(1) { left: -3%; top: 6%; width: 19%; height: 26%; }
-.hero .panes i:nth-child(2) { left: 18%; top: 6%; width: 19%; height: 26%; }
-.hero .panes i:nth-child(3) { left: -3%; top: 36%; width: 19%; height: 26%; }
-.hero .panes i:nth-child(4) { left: 18%; top: 36%; width: 19%; height: 26%; }
-.hero .panes i:nth-child(5) { left: 64%; top: 2%; width: 16%; height: 22%; }
-.hero .panes i:nth-child(6) { left: 82%; top: 2%; width: 16%; height: 22%; }
-.hero .panes i:nth-child(7) { left: 64%; top: 27%; width: 16%; height: 22%; }
-.hero .panes i:nth-child(8) { left: 82%; top: 27%; width: 16%; height: 22%; }
+/* behind it all, a timeline in shade: a ruler, beat marks, video and audio tracks and a slow playhead */
+.hero .tl { position: absolute; z-index: 0; left: -5%; right: -5%; top: 11%; bottom: 19%; transform: skewX(-8deg); color: var(--shade); --deep: rgba(60, 0, 10, .2);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.tl .ruler { position: absolute; left: 0; right: 0; top: 0; height: 30px; border-bottom: 2px solid var(--deep);
+  background: repeating-linear-gradient(90deg, var(--deep) 0 2px, transparent 2px 160px) left bottom / 100% 100% no-repeat,
+              repeating-linear-gradient(90deg, var(--shade) 0 2px, transparent 2px 32px) left bottom / 100% 40% no-repeat; }
+.tl .beats { position: absolute; left: 0; right: 0; top: 40px; height: 10px;
+  background: radial-gradient(circle, var(--deep) 0 3.5px, transparent 4px) 16px 50% / 64px 10px repeat-x; }
+.tl .row { position: absolute; left: 0; right: 0; }
+.tl .row i { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--shade); }
+.tl .v2 { top: 13%; height: 11%; }
+.tl .v1 { top: 27%; height: 24%; }
+.tl .v1 i { background: linear-gradient(var(--shade), var(--shade)) 0 0 / 100% 20% no-repeat, var(--shade); }
+.tl .v1 i::after { content: ""; position: absolute; left: 10px; top: 28%; width: min(64px, 40%); bottom: 12px; border-radius: 4px; background: var(--shade); }
+.tl .a1 { top: 55%; height: 18%; }
+.tl .a1 svg { display: block; width: 100%; height: 100%; fill: var(--deep); }
+.tl .a2 { top: 77%; height: 9%; }
+.tl .a2 i { background: var(--deep); border-radius: 6px; }
+.tl .ph { position: absolute; top: 0; bottom: -6%; left: 30%; width: 3px; background: rgba(60, 0, 10, .3); }
+.tl .ph::before { content: ""; position: absolute; left: -9px; top: 4px; width: 21px; height: 16px; background: rgba(60, 0, 10, .3); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+@media (max-width: 760px) { .hero .tl { top: 14%; bottom: 26%; } .tl .ruler { background-size: 100% 100%, 100% 40%; } }
 .hero .pill { position: absolute; z-index: 3; left: 50%; top: calc(env(safe-area-inset-top, 0px) + 86px); transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; border-radius: 6px; background: rgba(60, 0, 10, .22); color: var(--cream); font: 600 13px/1 var(--body); text-decoration: none; white-space: nowrap; box-shadow: inset 0 0 0 1px rgba(255, 244, 226, .22); transition: background .25s; }
 .hero .pill b { padding: 5px 9px; border-radius: 6px; background: var(--cream); color: var(--red); font: 500 11px/1 var(--mono); }
 .hero .pill:hover { background: rgba(60, 0, 10, .36); }
@@ -36,14 +48,18 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 
 /* on load: the panes settle, the wordmark rises, the words arrive */
 @media (prefers-reduced-motion: no-preference) {
-  .hero .panes i { animation: pane 1.1s var(--out) both; }
-  .hero .panes i:nth-child(even) { animation-delay: .08s; }
+  .tl .row i, .tl .a1 svg { animation: clipin .9s var(--out) both; transform-origin: left center; }
+  .tl .row i:nth-child(2) { animation-delay: .05s; } .tl .row i:nth-child(3) { animation-delay: .1s; } .tl .row i:nth-child(4) { animation-delay: .15s; }
+  .tl .row i:nth-child(5) { animation-delay: .2s; } .tl .row i:nth-child(6) { animation-delay: .25s; } .tl .row i:nth-child(7) { animation-delay: .3s; }
+  .tl .row i:nth-child(8) { animation-delay: .35s; } .tl .a1 svg { animation-delay: .2s; animation-duration: 1.4s; }
+  .tl .ph { animation: scrub 40s linear infinite; }
   .herowm { animation: rise 1.2s var(--out) .1s both; }
   .hook, .hookp, .hero .pill, .herocta { animation: lift .9s var(--out) both; }
   .hero .pill { animation-name: liftc; }
   .hook { animation-delay: .08s; } .hookp { animation-delay: .16s; } .herocta { animation-delay: .3s; }
 }
-@keyframes pane { from { opacity: 0; transform: skewX(-8deg) translateY(24px); } }
+@keyframes clipin { from { opacity: 0; transform: scaleX(.2); } }
+@keyframes scrub { from { left: 2%; } to { left: 98%; } }
 @keyframes rise { from { transform: translate(-50%, 22%); } }
 @keyframes lift { from { opacity: 0; transform: translateY(14px); } }
 @keyframes liftc { from { opacity: 0; transform: translate(-50%, 14px); } }
@@ -61,6 +77,20 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 .window.film video { aspect-ratio: 16 / 9; background: var(--cream); }
 .snd { position: absolute; left: clamp(12px, 1.6vw, 24px); bottom: clamp(12px, 1.6vw, 24px); display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px 10px 11px; border: 0; border-radius: 6px; background: var(--ink); color: var(--cream); font: 600 14px/1 var(--body); cursor: pointer; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .5); transition: background .2s, transform .15s; }
 .snd:hover { background: var(--red); }
+.window.film video { cursor: pointer; }
+.pp { position: absolute; left: calc(clamp(12px, 1.6vw, 24px) + 128px); bottom: clamp(12px, 1.6vw, 24px); display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 6px; background: var(--ink); color: var(--cream); cursor: pointer; box-shadow: 0 10px 30px -8px rgba(0, 0, 0, .5); transition: background .2s, transform .15s; }
+.pp:hover { background: var(--red); }
+.pp:active { transform: scale(.94); }
+.pp:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+.pp svg { width: 16px; height: 16px; fill: currentColor; }
+.pp .pl, .pp.paused .pa { display: none; }
+.pp.paused .pl { display: block; }
+/* a big mark that fades when the film is paused or played by a click on it */
+.ppflash { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(30, 20, 18, .55) center / 34px no-repeat; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); opacity: 0; pointer-events: none; }
+.ppflash.pause { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFF4E2'%3E%3Cpath d='M7 5h3.5v14H7zM13.5 5H17v14h-3.5z'/%3E%3C/svg%3E"); }
+.ppflash.play { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23FFF4E2'%3E%3Cpath d='M8 5l11 7-11 7z'/%3E%3C/svg%3E"); }
+.ppflash.go { animation: ppf .7s var(--out); }
+@keyframes ppf { 0% { opacity: 1; transform: scale(.8); } 100% { opacity: 0; transform: scale(1.25); } }
 .snd:active { transform: scale(.96); }
 .snd:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
 .snd svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -384,4 +414,5 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 @media (max-width: 600px) {
   .snd { left: 8px; bottom: 8px; gap: 5px; padding: 6px 9px 6px 7px; font-size: 11px; border-radius: 4px; }
   .snd svg { width: 13px; height: 13px; }
+  .pp { left: 98px; bottom: 8px; width: 27px; height: 27px; border-radius: 4px; } .pp svg { width: 12px; height: 12px; }
 }

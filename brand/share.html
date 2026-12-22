@@ -10,7 +10,27 @@
 <style>
   html, body { width: 1200px; height: 630px; overflow: hidden; margin: 0; }
   .card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); color: var(--fg); }
-  .panes i { position: absolute; background: var(--shade); border-radius: 4px; transform: skewX(-8deg); }
+/* behind it all, a timeline in shade: a ruler, beat marks, video and audio tracks and a slow playhead */
+.tl { position: absolute; z-index: 0; left: -5%; right: -5%; top: 4%; bottom: 14%; transform: skewX(-8deg); color: var(--shade); --deep: rgba(60, 0, 10, .2);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+.tl .ruler { position: absolute; left: 0; right: 0; top: 0; height: 30px; border-bottom: 2px solid var(--deep);
+  background: repeating-linear-gradient(90deg, var(--deep) 0 2px, transparent 2px 160px) left bottom / 100% 100% no-repeat,
+              repeating-linear-gradient(90deg, var(--shade) 0 2px, transparent 2px 32px) left bottom / 100% 40% no-repeat; }
+.tl .beats { position: absolute; left: 0; right: 0; top: 40px; height: 10px;
+  background: radial-gradient(circle, var(--deep) 0 3.5px, transparent 4px) 16px 50% / 64px 10px repeat-x; }
+.tl .row { position: absolute; left: 0; right: 0; }
+.tl .row i { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--shade); }
+.tl .v2 { top: 13%; height: 11%; }
+.tl .v1 { top: 27%; height: 24%; }
+.tl .v1 i { background: linear-gradient(var(--shade), var(--shade)) 0 0 / 100% 20% no-repeat, var(--shade); }
+.tl .v1 i::after { content: ""; position: absolute; left: 10px; top: 28%; width: min(64px, 40%); bottom: 12px; border-radius: 4px; background: var(--shade); }
+.tl .a1 { top: 55%; height: 18%; }
+.tl .a1 svg { display: block; width: 100%; height: 100%; fill: var(--deep); }
+.tl .a2 { top: 77%; height: 9%; }
+.tl .a2 i { background: var(--deep); border-radius: 6px; }
+.tl .ph { position: absolute; top: 0; bottom: -6%; left: 30%; width: 3px; background: rgba(60, 0, 10, .3); }
+.tl .ph::before { content: ""; position: absolute; left: -9px; top: 4px; width: 21px; height: 16px; background: rgba(60, 0, 10, .3); clip-path: polygon(0 0, 100% 0, 100% 55%, 50% 100%, 0 55%); }
+.tl .ph { left: 62%; }
 
   /* the home card: the hero itself */
   .home { --bg: #D7192F; --fg: #FFF4E2; }
@@ -96,13 +116,14 @@
     const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
     const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(',')})`; };
     const host = new URL(SHARE.site).host;
+    const TL = '<div class="tl" aria-hidden="true"> <div class="ruler"></div> <div class="beats"></div> <div class="row v2"><i style="left:23%;width:9%"></i><i style="left:49%;width:10%"></i><i style="left:79%;width:6%"></i></div> <div class="row v1"><i style="left:-2%;width:14.2%"></i><i style="left:12.9%;width:8.8%"></i><i style="left:22.3%;width:16.9%"></i><i style="left:39.8%;width:7.9%"></i><i style="left:48.3%;width:11.9%"></i><i style="left:60.8%;width:14.9%"></i><i style="left:76.3%;width:8.9%"></i><i style="left:85.8%;width:18%"></i></div> <div class="row a1"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 33.4h3v33.1h-3zM5 35.7h3v28.6h-3zM10 27.7h3v44.7h-3zM15 35.9h3v28.2h-3zM20 27.5h3v45.1h-3zM25 29.2h3v41.7h-3zM30 33.7h3v32.7h-3zM35 23.8h3v52.4h-3zM40 32.1h3v35.7h-3zM45 22.5h3v55.0h-3zM50 29.6h3v40.8h-3zM55 28.3h3v43.5h-3zM60 19.3h3v61.3h-3zM65 8.5h3v83.1h-3zM70 25.9h3v48.3h-3zM75 23.1h3v53.7h-3zM80 12.8h3v74.5h-3zM85 5.0h3v90.0h-3zM90 15.1h3v69.8h-3zM95 20.4h3v59.3h-3zM100 7.6h3v84.7h-3zM105 30.4h3v39.3h-3zM110 13.6h3v72.9h-3zM115 27.0h3v46.0h-3zM120 31.0h3v38.0h-3zM135 33.8h3v32.5h-3zM140 31.0h3v37.9h-3zM145 23.0h3v54.0h-3zM150 33.6h3v32.7h-3zM155 27.0h3v46.1h-3zM160 25.6h3v48.8h-3zM165 29.5h3v40.9h-3zM170 25.7h3v48.7h-3zM175 33.6h3v32.7h-3zM180 33.0h3v34.1h-3zM185 29.2h3v41.6h-3zM190 18.2h3v63.6h-3zM195 22.5h3v55.1h-3zM200 24.1h3v51.9h-3zM205 16.9h3v66.3h-3zM210 19.3h3v61.4h-3zM230 22.8h3v54.5h-3zM235 11.5h3v77.0h-3zM240 14.8h3v70.4h-3zM245 26.2h3v47.5h-3zM250 20.2h3v59.6h-3zM255 22.7h3v54.5h-3zM260 17.6h3v64.9h-3zM265 22.2h3v55.7h-3zM270 31.4h3v37.3h-3zM275 21.6h3v56.7h-3zM280 36.1h3v27.8h-3zM285 32.7h3v34.6h-3zM290 28.9h3v42.1h-3zM295 37.5h3v25.1h-3zM300 33.4h3v33.2h-3zM305 39.1h3v21.7h-3zM310 30.9h3v38.2h-3zM315 29.0h3v41.9h-3zM320 30.8h3v38.4h-3zM325 25.5h3v49.0h-3zM330 32.7h3v34.5h-3zM335 25.6h3v48.7h-3zM340 26.0h3v47.9h-3zM345 25.1h3v49.8h-3zM350 26.3h3v47.3h-3zM355 18.1h3v63.8h-3zM360 15.2h3v69.6h-3zM365 24.0h3v51.9h-3zM370 20.0h3v60.0h-3zM375 32.3h3v35.5h-3zM380 19.7h3v60.6h-3zM385 21.5h3v57.1h-3zM405 20.8h3v58.3h-3zM410 25.3h3v49.3h-3zM415 34.6h3v30.8h-3zM420 34.4h3v31.1h-3zM425 32.2h3v35.6h-3zM430 40.6h3v18.7h-3zM435 36.6h3v26.8h-3zM440 40.2h3v19.7h-3zM445 40.9h3v18.2h-3zM450 41.5h3v16.9h-3zM455 34.5h3v31.1h-3zM460 40.4h3v19.2h-3zM465 38.6h3v22.8h-3zM470 36.2h3v27.7h-3zM490 24.0h3v52.0h-3zM495 35.3h3v29.5h-3zM500 28.0h3v44.0h-3zM505 25.1h3v49.8h-3zM510 17.8h3v64.4h-3zM515 18.1h3v63.7h-3zM520 16.7h3v66.6h-3zM525 28.1h3v43.7h-3zM530 25.5h3v49.1h-3zM535 26.9h3v46.2h-3zM540 17.4h3v65.3h-3zM545 17.0h3v66.0h-3zM550 32.7h3v34.6h-3zM555 33.1h3v33.9h-3zM560 33.0h3v33.9h-3zM565 33.9h3v32.2h-3zM570 31.2h3v37.7h-3zM575 30.7h3v38.6h-3zM580 35.9h3v28.3h-3zM585 39.6h3v20.7h-3zM590 34.8h3v30.5h-3zM595 35.5h3v29.0h-3zM615 30.7h3v38.6h-3zM620 23.7h3v52.5h-3zM625 26.1h3v47.8h-3zM630 27.4h3v45.2h-3zM635 24.0h3v52.0h-3zM640 21.2h3v57.6h-3zM645 32.2h3v35.6h-3zM650 13.2h3v73.7h-3zM655 14.2h3v71.5h-3zM660 10.8h3v78.4h-3zM665 11.6h3v76.7h-3zM670 20.8h3v58.4h-3zM675 20.4h3v59.1h-3zM680 27.6h3v44.7h-3zM685 15.1h3v69.7h-3zM690 29.2h3v41.5h-3zM695 29.7h3v40.7h-3zM700 27.2h3v45.7h-3zM705 29.0h3v42.0h-3zM710 26.2h3v47.5h-3zM715 32.9h3v34.2h-3zM720 34.7h3v30.7h-3zM725 32.6h3v34.8h-3zM730 34.1h3v31.8h-3zM735 30.2h3v39.6h-3zM740 36.2h3v27.7h-3zM745 22.5h3v55.0h-3zM750 26.7h3v46.6h-3zM770 32.3h3v35.5h-3zM775 29.4h3v41.2h-3zM780 26.4h3v47.1h-3zM785 24.9h3v50.2h-3zM790 29.1h3v41.9h-3zM795 11.3h3v77.3h-3zM800 6.4h3v87.2h-3zM805 18.1h3v63.7h-3zM810 16.9h3v66.1h-3zM815 26.7h3v46.6h-3zM820 26.1h3v47.8h-3zM825 19.9h3v60.2h-3zM830 22.2h3v55.6h-3zM835 8.5h3v83.0h-3zM840 26.0h3v48.1h-3zM845 30.0h3v39.9h-3zM865 15.5h3v69.1h-3zM870 25.1h3v49.7h-3zM875 33.1h3v33.7h-3zM880 27.4h3v45.2h-3zM885 36.6h3v26.8h-3zM890 29.4h3v41.3h-3zM895 23.1h3v53.8h-3zM900 25.0h3v49.9h-3zM905 27.4h3v45.1h-3zM910 33.6h3v32.7h-3zM915 31.5h3v37.0h-3zM920 34.0h3v31.9h-3zM925 23.1h3v53.8h-3zM930 26.0h3v47.9h-3zM935 20.3h3v59.4h-3zM940 27.7h3v44.6h-3zM945 28.9h3v42.1h-3zM950 15.9h3v68.2h-3zM955 11.2h3v77.6h-3zM960 13.3h3v73.4h-3zM965 13.9h3v72.1h-3zM970 13.6h3v72.8h-3zM975 15.6h3v68.8h-3zM980 27.3h3v45.4h-3zM985 21.8h3v56.5h-3zM990 26.1h3v47.8h-3zM995 33.5h3v33.0h-3z"/></svg></div> <div class="row a2"><i style="left:11.4%;width:2.4%"></i><i style="left:20.8%;width:2.4%"></i><i style="left:38.3%;width:2.4%"></i><i style="left:46.8%;width:2.4%"></i><i style="left:59.3%;width:2.4%"></i><i style="left:74.8%;width:2.4%"></i><i style="left:84.3%;width:2.4%"></i></div> <div class="ph"></div> </div>';
     const panes = (list) => `<div class="panes">${list.map(([x, y, w, h]) => `<i style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></i>`).join('')}</div>`;
     const card = document.getElementById('card');
     const key = location.hash.slice(1) || 'home';
 
     if (key === 'home') {
       card.className = 'card home';
-      card.innerHTML = panes([[-40, 40, 250, 210], [230, 40, 250, 210], [-40, 270, 250, 210], [230, 270, 250, 210], [760, -10, 190, 160], [970, -10, 190, 160], [760, 170, 190, 160], [970, 170, 190, 160]]) +
+      card.innerHTML = TL +
         `<h1>what if your timeline edited itself?</h1><p>ask gemini or claude for the edit. every cut stays yours.</p>
          <span class="wm"></span><div class="hill"></div>
          <span class="big"><span class="hand"><svg><use href="#hand"/></svg></span><span class="lbl"><b>get kinevo</b></span></span>`;
