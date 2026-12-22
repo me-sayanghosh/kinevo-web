@@ -25,7 +25,7 @@ export const ZONES = [
     sub: 'ask for the edit, watch it land', kind: 'chat', cap: 'cut it on the beat',
     lab: 'signs in with your google ai plan',
     chips: ['gemini', 'claude', 'mcp'], more: ['edit by words', '15 recipes', 'reference styles'], ui: ['moved', 'drop'],
-    shots: [{ src: 'agents', w: 560, h: 1775, alt: 'The Agents panel, asking what this video should be, with ready requests such as make the cuts faster and land them on the beat.' }, { src: 'program', w: 700, h: 1657, alt: 'The program monitor showing the edit: every road has a story, over a mountain road.' }],
+    shots: [{ src: 'gemini', w: 1100, h: 981, alt: 'Kinevo with a request ready to send: the Agents panel offers make the cuts faster and land them on the beat, add captions, a warm film look and sounds on the cuts, beside the program monitor showing every road has a story over a mountain road.' }],
     moves: [
       'ask in plain words, it edits the timeline',
       'sign in with your google ai pro plan',
@@ -43,7 +43,7 @@ export const ZONES = [
     sub: '56 looks, layered like film', kind: 'looks', cap: 'warm stock, gold leak',
     lab: 'each look is a stack you can open',
     chips: ['film', 'leaks', 'overlays'], more: ['transitions', '.cube luts', 'grain'], ui: ['stack', 'leak'],
-    shots: [{ src: 'looks', w: 1000, h: 940, alt: 'The Effects panel open on film stocks: warm portrait film, soft portrait film, evening film, vivid travel film and more, previewed on a motorbike.' }],
+    shots: [{ src: 'looks', w: 898, h: 930, alt: 'The Effects panel open on film stocks: warm portrait film, soft portrait film, evening film, vivid travel film and more, previewed on a motorbike.' }],
     moves: [
       '56 layered looks with live previews',
       'film stocks from real lut files',
@@ -79,7 +79,7 @@ export const ZONES = [
     sub: 'captions that look designed', kind: 'captions', cap: 'one huge word',
     lab: 'written on your mac, bengali and hindi too',
     chips: ['lockups', 'titles', 'fonts'], more: ['.srt', '.vtt', 'your fonts'], ui: ['lang', 'fonts'],
-    shots: [{ src: 'captions', w: 1600, h: 831, alt: 'The Captions panel with premium lockup styles, beside the clip\'s color settings.' }],
+    shots: [{ src: 'captions', w: 898, h: 930, alt: 'The Captions panel: premium lockups such as lockup ink, lockup white, gilded and editor\'s cut, with styles from behind the person to neon, desi, retro and trends.' }],
     moves: [
       'captions written on your mac, offline',
       'bengali and hindi, and more',
@@ -97,7 +97,7 @@ export const ZONES = [
     sub: 'keyframes you can drag', kind: 'animate', cap: 'in, while, out',
     lab: 'speed that follows the beat',
     chips: ['in', 'while', 'out'], more: ['speed curves', 'freeze', 'reverse'], ui: ['ramp', 'track'],
-    shots: [{ src: 'animate', w: 800, h: 940, alt: 'The Animate panel: in, while and out moves, and keyframes for across, down, size, turn and opacity.' }],
+    shots: [{ src: 'animate', w: 896, h: 930, alt: 'The Animate panel: in, while and out moves, and keyframes for across, down, size, turn and opacity.' }],
     moves: [
       'ready in, while and out moves',
       'every setting has a stopwatch',
@@ -115,7 +115,7 @@ export const ZONES = [
     sub: 'reels, tiktok, youtube. done.', kind: 'export', cap: 'exported. post it.',
     lab: 'it runs while you keep editing',
     chips: ['reels', '4k', 'prores'], more: ['8k', 'hevc', 'sound only'], ui: ['queue', 'file'],
-    shots: [{ src: 'export', w: 1600, h: 1213, alt: 'The Export window: presets for Instagram Reel, TikTok, YouTube 1080p and 4K, 8K, HEVC, ProRes and audio only, with the format, size and quality settings beside a preview of the reel.' }],
+    shots: [{ src: 'export', w: 1400, h: 994, alt: 'The Export window: presets for Instagram Reel, TikTok, YouTube 1080p and 4K, 8K, HEVC, ProRes and audio only, with the format, size and quality settings beside a preview of the reel.' }],
     moves: [
       'presets for reels, tiktok and youtube',
       '4k and 8k',
