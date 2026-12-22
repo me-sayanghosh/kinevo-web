@@ -1,0 +1,11 @@
+import { createRun } from './run.js';
+
+document.documentElement.classList.replace('no-js', 'js');
+const run = createRun();
+
+// Links to a stretch of the runway, such as #sound, scroll to it.
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && run.go(a.getAttribute('href').slice(1))) e.preventDefault();
+});
+if (location.hash) run.go(location.hash.slice(1), true);

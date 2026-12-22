@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -21,6 +21,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/run.css">
+  <script type="module" src="/src/main.js"></script>
 </head>
 <body>
   <nav class="nav" aria-label="Kinevo">
@@ -31,26 +33,22 @@
   </nav>
 
   <main>
-    <section class="hero" aria-labelledby="hook">
-      <div class="panes" aria-hidden="true">
-        <i style="left:6%;top:12%;width:11%;height:24%"></i>
-        <i style="left:18.5%;top:12%;width:11%;height:24%"></i>
-        <i style="left:6%;top:39%;width:11%;height:24%"></i>
-        <i style="left:18.5%;top:39%;width:11%;height:24%"></i>
-        <i style="left:71%;top:8%;width:9%;height:18%"></i>
-        <i style="left:81.5%;top:8%;width:9%;height:18%"></i>
-        <i style="left:71%;top:28%;width:9%;height:18%"></i>
-        <i style="left:81.5%;top:28%;width:9%;height:18%"></i>
-      </div>
-      <h1 class="hook" id="hook">what if your timeline edited itself?</h1>
-      <p class="hookp">keep scrolling. it cuts on the beat. every cut stays yours.</p>
-      <p class="wm" aria-label="Kinevo">k<span class="i">ı<b class="ph"></b></span>nevo</p>
-      <div class="hill" aria-hidden="true"></div>
-      <div class="dock">
-        <a class="big" href="/download/">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1.5 1.5 0 0 1 1.5 1.5v8.4l2.9-2.9a1.5 1.5 0 1 1 2.1 2.1l-5.5 5.5a1.5 1.5 0 0 1-2.1 0L5.4 12.1a1.5 1.5 0 1 1 2.1-2.1l2.9 2.9V4.5A1.5 1.5 0 0 1 12 3Zm-7 16h14a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3Z"/></svg>
-          <span class="lbl">get kinevo</span><span class="arr" aria-hidden="true">→</span>
-        </a>
+    <section class="run" id="run" aria-labelledby="hook">
+      <div class="stage" id="stage">
+        <canvas class="gnd" id="gnd" aria-hidden="true"></canvas>
+        <div class="world" id="world"></div>
+        <h1 class="hook" id="hook">what if your timeline edited itself?</h1>
+        <p class="hookp" id="hookp">keep scrolling. it cuts on the beat. every cut stays yours.</p>
+        <p class="wm" id="wm" aria-label="Kinevo">k<span class="i">ı<b class="ph"></b></span>nevo</p>
+        <div class="hill" id="hill" aria-hidden="true"></div>
+        <div class="dock" id="dock">
+          <a class="big" href="/download/">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1.5 1.5 0 0 1 1.5 1.5v8.4l2.9-2.9a1.5 1.5 0 1 1 2.1 2.1l-5.5 5.5a1.5 1.5 0 0 1-2.1 0L5.4 12.1a1.5 1.5 0 1 1 2.1-2.1l2.9 2.9V4.5A1.5 1.5 0 0 1 12 3Zm-7 16h14a1.5 1.5 0 0 1 0 3H5a1.5 1.5 0 0 1 0-3Z"/></svg>
+            <span class="lbl">get kinevo</span><span class="arr" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <ul class="rail mono" id="rail" aria-label="Jump to"></ul>
+        <button class="backb" id="backb" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i>back</button>
       </div>
     </section>
   </main>

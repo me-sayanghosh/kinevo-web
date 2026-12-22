@@ -1,0 +1,168 @@
+/* The runway: the sticky stage, the tilted world and everything that rides on it. */
+
+.run { position: relative; height: 100vh; }
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--red);
+  perspective: 1100px;
+  contain: strict;
+}
+.js .stage { background: var(--night); }
+.gnd { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.world > * { position: absolute; transform-style: preserve-3d; }
+
+/* One coloured stretch of floor per feature. */
+.seg { left: -450px; width: 900px; }
+.seg .dash { position: absolute; left: 50%; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; }
+.seg .edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 4px;
+  background: repeating-linear-gradient(to right, rgba(255, 244, 226, 0.5) 0 18px, transparent 18px 34px);
+}
+.pane { border-radius: 22px; background: var(--shade); transform: translateZ(0.5px) skewX(-8deg); }
+
+/* The big words: copies stacked up off the floor, the top one lit. */
+.tt {
+  left: 0;
+  transform: translate(-50%, -50%) translateZ(1px) rotateZ(var(--rz));
+  font: 900 250px/0.8 var(--display);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  --dz: 0px;
+}
+.tt .ly { display: block; transform: translateZ(calc(var(--i) * var(--dz))); }
+.tt .ly + .ly { position: absolute; left: 0; top: 0; }
+.ring {
+  left: 0;
+  width: 640px;
+  height: 640px;
+  transform: translate(-50%, -50%) translateZ(0.8px);
+  border: 2px dashed rgba(255, 244, 226, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.seg.light ~ .ring { border-color: rgba(30, 20, 18, 0.3); }
+.ring .orb {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  animation: orbit 14s linear infinite;
+}
+.ring .orb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--playhead);
+  box-shadow: 0 0 0 5px rgba(245, 200, 66, 0.25);
+}
+.ringtag {
+  position: absolute;
+  left: 50%;
+  bottom: -46px;
+  transform: translateX(-50%);
+  font-size: 22px;
+  color: rgba(255, 244, 226, 0.7);
+  white-space: nowrap;
+}
+@keyframes orbit { to { transform: rotate(360deg); } }
+
+/* The list of stretches, right side. */
+.rail {
+  position: absolute;
+  z-index: 6;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.tipped .rail { opacity: 1; }
+.rail button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font: 500 12px/1 var(--mono);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.rail button::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  transition: background 0.2s, transform 0.3s var(--back);
+}
+.rail button:hover, .rail .on button { color: var(--cream); }
+.rail .on button::after { background: currentColor; transform: scale(1.25); }
+
+/* Back to the top, bottom left. */
+.backb {
+  position: absolute;
+  z-index: 6;
+  left: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--cream);
+  font: 500 12px/1 var(--mono);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.tipped .backb { opacity: 1; pointer-events: auto; }
+.backb i {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  transition: transform 0.4s var(--back), background 0.2s;
+}
+.backb svg { width: 16px; height: 16px; }
+.backb:hover i { transform: translateY(-3px); background: rgba(255, 244, 226, 0.1); }
+
+@media (max-width: 640px) {
+  .rail { right: 8px; }
+  .rail button { font-size: 0; gap: 0; padding: 5px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ring .orb { animation: none; }
+}
