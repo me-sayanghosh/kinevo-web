@@ -7,7 +7,7 @@ npm test
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 # Without 404.html, Cloudflare would answer every unknown address with the home page.
-cp -R index.html 404.html favicon.ico _redirects _headers styles.css road.css download.css \
+cp -R index.html 404.html favicon.ico _redirects _headers styles.css road.css home.css download.css \
     site.webmanifest robots.txt sitemap.xml assets src download \
     timeline gemini looks sound captions animate export \
     privacy terms contact legal.css "$out/"

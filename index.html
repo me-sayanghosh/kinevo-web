@@ -33,81 +33,71 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@800;900&family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="/styles.css">
-  <link rel="stylesheet" href="/road.css">
+  <link rel="stylesheet" href="/home.css">
   <script type="module" src="/src/main.js"></script>
 </head>
-<body>
+<body class="home">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v1M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6M4 21h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <nav class="nav" aria-label="Kinevo">
+  <nav class="nav topnav" aria-label="Kinevo">
     <a href="/" class="home" aria-label="Kinevo home"><img class="pic" src="/assets/logo.svg" alt="" width="34" height="34"></a>
     <span class="ver" id="navver"></span>
-    <a class="link" href="#about">features</a>
-    <a href="/download/" id="getnav">get kinevo</a>
+    <a class="link" href="#features">features</a>
+    <a class="link" href="#ai">ai</a>
+    <a class="link" href="#faq">faq</a>
+    <a href="#download" id="getnav">download</a>
   </nav>
 
   <main>
-    <section id="run" aria-labelledby="hook">
-      <div class="stage" id="stage">
-        <canvas class="gnd" id="gnd" aria-hidden="true"></canvas>
-        <div class="world" id="world" aria-hidden="true"></div>
-        <div class="labs" id="labs" aria-hidden="true"><svg id="labsvg"></svg></div>
-        <ul class="rail" id="rail" aria-label="Jump to"></ul>
-        <button class="backb" id="backb" type="button"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></i>back</button>
-
-        <h1 class="hook" id="hook">what if your timeline edited itself?</h1>
-        <p class="hookp" id="hookp">keep scrolling. it cuts on the beat. every cut stays yours.</p>
-        <div class="hill" id="hill" aria-hidden="true"></div>
-        <div class="dock" id="dock">
-          <div class="cta">
-            <button class="big" type="button" id="herobig"><span class="hand"><svg><use href="#hand"/></svg></span><span class="lbl"><b>get kinevo</b><b>it's free</b></span><span class="arr" aria-hidden="true">→</span></button>
-          </div>
-        </div>
-
-        <div class="dawn" id="dawn" aria-hidden="true"></div>
-        <section class="endc" id="endc" aria-labelledby="endh" inert>
-          <h2 id="endh">ready for a better <em>cut?</em></h2>
-          <p class="goal" id="goal"></p>
-          <div class="cta">
-            <a class="big" href="/download/" data-get><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>get kinevo</b><b>it's free</b></span><span class="arr" aria-hidden="true">→</span></a>
-            <p class="getsub">free for macos, windows and linux</p>
-          </div>
-          <p class="note">you just scrolled a whole timeline. next time, let kinevo cut it.</p>
-          <p class="note peek">another system, an older version? <a href="/download/">see every download</a></p>
-          <div class="curtain" id="curtain"></div>
-          <footer class="endfoot">
-            <span class="wm" role="img" aria-label="kinevo"></span>
-            <nav aria-label="Kinevo"><a href="/download/">download</a><a href="https://github.com/me-sayanghosh/kinevo-releases/releases">releases</a><a class="wide" href="/download/#help">help</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a><a href="/contact/">contact</a></nav>
-            <span>made in rust, for reels</span>
-          </footer>
-        </section>
+    <section class="hero" id="hero" aria-labelledby="hook">
+      <div class="panes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <a class="pill" href="#ai"><b>new</b>claude edits your timeline too <span aria-hidden="true">→</span></a>
+      <h1 class="hook" id="hook">what if your timeline edited itself?</h1>
+      <p class="hookp">kinevo is the video editor for reels. ask gemini or claude for the edit, and every cut lands on a real timeline you can change.</p>
+      <span class="wm herowm" role="img" aria-label="kinevo"></span>
+      <div class="hill" aria-hidden="true"></div>
+      <div class="cta herocta">
+        <a class="big" href="#download" data-get><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>download kinevo</b><b>it's free</b></span><span class="arr" aria-hidden="true">→</span></a>
+        <p class="getsub">free for macos, windows and linux</p>
       </div>
+    </section>
+
+    <section class="product" id="product" aria-label="Kinevo, editing a bike reel">
+      <figure class="window" id="window">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>kinevo · full throttle</span></div>
+        <img src="/assets/app/editor.jpg" width="2400" height="1500" alt="Kinevo editing a vertical bike reel: clips, titles, whooshes and wind on the timeline, the program monitor showing the line every road has a story over a mountain road, and the Agents panel ready to take a request.">
+        <i class="dot d1" aria-hidden="true"></i><span class="tag t1"><b>1</b>every cut is a real clip</span>
+        <i class="dot d2" aria-hidden="true"></i><span class="tag t2"><b>2</b>titles that look designed</span>
+        <i class="dot d3" aria-hidden="true"></i><span class="tag t3"><b>3</b>ask gemini or claude</span>
+      </figure>
+      <figcaption class="cap mono">a real kinevo screen: a bike reel, cut on the beat, with a whoosh on every cut.</figcaption>
+    </section>
+
+    <section class="facts" aria-label="Kinevo in numbers">
+      <ul>
+        <li><b>56</b><span>looks, layered like film</span></li>
+        <li><b>171</b><span>sounds that hit on the cut</span></li>
+        <li><b>36</b><span>title styles</span></li>
+        <li><b>8k</b><span>exports, while you edit</span></li>
+        <li><b>3</b><span>systems: mac, windows, linux</span></li>
+      </ul>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="feath">
+      <header class="sechead rv">
+        <p class="eyebrow mono">features</p>
+        <h2 id="feath">everything a reel needs, <em>on one timeline.</em></h2>
+        <p class="lede">the ai makes the first cut. you get a full editor to finish it: the same tools, the same tracks, nothing hidden.</p>
+      </header>
+      <div class="tabs rv" role="tablist" aria-label="Features" id="tabs"></div>
+      <div class="panels" id="panels"></div>
     </section>
   </main>
 
-  <section class="about" id="about" aria-labelledby="about-h">
-    <div class="box">
-      <h2 id="about-h">what kinevo does.</h2>
-      <p class="lead" style="--n:1">kinevo is a video editor for reels and bike edits. ask gemini or claude for the edit, in plain words, and it cuts your footage on a real timeline: trims, looks, sounds and captions you can open and change by hand. <strong>every cut stays yours.</strong></p>
-      <ul class="wd" id="wd"></ul>
-      <div class="duo">
-        <div class="pan" style="--n:10">
-          <h3>works with the ai you already pay for.</h3>
-          <ul class="chips" aria-label="AI that Kinevo works with"><li>Gemini</li><li>Google AI Pro</li><li>Claude Desktop</li><li>Claude Code</li><li>MCP</li></ul>
-          <p>gemini signs in through your google ai plan. claude connects from your own claude app. kinevo never asks for your claude password.</p>
-        </div>
-        <div class="pan chat" style="--n:11">
-          <h3>and opens what you already have.</h3>
-          <ul class="chips" aria-label="Files Kinevo opens"><li>footage</li><li>.cube looks</li><li>.ttf and .otf fonts</li><li>.srt and .vtt</li></ul>
-          <p>import looks, fonts and subtitles the same way as footage. export reels, tiktok and youtube, up to 8k, while you keep editing.</p>
-          <a class="abgo" href="/download/">download kinevo</a>
-        </div>
-      </div>
-    </div>
-  </section>
   <footer class="site-foot">
     <div class="box">
       <img src="/assets/logo.svg" alt="Kinevo" width="56" height="56" loading="lazy">
@@ -115,6 +105,5 @@
       <p>kinevo, made in rust, for reels. light leaks, embers, bokeh and film gate: <a href="https://www.beachfrontbroll.com">Beachfront B-Roll</a>, CC BY 3.0.</p>
     </div>
   </footer>
-  <nav class="legalbar" id="legalbar" aria-label="More"><a href="#about">what is kinevo?</a><a href="/download/">download</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a><a href="/contact/">contact</a></nav>
 </body>
 </html>
