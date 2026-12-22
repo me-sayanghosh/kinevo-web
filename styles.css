@@ -1,6 +1,6 @@
 /* Kinevo website. Plain CSS, no build step.
    Shared by every page: tokens, base, nav, the big button, the about grid, footers.
-   The home page is in home.css; the old road, kept for the share pictures, in road.css. */
+   The home and feature pages add home.css; download, 404 and the paper pages add download.css. */
 
 :root {
   color-scheme: dark;

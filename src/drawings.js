@@ -1,16 +1,13 @@
-// What is printed on each plate: an outline drawing of a Kinevo panel, two little white cards that pop
-// off the plate, and line drawings of film gear that stand beside the road. All of it is markup built
-// from the fixed data in zones.js; nothing here is user input.
+// What is printed on each feature's plate in the link-preview pictures (brand/share.html): an outline
+// drawing of a Kinevo panel and two little white cards. All of it is markup built from the fixed data
+// in zones.js; nothing here is user input.
 
 const PH = '/assets/photos/';
-export const IMG = {
+const IMG = {
   day: PH + 'photo_day.jpg', night: PH + 'photo_night.jpg', rider: PH + 'photo_rider.jpg',
-  amber: PH + 'leak_amber.jpg', rose: PH + 'leak_rose.jpg', film: PH + 'leak_film.jpg',
-  bokeh: PH + 'bokeh_gold.jpg', embers: PH + 'embers.jpg', gate: PH + 'film_gate.jpg',
+  amber: PH + 'leak_amber.jpg', bokeh: PH + 'bokeh_gold.jpg',
   app: '/assets/screenshot.jpg',
 };
-/** Thumbnails that float at each change of colour. */
-export const THUMBS = ['day', 'rider', 'amber', 'night', 'bokeh', 'gate', 'rose', 'embers', 'film'];
 
 // The plate's frame: a strip of film, 400 by 500 before it is scaled to fit.
 const FRAME = 'M36 0H364Q400 0 400 36V464Q400 500 364 500H36Q0 500 0 464V36Q0 0 36 0Z';
@@ -134,19 +131,3 @@ export const UI = {
   dmg: () => `${I.down}<span class="col"><small>kinevo-macos.dmg</small><span>download</span></span>`,
   notes: () => `${I.check}<span>release notes</span>`,
 };
-
-// Line drawings of film gear for the roadside, drawn on a 200 by 200 grid.
-const GEAR = {
-  clapper: '<path d="M30 92h140v86H30z"/><path d="M30 92 26 64l138-22 4 28"/><path d="M48 61l20 26M80 56l20 26M112 51l20 26M144 46l18 24"/><path d="M30 118h140M52 140h60M52 156h90"/><circle cx="34" cy="96" r="3"/>',
-  reel: '<circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="14"/><circle cx="100" cy="56" r="18"/><circle cx="138" cy="122" r="18"/><circle cx="62" cy="122" r="18"/><path d="M174 100c10 30 4 60-14 76h-30"/>',
-  mic: '<rect x="78" y="22" width="44" height="74" rx="22"/><path d="M78 50h44M78 64h44M78 78h44"/><path d="M62 76a38 38 0 0 0 76 0"/><path d="M100 114v46M64 178h72M100 160v18"/>',
-  camera: '<rect x="28" y="70" width="112" height="78" rx="8"/><path d="M140 92l36-18v70l-36-18z"/><circle cx="62" cy="50" r="20"/><circle cx="108" cy="50" r="20"/><circle cx="62" cy="50" r="5"/><circle cx="108" cy="50" r="5"/><path d="M48 166l36-18 36 18"/>',
-  phones: '<path d="M40 120V100a60 60 0 0 1 120 0v20"/><rect x="28" y="116" width="30" height="54" rx="10"/><rect x="142" y="116" width="30" height="54" rx="10"/><path d="M58 128h8v30h-8M142 128h-8v30h8"/>',
-  light: '<path d="M54 30h92l-14 60H68z"/><path d="M68 90h64"/><path d="M100 90v56M70 184l30-38 30 38M100 146v38"/><path d="M76 44h48M72 60h56M70 76h60"/>',
-  monitor: '<rect x="22" y="40" width="156" height="98" rx="8"/><rect x="34" y="52" width="132" height="74" rx="3"/><path d="M84 138l-10 30h52l-10-30M60 168h80"/><path d="M48 112l28-26 22 18 26-30 30 38"/>',
-  slider: '<path d="M18 128h164M18 140h164"/><rect x="74" y="104" width="52" height="24" rx="4"/><rect x="82" y="72" width="36" height="32" rx="4"/><circle cx="100" cy="88" r="9"/><path d="M28 140v36M172 140v36M18 176h20M162 176h20"/>',
-};
-export const GEAR_KEYS = Object.keys(GEAR);
-export function gear(key) {
-  return `<svg viewBox="0 0 200 200" fill="none" stroke="rgba(255,244,226,.9)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GEAR[key]}<path d="M10 192h180" stroke-dasharray="2 6"/></svg>`;
-}
