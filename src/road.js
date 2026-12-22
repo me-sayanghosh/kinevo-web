@@ -1,7 +1,7 @@
 // The road. The hero is the road seen from straight above; one scroll tips it away like a page,
 // and every later stretch of it carries one feature: a word standing up off the road, a plate that
 // lifts to face you, and the rest of the features printed on the road after it.
-import { ZONES } from './zones.js';
+import { ZONES, zonePath } from './zones.js';
 import { diagram, UI, IMG, THUMBS, GEAR_KEYS, gear } from './drawings.js';
 
 const $ = (s) => document.querySelector(s);
@@ -125,7 +125,7 @@ export function createRoad() {
 
   /* ---------- the rail and the one callout ---------- */
   const rail = $('#rail');
-  rail.innerHTML = ZONES.map((z, i) => `<li data-i="${i}">${z.key}</li>`).join('');
+  rail.innerHTML = ZONES.map((z) => `<li><a href="${zonePath(z)}" data-zone="${z.key}">${z.key}</a></li>`).join('');
   const railLi = [...rail.querySelectorAll('li')];
   const labs = $('#labs'), labsvg = $('#labsvg');
   const lab = document.createElement('div');
@@ -503,7 +503,6 @@ void main(){
   }
 
   backEl.addEventListener('click', () => scrollTo({ top: run.offsetTop, behavior: reduce ? 'auto' : 'smooth' }));
-  railLi.forEach((l) => l.addEventListener('click', () => toSeg(+l.dataset.i)));
   addEventListener('resize', layout);
   layout();
   requestAnimationFrame(frame);

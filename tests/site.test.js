@@ -55,3 +55,10 @@ test('every shared page has current preview tags and a 1200 by 630 picture', asy
     assert.ok(png.length < 300_000, `${page.image} is too large for WhatsApp previews`);
   }
 });
+
+test('the rail and grid link to a shared page for every stretch', async () => {
+  const { ZONES, zonePath } = await import('../src/zones.js');
+  const { pages } = await import('../tools/share-pages.mjs');
+  const shared = new Set(pages().map((p) => p.path));
+  for (const z of ZONES) assert.ok(shared.has(zonePath(z)), `${z.key} links to ${zonePath(z)}, which has no share page`);
+});

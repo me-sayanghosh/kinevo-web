@@ -168,12 +168,13 @@
 
 /* ---------- chrome while on the road ---------- */
 .rail { position: absolute; z-index: 2; right: 18px; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; font: 500 13px/1 var(--mono); letter-spacing: .02em; opacity: 0; }
-.rail li { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 7px 0; color: rgba(255, 244, 226, .55); transition: color .3s; cursor: pointer; }
-.rail li::after { content: ""; width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(255, 244, 226, .5); transition: background .3s, transform .3s var(--back); }
-.rail li.on { color: var(--cream); }
-.rail li.on::after { background: var(--cream); transform: scale(1.5); }
-.rail li:hover { color: var(--cream); }
-@media (max-width: 1399px) { .rail li { font-size: 0; padding: 8px 0; } }
+.rail a { display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 7px 0; color: rgba(255, 244, 226, .55); text-decoration: none; transition: color .3s; }
+.rail a::after { content: ""; width: 5px; height: 5px; border-radius: 50%; border: 1px solid rgba(255, 244, 226, .5); transition: background .3s, transform .3s var(--back); }
+.rail li.on a { color: var(--cream); }
+.rail li.on a::after { background: var(--cream); transform: scale(1.5); }
+.rail a:hover { color: var(--cream); }
+.rail a:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 1399px) { .rail a { font-size: 0; padding: 8px 0 8px 12px; } }
 .backb { position: absolute; z-index: 5; left: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 10px; border: 0; background: transparent; color: var(--cream); font: 500 13px/1 var(--mono); cursor: pointer; opacity: 0; padding: 6px; }
 .backb i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255, 244, 226, .6); display: grid; place-items: center; }
 .backb svg { width: 18px; height: 18px; }

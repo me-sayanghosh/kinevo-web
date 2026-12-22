@@ -140,6 +140,9 @@ export const ZONES = [
   },
 ];
 
+/** The address to share for a stretch: its own page, or the download page for the last one. */
+export const zonePath = (z) => (z.last ? '/download/' : `/${z.key}/`);
+
 /** One line per stretch, for the grid under the road. */
 export const ABOUT = {
   timeline: 'trim, ripple, razor and keyframes, on tracks you can see and change.',
