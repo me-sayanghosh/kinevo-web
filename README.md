@@ -31,8 +31,8 @@ A version is published from the app's repository:
 packaging/release.sh notes.md
 ```
 
-It builds and uploads `Kinevo-macos.dmg`; the app's CI adds `Kinevo-windows.zip` and `Kinevo-linux.tar.gz` to the
-same release. `src/config.js` holds the releases repository, these file names, and `notarised`: set it to `true` once
+It builds `Kinevo-macos.dmg`, `Kinevo-windows.zip` and `Kinevo-linux.tar.gz` on a Mac and uploads all three. They hold
+129 sounds; the app's own repository has 42 more that may not be passed on, so the pages say 129. `src/config.js` holds the releases repository, these file names, and `notarised`: set it to `true` once
 Mac builds are notarised, and the "Open Anyway" step disappears.
 
 ## How the site works

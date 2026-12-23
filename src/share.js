@@ -17,7 +17,7 @@ export const SHARE = {
     timeline: { title: 'Kinevo · a real timeline, not a black box', description: 'Every cut the AI makes lands on tracks you can trim, ripple, razor and keyframe by hand.' },
     agents: { title: 'Kinevo · ask for the edit, watch it land', description: 'Ask the agents in plain words. They edit the timeline, on the AI plan you already have.' },
     looks: { title: 'Kinevo · 56 looks, layered like film', description: 'Film stocks, light leaks and grain, each look a stack you can open and change. Your own .cube looks too.' },
-    sound: { title: 'Kinevo · 171 sounds that hit on the cut', description: 'Whoosh, typing and pop in one click, dialogue clean-up, and music that dips under speech.' },
+    sound: { title: 'Kinevo · 129 sounds that hit on the cut', description: 'Whoosh, typing and pop in one click, dialogue clean-up, and music that dips under speech.' },
     captions: { title: 'Kinevo · captions that look designed', description: 'Captions written on your Mac, Bengali and Hindi too, set in lockups with one huge word.' },
     animate: { title: 'Kinevo · keyframes you can drag', description: 'In, while and out moves, speed that follows the beat, tracking and slow motion by optical flow.' },
     export: { title: 'Kinevo · reels, tiktok, youtube. done.', description: 'Presets up to 8K, HEVC and ProRes, a queue that waits in line, and you keep editing while it runs.' },
