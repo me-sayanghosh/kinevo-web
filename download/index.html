@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- share -->
-  <title>Download Kinevo · macOS, Windows and Linux</title>
-  <meta name="description" content="The newest Kinevo for macOS, Windows and Linux. Every release, with its notes and checksums.">
+  <title>Install Kinevo · macOS, Windows and Linux</title>
+  <meta name="description" content="One command installs the newest Kinevo on macOS, Windows or Linux, and updates it. Every release, with its notes.">
   <link rel="canonical" href="https://kinevo-app.pages.dev/download/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kinevo">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Download Kinevo · macOS, Windows and Linux">
-  <meta property="og:description" content="The newest Kinevo for macOS, Windows and Linux. Every release, with its notes and checksums.">
+  <meta property="og:title" content="Install Kinevo · macOS, Windows and Linux">
+  <meta property="og:description" content="One command installs the newest Kinevo on macOS, Windows or Linux, and updates it. Every release, with its notes.">
   <meta property="og:url" content="https://kinevo-app.pages.dev/download/">
   <meta property="og:image" content="https://kinevo-app.pages.dev/assets/share/download.png">
   <meta property="og:image:secure_url" content="https://kinevo-app.pages.dev/assets/share/download.png">
@@ -20,8 +20,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Download Kinevo for macOS, Windows and Linux.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Download Kinevo · macOS, Windows and Linux">
-  <meta name="twitter:description" content="The newest Kinevo for macOS, Windows and Linux. Every release, with its notes and checksums.">
+  <meta name="twitter:title" content="Install Kinevo · macOS, Windows and Linux">
+  <meta name="twitter:description" content="One command installs the newest Kinevo on macOS, Windows or Linux, and updates it. Every release, with its notes.">
   <meta name="twitter:image" content="https://kinevo-app.pages.dev/assets/share/download.png">
   <meta name="twitter:image:alt" content="Download Kinevo for macOS, Windows and Linux.">
   <link rel="image_src" href="https://kinevo-app.pages.dev/assets/share/download.png">
@@ -52,52 +52,52 @@
   <main class="dl">
     <header class="dl-head">
       <p class="eyebrow mono">macos · windows · linux</p>
-      <h1>download <em>kinevo</em></h1>
-      <p class="lede">the video editor where ai cuts on a real timeline. every cut stays yours.</p>
+      <h1>install <em>kinevo</em></h1>
+      <p class="lede">one command. copy the line for your system, paste it, press enter.</p>
       <p class="relline mono" id="relline" aria-live="polite">asking github for the newest version…</p>
     </header>
 
-    <section class="plats" id="plats" aria-label="Downloads">
-      <article class="plat" data-platform="mac">
-        <span class="tag mono">your system</span>
-        <h2>macos</h2>
-        <p class="needs">macOS 12 or later, Apple silicon</p>
-        <a class="big" href="https://github.com/me-sayanghosh/kinevo-releases/releases" aria-disabled="true"><span class="lbl">.dmg</span><span class="arr" aria-hidden="true">→</span></a>
-        <p class="meta mono">&nbsp;</p>
-      </article>
-      <article class="plat" data-platform="windows">
-        <span class="tag mono">your system</span>
-        <h2>windows</h2>
-        <p class="needs">Windows 10 or later, 64-bit</p>
-        <a class="big" href="https://github.com/me-sayanghosh/kinevo-releases/releases" aria-disabled="true"><span class="lbl">.zip</span><span class="arr" aria-hidden="true">→</span></a>
-        <p class="meta mono">&nbsp;</p>
-      </article>
-      <article class="plat" data-platform="linux">
-        <span class="tag mono">your system</span>
-        <h2>linux</h2>
-        <p class="needs">x86-64, with Vulkan graphics</p>
-        <a class="big" href="https://github.com/me-sayanghosh/kinevo-releases/releases" aria-disabled="true"><span class="lbl">.tar.gz</span><span class="arr" aria-hidden="true">→</span></a>
-        <p class="meta mono">&nbsp;</p>
-      </article>
+    <section class="get" id="install" aria-label="Install commands">
+      <ul class="ins">
+        <li data-platform="mac">
+          <div class="ins-os"><h3>macos</h3><p>macOS 12 or later, Apple silicon</p><p class="ins-ver mono"></p></div>
+          <div class="ins-do">
+            <p class="cmd"><code>curl -fsSL https://kinevo-app.pages.dev/install.sh | sh</code><button type="button" class="copy mono" aria-label="Copy the macos command" aria-live="polite">copy</button></p>
+            <p class="ins-how"><span class="tag mono">your system</span>open <b>Terminal</b> (press ⌘ Space, type “terminal”), paste it and press Return.</p>
+          </div>
+        </li>
+        <li data-platform="windows">
+          <div class="ins-os"><h3>windows</h3><p>Windows 10 or later, 64-bit</p><p class="ins-ver mono"></p></div>
+          <div class="ins-do">
+            <p class="cmd"><code>powershell -c "irm https://kinevo-app.pages.dev/install.ps1 | iex"</code><button type="button" class="copy mono" aria-label="Copy the windows command" aria-live="polite">copy</button></p>
+            <p class="ins-how"><span class="tag mono">your system</span>open <b>PowerShell</b> from the Start menu, paste it and press Enter. Command Prompt works too.</p>
+          </div>
+        </li>
+        <li data-platform="linux">
+          <div class="ins-os"><h3>linux</h3><p>x86-64, with Vulkan graphics</p><p class="ins-ver mono"></p></div>
+          <div class="ins-do">
+            <p class="cmd"><code>curl -fsSL https://kinevo-app.pages.dev/install.sh | sh</code><button type="button" class="copy mono" aria-label="Copy the linux command" aria-live="polite">copy</button></p>
+            <p class="ins-how"><span class="tag mono">your system</span>open a terminal, paste it and press Enter.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
     <section class="help" id="help" aria-labelledby="helph">
-      <h2 id="helph">before you open it</h2>
+      <h2 id="helph">getting started</h2>
       <ol class="steps">
         <li>
-          <h3>install ffmpeg</h3>
-          <p>Kinevo reads and writes video with FFmpeg from your computer.</p>
-          <div class="cmds">
-            <p><span class="mono">macos</span><code>brew install ffmpeg</code><button type="button" class="copy mono">copy</button></p>
-            <p><span class="mono">windows</span><code>winget install Gyan.FFmpeg</code><button type="button" class="copy mono">copy</button></p>
-            <p><span class="mono">linux</span><code>sudo apt install ffmpeg</code><button type="button" class="copy mono">copy</button></p>
-          </div>
+          <h3>run the command</h3>
+          <p>Copy the line for your system, paste it into a terminal and press Enter. Kinevo opens when it is done; after that, find it in your apps like any other.</p>
         </li>
         <li>
-          <h3>open it the first time</h3>
-          <p class="mac-only"><b>macOS:</b> open the .dmg and drag Kinevo into Applications. It is not yet notarised by Apple, so macOS stops it once: go to System Settings → Privacy &amp; Security and click <b>Open Anyway</b>.</p>
-          <p><b>Windows:</b> unzip, keep the <code>pack</code> folder beside <code>Kinevo.exe</code>, and run it. If SmartScreen warns you, click <b>More info</b>, then <b>Run anyway</b>.</p>
-          <p><b>Linux:</b> unpack and run <code>kinevo/kinevo</code>.</p>
+          <h3>ffmpeg</h3>
+          <p>Kinevo reads and writes video with FFmpeg from your computer. If you don’t have it, the command installs it with Homebrew on macOS or winget on Windows. On Linux, and on a Mac without <a href="https://brew.sh">Homebrew</a>, it tells you what to run. By hand, it is one line:</p>
+          <div class="cmds">
+            <p><span class="mono">macos</span><code>brew install ffmpeg</code><button type="button" class="copy mono" aria-label="Copy the macOS FFmpeg command" aria-live="polite">copy</button></p>
+            <p><span class="mono">windows</span><code>winget install Gyan.FFmpeg</code><button type="button" class="copy mono" aria-label="Copy the Windows FFmpeg command" aria-live="polite">copy</button></p>
+            <p><span class="mono">linux</span><code>sudo apt install ffmpeg</code><button type="button" class="copy mono" aria-label="Copy the Linux FFmpeg command" aria-live="polite">copy</button></p>
+          </div>
         </li>
         <li>
           <h3>connect an ai</h3>
@@ -105,7 +105,47 @@
           <p><b>Claude:</b> in the Agents panel, press <b>Connect Claude Desktop</b>, or copy the Claude Code command. Claude edits from its own app, on your own account.</p>
         </li>
       </ol>
-      <p class="check mono">every download has a <code>.sha256</code> beside it. to check yours: <code>shasum -a 256 Kinevo-macos.dmg</code></p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="abouth">
+      <h2 id="abouth">what the command does</h2>
+      <dl>
+        <div>
+          <dt>the download</dt>
+          <dd><p>It downloads the newest release from <a href="https://github.com/me-sayanghosh/kinevo-releases/releases">GitHub</a> and compares it with the SHA-256 published beside it. If they differ, nothing is installed.</p></dd>
+        </div>
+        <div>
+          <dt>where it goes</dt>
+          <dd>
+            <p><b>macOS:</b> <code>/Applications/Kinevo.app</code></p>
+            <p><b>Windows:</b> <code>%LOCALAPPDATA%\Programs\Kinevo</code>, with a Start menu shortcut</p>
+            <p><b>Linux:</b> <code>~/.local/opt/kinevo</code>, with a <code>kinevo</code> command and an entry in your apps menu</p>
+          </dd>
+        </div>
+        <div>
+          <dt>what stays</dt>
+          <dd><p>Your projects and settings are never touched. It changes no security setting, and needs no administrator rights to install Kinevo.</p></dd>
+        </div>
+        <div>
+          <dt>security</dt>
+          <dd>
+            <p>Apple and Microsoft haven’t checked Kinevo yet. A file downloaded in a browser is stopped for that; a file fetched by a command isn’t. So run it only if you trust where it comes from, and read it first if you like: <a href="/install.sh">install.sh</a> for macOS and Linux, <a href="/install.ps1">install.ps1</a> for Windows.</p>
+            <p>On some Windows 11 computers, Smart App Control blocks every app that isn’t signed, however it was installed.</p>
+          </dd>
+        </div>
+        <div>
+          <dt>to update</dt>
+          <dd><p>Close Kinevo and run the same command again.</p></dd>
+        </div>
+        <div>
+          <dt>to remove</dt>
+          <dd>
+            <p><b>macOS:</b> drag Kinevo from Applications to the Trash.</p>
+            <p><b>Windows:</b> delete the folder above and the Start menu shortcut.</p>
+            <p><b>Linux:</b> <code>rm -r ~/.local/opt/kinevo ~/.local/bin/kinevo ~/.local/share/applications/app.kinevo.editor.desktop</code></p>
+          </dd>
+        </div>
+      </dl>
     </section>
 
     <section class="notes" id="notes" aria-labelledby="notesh">

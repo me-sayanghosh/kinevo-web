@@ -75,7 +75,7 @@
       <span class="wm herowm" role="img" aria-label="kinevo"></span>
       <div class="hill" aria-hidden="true"></div>
       <div class="cta herocta">
-        <a class="big" href="#download" data-get><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>download kinevo</b><b>mac · windows · linux</b></span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="big" href="#download" data-install><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>install kinevo</b><b>mac · windows · linux</b></span><span class="arr" aria-hidden="true">→</span></a>
         <p class="getsub">for macos, windows and linux</p>
       </div>
     </section>
@@ -226,16 +226,34 @@
     <section class="get" id="download" aria-labelledby="geth">
       <div class="getbox">
         <header class="sechead c rv">
-          <p class="eyebrow mono">download</p>
+          <p class="eyebrow mono">one command</p>
           <h2 id="geth">get kinevo. <em>edit with agents.</em></h2>
-          <p class="lede" id="relline">for macos, windows and linux. every release comes with its notes and a checksum.</p>
+          <p class="lede">copy the line for your system, paste it, press enter. it gets the newest kinevo, checks it, and opens it.</p>
         </header>
-        <div class="plats3 rv">
-          <a class="plat3" data-platform="mac" href="/download/"><span class="tag mono">your system</span><h3>macos</h3><p>macOS 12 or later, Apple silicon</p><span class="go mono">.dmg <i>→</i></span></a>
-          <a class="plat3" data-platform="windows" href="/download/"><span class="tag mono">your system</span><h3>windows</h3><p>Windows 10 or later, 64-bit</p><span class="go mono">.zip <i>→</i></span></a>
-          <a class="plat3" data-platform="linux" href="/download/"><span class="tag mono">your system</span><h3>linux</h3><p>x86-64, with Vulkan graphics</p><span class="go mono">.tar.gz <i>→</i></span></a>
-        </div>
-        <p class="needs mono rv">kinevo uses ffmpeg from your computer. <a href="/download/#help">install help</a> · <a href="https://github.com/me-sayanghosh/kinevo-releases/releases">every release</a></p>
+        <ul class="ins rv">
+          <li data-platform="mac">
+            <div class="ins-os"><h3>macos</h3><p>macOS 12 or later, Apple silicon</p><p class="ins-ver mono"></p></div>
+            <div class="ins-do">
+              <p class="cmd"><code>curl -fsSL https://kinevo-app.pages.dev/install.sh | sh</code><button type="button" class="copy mono" aria-label="Copy the macos command" aria-live="polite">copy</button></p>
+              <p class="ins-how"><span class="tag mono">your system</span>open <b>Terminal</b> (press ⌘ Space, type “terminal”), paste it and press Return.</p>
+            </div>
+          </li>
+          <li data-platform="windows">
+            <div class="ins-os"><h3>windows</h3><p>Windows 10 or later, 64-bit</p><p class="ins-ver mono"></p></div>
+            <div class="ins-do">
+              <p class="cmd"><code>powershell -c "irm https://kinevo-app.pages.dev/install.ps1 | iex"</code><button type="button" class="copy mono" aria-label="Copy the windows command" aria-live="polite">copy</button></p>
+              <p class="ins-how"><span class="tag mono">your system</span>open <b>PowerShell</b> from the Start menu, paste it and press Enter. Command Prompt works too.</p>
+            </div>
+          </li>
+          <li data-platform="linux">
+            <div class="ins-os"><h3>linux</h3><p>x86-64, with Vulkan graphics</p><p class="ins-ver mono"></p></div>
+            <div class="ins-do">
+              <p class="cmd"><code>curl -fsSL https://kinevo-app.pages.dev/install.sh | sh</code><button type="button" class="copy mono" aria-label="Copy the linux command" aria-live="polite">copy</button></p>
+              <p class="ins-how"><span class="tag mono">your system</span>open a terminal, paste it and press Enter.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="needs mono rv">run it again any time to update. <a href="/download/#about">what the command does</a> · <a href="/download/#help">install help</a></p>
       </div>
     </section>
 
@@ -249,14 +267,15 @@
         <details><summary>does my video get uploaded anywhere?</summary><p>no. kinevo edits and exports on your computer. when you ask an ai to look or listen, it receives still frames or short audio clips from your project, through your own account. the <a href="/privacy/">privacy page</a> lists exactly what goes where.</p></details>
         <details><summary>can i change what the ai did?</summary><p>always. every cut the ai makes is a normal clip on the timeline. move it, trim it, or undo it. you can lock clips and tracks so the ai leaves them alone.</p></details>
         <details><summary>how is it different from other editors?</summary><p>kinevo is a full timeline editor, laid out like the pro editors you already know, with the ai built into it. other ai tools hand you a finished video you can’t open up. kinevo hands you the edit.</p></details>
-        <details><summary>which computers does it run on?</summary><p>macos 12 or later on apple silicon, windows 10 or later (64-bit), and linux on x86-64 with vulkan graphics. it needs ffmpeg, which the <a href="/download/#help">install help</a> covers in one line.</p></details>
+        <details><summary>which computers does it run on?</summary><p>macos 12 or later on apple silicon, windows 10 or later (64-bit), and linux on x86-64 with vulkan graphics. it needs ffmpeg, which the install command sets up on macos and windows, and names the one line for on linux.</p></details>
+        <details><summary>why a command and not a file to download?</summary><p>kinevo isn’t signed through apple or microsoft yet, so a file downloaded in a browser gets stopped by a security warning. the command fetches the same release straight from github, checks it against its published checksum and puts it in place. you can <a href="/download/#about">read exactly what it does</a> first.</p></details>
       </div>
     </section>
 
     <section class="final" aria-labelledby="finh">
       <h2 id="finh" class="rv">ready for a better <em>cut?</em></h2>
       <div class="cta rv">
-        <a class="big" href="#download" data-get><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>download kinevo</b><b>mac · windows · linux</b></span><span class="arr" aria-hidden="true">→</span></a>
+        <a class="big" href="#download" data-install><span class="hand"><svg><use href="#down"/></svg></span><span class="lbl"><b>install kinevo</b><b>mac · windows · linux</b></span><span class="arr" aria-hidden="true">→</span></a>
         <p class="getsub">for macos, windows and linux</p>
       </div>
       <span class="wm finwm" aria-hidden="true"></span>

@@ -11,3 +11,12 @@
 /assets/share/*
   ! Cache-Control
   Cache-Control: public, max-age=3600
+
+# The installers are shown as text, so people can read them before they run them. Windows PowerShell needs that
+# type to pass one on, and a fixed installer must reach everyone at once.
+/install.sh
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache
+/install.ps1
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: no-cache

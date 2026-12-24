@@ -8,8 +8,8 @@ export const SHARE = {
     image: '/assets/share/home.png',
   },
   download: {
-    title: 'Download Kinevo · macOS, Windows and Linux',
-    description: 'The newest Kinevo for macOS, Windows and Linux. Every release, with its notes and checksums.',
+    title: 'Install Kinevo · macOS, Windows and Linux',
+    description: 'One command installs the newest Kinevo on macOS, Windows or Linux, and updates it. Every release, with its notes.',
     image: '/assets/share/download.png',
   },
   // One for each feature, at /<key>/, which opens the home page on that tab. The last is the download page itself.

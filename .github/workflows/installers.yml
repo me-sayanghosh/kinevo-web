@@ -1,0 +1,52 @@
+# Runs the install scripts on real macOS, Windows and Linux computers: once for a new install, once for an update.
+name: Installers
+on:
+  push:
+    paths: [install.sh, install.ps1, .github/workflows/installers.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      # From Command Prompt into Windows PowerShell 5.1, the way the website's command goes.
+      - name: Install, then update
+        shell: cmd
+        run: |
+          powershell -c "Get-Content -Raw install.ps1 | iex"
+          echo old> "%LOCALAPPDATA%\Programs\Kinevo\MARK"
+          taskkill /f /im Kinevo.exe
+          powershell -c "Get-Content -Raw install.ps1 | iex"
+      - name: Check
+        shell: powershell
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Kinevo"
+          if (-not (Test-Path "$app\Kinevo.exe") -or -not (Test-Path "$app\pack\sounds")) { throw 'not installed' }
+          if (Test-Path "$app\MARK") { throw 'not updated' }
+          if ((Get-ChildItem "$env:LOCALAPPDATA\Programs" -Filter 'Kinevo*').Count -ne 1) { throw 'left something behind' }
+          if (Get-Item "$app\Kinevo.exe" -Stream Zone.Identifier -ErrorAction SilentlyContinue) { throw 'marked as downloaded' }
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Programs'))\Kinevo.lnk")
+          if ($link.TargetPath -ne "$app\Kinevo.exe") { throw "shortcut goes to $($link.TargetPath)" }
+          Get-ChildItem $app; Get-Process Kinevo -ErrorAction SilentlyContinue
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install, then update
+        run: |
+          sh < install.sh
+          pkill -x kinevo || true
+          sleep 1
+          sh < install.sh
+      - name: Check
+        run: |
+          if [ "$(uname -s)" = Darwin ]; then codesign --verify --deep --strict /Applications/Kinevo.app
+          else test -x ~/.local/bin/kinevo && test -d ~/.local/opt/kinevo/pack/sounds && desktop-file-validate ~/.local/share/applications/app.kinevo.editor.desktop || test -s ~/.local/share/applications/app.kinevo.editor.desktop; fi

@@ -337,21 +337,8 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
 /* ---------- download ---------- */
 .get { padding: clamp(96px, 12vw, 170px) clamp(16px, 4vw, 40px) 0; }
 .getbox { max-width: 1240px; margin: 0 auto; }
-.plats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(36px, 4vw, 56px); }
-.plat3 { position: relative; display: grid; gap: 8px; align-content: start; padding: 28px 26px 24px; border-radius: 12px; background: var(--paper-2); color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1px transparent; transition: transform .35s var(--out), box-shadow .2s, background .2s; }
-@media (hover: hover) { .plat3:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px var(--rule); } }
-.plat3.mine { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
-.plat3 .tag { display: none; position: absolute; top: 20px; right: 20px; padding: 5px 8px; border-radius: 4px; background: var(--ink); color: var(--cream); font-size: 11px; }
-.plat3.mine .tag { display: block; }
-.plat3 h3 { margin: 0; font: 900 60px/.85 var(--display); }
-.plat3 p { margin: 0 0 18px; color: var(--ink-2); font-size: 15px; }
-.plat3 .go { display: inline-flex; align-items: center; justify-self: start; gap: 10px; height: 44px; padding: 0 16px; border-radius: 6px; background: var(--red); color: var(--cream); font-size: 14px; }
-.plat3 .go i { font-style: normal; transition: transform .3s var(--out); }
-@media (hover: hover) { .plat3:hover .go i { transform: translateX(4px); } }
-.plat3 .go.soon { height: auto; padding: 12px 0 0; border-top: 1px solid var(--rule); border-radius: 0; background: none; color: var(--ink-2); justify-self: stretch; }
 .needs { margin: 22px 0 0; text-align: center; font-size: 13px; color: var(--ink-2); }
 .needs a { color: var(--ink); text-underline-offset: 3px; }
-@media (max-width: 860px) { .plats3 { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- questions ---------- */
 .faq { max-width: 1240px; margin: 0 auto; padding: clamp(96px, 12vw, 170px) clamp(16px, 4vw, 40px) 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -404,14 +391,6 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
   .herowm { width: min(90cqw, (83cqh - 318px) * 1.57); bottom: 17%; }
   .final h2 { font-size: 58px; }
 }
-@media (max-width: 560px) {
-  .plats3 { gap: 10px; }
-  .plat3 { padding: 22px 22px 20px; gap: 4px; }
-  .plat3 h3 { font-size: 50px; }
-  .plat3 p { margin-bottom: 12px; }
-  .plat3 .tag { top: 16px; right: 16px; }
-}
-.plat3:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .foot a:focus-visible, .qs summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 3px; }
 /* phones: the film's controls stay small on the picture, but a finger-sized area around each one takes the tap */
 @media (max-width: 600px) {
@@ -429,8 +408,6 @@ body.home { --rule: rgba(30, 20, 18, .16); background: var(--cream); color: var(
   .foot nav a { padding: 10px 0; }
   .foot h3 { margin-bottom: 4px; font-size: 12px; }
   .fsmall { font-size: 12.5px; }
-  .plat3 .tag { font-size: 12px; }
-  .plat3:active { transform: scale(.99); }
   .qs summary:active { color: var(--red); }
 }
 /* phones held sideways, and any short screen: the screen beside the words, sized so the pinned features fit */
