@@ -1,4 +1,5 @@
 # Runs the install scripts on real macOS, Windows and Linux computers: once for a new install, once for an update.
+# Started by hand (gh workflow run installers.yml), the update uses the website's own command, as visitors do.
 name: Installers
 on:
   push:
@@ -19,7 +20,7 @@ jobs:
           powershell -c "Get-Content -Raw install.ps1 | iex"
           echo old> "%LOCALAPPDATA%\Programs\Kinevo\MARK"
           taskkill /f /im Kinevo.exe
-          powershell -c "Get-Content -Raw install.ps1 | iex"
+          if "%GITHUB_EVENT_NAME%"=="workflow_dispatch" (powershell -c "irm https://kinevo-app.pages.dev/install.ps1 | iex") else (powershell -c "Get-Content -Raw install.ps1 | iex")
       - name: Check
         shell: powershell
         run: |
@@ -30,7 +31,19 @@ jobs:
           if (Get-Item "$app\Kinevo.exe" -Stream Zone.Identifier -ErrorAction SilentlyContinue) { throw 'marked as downloaded' }
           $link = (New-Object -ComObject WScript.Shell).CreateShortcut("$([Environment]::GetFolderPath('Programs'))\Kinevo.lnk")
           if ($link.TargetPath -ne "$app\Kinevo.exe") { throw "shortcut goes to $($link.TargetPath)" }
-          Get-ChildItem $app; Get-Process Kinevo -ErrorAction SilentlyContinue
+          foreach ($tool in 'ffmpeg', 'ffprobe') { if (-not (Test-Path "$env:LOCALAPPDATA\Microsoft\WinGet\Links\$tool.exe")) { throw "no $tool" } }
+          Get-ChildItem $app; Get-Process Kinevo
+      - name: Refuses while Kinevo is open, and refuses a file that is not the published one
+        shell: powershell
+        run: |
+          $script = Get-Content -Raw install.ps1
+          $said = $script | Invoke-Expression 6>&1 | Out-String
+          $said; if ($said -notmatch 'Kinevo is open') { throw 'replaced Kinevo while it was open' }
+          $env:KINEVO_DIR = "$env:TEMP\try"
+          function Get-FileHash { [pscustomobject]@{ Hash = 'something else' } }
+          $said = $script | Invoke-Expression 6>&1 | Out-String
+          $said; if ($said -notmatch 'does not match its checksum') { throw 'accepted a wrong file' }
+          if (Get-ChildItem $env:KINEVO_DIR) { throw 'left something behind' }
   unix:
     strategy:
       fail-fast: false
@@ -45,8 +58,14 @@ jobs:
           sh < install.sh
           pkill -x kinevo || true
           sleep 1
-          sh < install.sh
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then curl -fsSL https://kinevo-app.pages.dev/install.sh | sh; else sh < install.sh; fi
       - name: Check
         run: |
-          if [ "$(uname -s)" = Darwin ]; then codesign --verify --deep --strict /Applications/Kinevo.app
-          else test -x ~/.local/bin/kinevo && test -d ~/.local/opt/kinevo/pack/sounds && desktop-file-validate ~/.local/share/applications/app.kinevo.editor.desktop || test -s ~/.local/share/applications/app.kinevo.editor.desktop; fi
+          if [ "$(uname -s)" = Darwin ]; then
+            codesign --verify --deep --strict /Applications/Kinevo.app
+            pgrep -x kinevo
+          else
+            test -d ~/.local/opt/kinevo/pack/sounds
+            test "$(readlink -f ~/.local/bin/kinevo)" = ~/.local/opt/kinevo/kinevo
+            grep -x "Exec=\"$HOME/.local/opt/kinevo/kinevo\" %f" ~/.local/share/applications/app.kinevo.editor.desktop
+          fi
